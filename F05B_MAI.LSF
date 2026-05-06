@@ -1,0 +1,56 @@
+#combinatory
+(* Rutina: f05b_MainProgram_Analogicas *)
+(* Tipo:   Funcion *)
+
+f05b_Mai := 0 ;
+
+(* Hoja 1 *)
+
+fb_DIV_02   (r_VI_MAN,           r_d_m_PT_2) ;
+fb_SEL_01_mp(fb_DIV_02.r_Dest,   r_visco_modbus,       b_VI_SW) ;
+fb_HLL_01_mp(fb_SEL_01_mp.r_Out, r_HLL_01_mp_LowLimit, r_HLL_01_mp_HighLimit) ;
+r_v_oil_medida := fb_HLL_01_mp.r_Out ;
+
+fb_SCL_WC   (r_Local_4_I_Ch7Data,   r_SCL_WC_InRawMin,    r_SCL_WC_InRawMax,  r_SCL_WC_InEUMin,    r_SCL_WC_InEUMax) ;
+fb_SEL_06_mp(real(i_WC_MAN), fb_SCL_WC.r_Out,      b_WC_SW) ;
+fb_HLL_02_mp(fb_SEL_06_mp.r_Out,    r_HLL_02_mp_LowLimit, r_HLL_02_mp_HighLimit) ;
+r_WC := fb_HLL_02_mp.r_Out ;
+
+fb_SEL_05_mp(real(i_GVF_MAN), r_GVF_modbus_data,    b_GVF_SW) ;
+fb_HLL_03_mp(fb_SEL_05_mp.r_Out,     r_HLL_03_mp_LowLimit, r_HLL_03_mp_HighLimit) ;
+r_GVoidF := fb_HLL_03_mp.r_Out ;
+
+fb_SCL_LIT  (r_Local_2_I_Ch0Data, r_SCL_LIT_InRawMin,   r_SCL_LIT_InRawMax,   r_SCL_LIT_InEUMin,   r_SCL_LIT_InEUMax) ;
+fb_HLL_04_mp(fb_SCL_LIT.r_Out,    r_HLL_04_mp_LowLimit, r_HLL_04_mp_HighLimit) ;
+r_LIT_001 := fb_HLL_04_mp.r_Out ;
+
+fb_SCL_TIT  (r_Local_4_I_Ch2Data, r_SCL_TIT_InRawMin,   r_SCL_TIT_InRawMax,   r_SCL_TIT_InEUMin,   r_SCL_TIT_InEUMax) ;
+fb_HLL_07_mp(fb_SCL_TIT.r_Out,    r_HLL_07_mp_LowLimit, r_HLL_07_mp_HighLimit) ;
+r_T_Oil_C := fb_HLL_07_mp.r_Out ;
+fb_SCL_TIT_B(fb_HLL_07_mp.r_Out,  r_SCL_TIT_B_InRawMin, r_SCL_TIT_B_InRawMax, r_SCL_TIT_B_InEUMin, r_SCL_TIT_B_InEUMax) ;
+r_Salida_Falt_S3OCh2 := fb_SCL_TIT_B.r_Out ;
+
+(* Hoja 2 *)
+
+fb_SEL_03_pr      (r_Local_2_I_Ch2Data,      r_Local_4_I_Ch3Data,        b_Sw_Wedge_Gas) ;
+fb_SCL_VORTEX_Q_01(fb_SEL_03_pr.r_Out,       r_SCL_VORTEX_Q_01_InRawMin, r_SCL_VORTEX_Q_01_InRawMax, r_SCL_VORTEX_Q_01_InEUMin, r_SCL_VORTEX_Q_01_InEUMax) ;
+fb_HLL_16_mp      (fb_SCL_VORTEX_Q_01.r_Out, r_HLL_16_mp_LowLimit,       r_HLL_16_mp_HighLimit) ;
+r_Transmisor_Gas := fb_HLL_16_mp.r_Out ;
+fb_SEL_03_pr_r_Out := fb_SEL_03_pr.r_Out ;
+
+
+fb_SCL_PT       (r_Local_4_I_Ch4Data, r_SCL_PT_InRawMin,       r_SCL_PT_InRawMax,       r_SCL_PT_InEUMin,       r_SCL_PT_InEUMax) ;
+fb_HLL_18_mp    (fb_SCL_PT.r_Out,     r_HLL_18_mp_LowLimit,    r_HLL_18_mp_HighLimit) ;
+r_P_Gas := fb_HLL_18_mp.r_Out ;
+fb_SCL_PIT_B_01 (fb_HLL_18_mp.r_Out,  r_SCL_PIT_B_01_InRawMin, r_SCL_PIT_B_01_InRawMax, r_SCL_PIT_B_01_InEUMin, r_SCL_PIT_B_01_InEUMax) ;
+r_Salida_falt_L3OCh3 := fb_SCL_PIT_B_01.r_Out ;
+
+
+fb_SCL_VORTEX_T_01(r_Local_4_I_Ch5Data,      r_SCL_VORTEX_T_01_InRawMin, r_SCL_VORTEX_T_01_InRawMax, r_SCL_VORTEX_T_01_InEUMin, r_SCL_VORTEX_T_01_InEUMax) ;
+fb_HLL_17_mp      (fb_SCL_VORTEX_T_01.r_Out, r_HLL_17_mp_LowLimit,       r_HLL_17_mp_HighLimit) ;
+r_T_Gas := fb_HLL_17_mp.r_Out ;
+
+fb_SCL_FIT_05(r_flujo_dil_4_20mA,            r_SCL_FIT_05_InRawMin, r_SCL_FIT_05_InRawMax, r_SCL_FIT_05_InEUMin, r_SCL_FIT_05_InEUMax) ;
+fb_HLL_15_mp(fb_SCL_FIT_05.r_Out,       r_HLL_15_mp_LowLimit,  r_HLL_15_mp_HighLimit) ;
+r_Q_DIL_MEDIDO := fb_HLL_15_mp.r_Out ;
+

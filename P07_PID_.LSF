@@ -1,0 +1,139 @@
+#combinatory
+(* Rutina: p07_PID_PID_Nivel *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+if b_P07_ejec_prog and not b_P07_ejec_prog_ant then
+(* t_P07_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+
+
+(* Nota: *)
+(* Asegurar que esta Rutina se ejecute cada 1 segundo para *)
+(* el correcto funcionamiento del Bloque de Funcion fb_PIDE *)
+
+
+
+(* Hoja 1 *)
+
+
+
+(* Selector PV del Nivel *)
+
+fb_SEL_03_pid(
+  r_LIT_001,
+  r_DP_Simeflum,
+  b_PID_POSIC_SW) ;
+
+
+
+(* Selector PV del PID Valvula de Gas, b_Control_PID_Gas, 0 = Presion, 1 = Nivel  *)
+
+if b_Control_PID_Gas then
+  r_PRESS_PID_PV := fb_SEL_03_pid.r_Out ;
+else
+  r_PRESS_PID_PV := r_P_Gas ;
+end_if ;
+
+
+
+(* Accion de Control del PID de Gas *)
+
+b_PRESS_PID_CA := not b_Control_PID_Gas ;
+
+
+
+(* PID Valvula Liquido *)
+
+fb_BNOT_05(b_MAN_LC) ;
+
+fb_LEVEL_PID(                (* Parametros: *)
+  fb_SEL_03_pid.r_Out,       (* r_PV *)
+  true,                      (* b_ControlAction *)
+  b_DESHABILITA_PID,         (* b_ProgOverrideReq *)
+  fb_BNOT_05.b_Out,          (* b_OperAutoReq *)
+  b_MAN_LC,                  (* b_OperManualReq *)
+  r_LEVEL_PID_SP,            (* r_SP *)
+  r_LEVEL_PID_03_CVOverride, (* r_CVOverride *)
+  r_LEVEL_PID_03_CVOper,     (* r_CVOper *)
+  r_LEVEL_PID_03_KP,         (* r_KP *)
+  r_LEVEL_PID_03_KI,         (* r_KI *)
+  r_LEVEL_PID_03_KD,         (* r_KD *)
+  t_LEVEL_PID_03_TS,         (* t_TS *)
+  r_LEVEL_PID_03_Factor_I) ; (* r_FI_in *)
+
+r_LEVEL_PID_03_Factor_I := fb_LEVEL_PID.r_FI_out ;
+
+fb_SCL_LCV_03(
+  fb_LEVEL_PID.r_CVEU,
+  r_SCL_LCV_03_InRawMin,
+  r_SCL_LCV_03_InRawMax,
+  r_SCL_LCV_03_InEUMin,
+  r_SCL_LCV_03_InEUMax) ;
+
+r_Local_2_O_Ch0Data := fb_SCL_LCV_03.r_Out ;
+
+
+
+(* PID Valvula Gas *)
+
+fb_BNOT_06(b_MAN_PC) ;
+
+fb_PRESS_PID(                (* Parametros: *)
+  r_PRESS_PID_PV,            (* r_PV *)
+  b_PRESS_PID_CA,            (* b_ControlAction *)
+  b_DESHABILITA_PID,         (* b_ProgOverrideReq *)
+  fb_BNOT_06.b_Out,          (* b_OperAutoReq *)
+  b_MAN_PC,                  (* b_OperManualReq *)
+  r_PRESS_PID_SP,            (* r_SP *)
+  r_PRESS_PID_03_CVOverride, (* r_CVOverride *)
+  r_PRESS_PID_03_CVOper,     (* r_CVOper *)
+  r_PRESS_PID_03_KP,         (* r_KP *)
+  r_PRESS_PID_03_KI,         (* r_KI *)
+  r_PRESS_PID_03_KD,         (* r_KD *)
+  t_PRESS_PID_03_TS,         (* t_TS *)
+  r_PRESS_PID_03_Factor_I) ; (* r_FI_in *)
+
+r_PRESS_PID_03_Factor_I := fb_PRESS_PID.r_FI_out ;
+
+fb_SCL_PCV_03(
+  fb_PRESS_PID.r_CVEU,
+  r_SCL_PCV_03_InRawMin,
+  r_SCL_PCV_03_InRawMax,
+  r_SCL_PCV_03_InEUMin,
+  r_SCL_PCV_03_InEUMax) ;
+
+r_Local_2_O_Ch1Data := fb_SCL_PCV_03.r_Out ;
+
+
+
+(* Asignacion a Variable Final *)
+
+fb_LEVEL_PID_r_CVEU := fb_LEVEL_PID.r_CVEU ;
+fb_PRESS_PID_r_CVEU := fb_PRESS_PID.r_CVEU ;
+
+
+
+(* Asignacion de OP Manual en Modo Automatico *)
+
+if not b_MAN_LC then
+  r_LEVEL_PID_03_CVOper := fb_LEVEL_PID_r_CVEU ;
+end_if ;
+
+if not b_MAN_PC then
+  r_PRESS_PID_03_CVOper := fb_PRESS_PID_r_CVEU ;
+end_if ;
+
+
+
+(* C. Fin del Programa *)
+i_P07_duracion_mSeg := ANA(t_P07_duracion) ;
+t_P07_duracion := t#0s ;
+end_if ;
+

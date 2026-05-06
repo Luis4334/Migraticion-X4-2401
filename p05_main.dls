@@ -1,0 +1,8 @@
+@WSLV1EDT
+b_Sel_T_baja
+r_P_Gas
+r_falla_presion_gas
+r_P_Oil
+r_falla_presion_crudo
+b_DESHABILITA_PID
+@END_WSLV1EDT

@@ -1,0 +1,131 @@
+#combinatory
+(* Rutina: L_Data_G ---> Logger_Data_General *)
+(* Tipo:   Funcion *)
+
+L_Data_G := 0 ;
+
+
+
+(* 1. Asignacion del Nombre del Archivo Logger *)
+s_archivo_nombre :=
+  'Data_G_' +
+  s_sysdat_r1_yy + '_' +
+  s_sysdat_r1_mm + '_' +
+  s_sysdat_r1_dd +
+  s_archivo_ext ;
+
+
+
+(* 2. Evaluacion de la Condicion de Activacion del Logger *)
+if i_systim_r1_mm_ant <> i_systim_r1_mm then
+
+
+
+  (* 3. Reinicio del Titulo y del Mensaje *)
+  i_linea_titu_i  := 1 ;
+  s_linea_titu_01 := '' ;
+  s_linea_titu_02 := '' ;
+  s_linea_titu_03 := '' ;
+  s_linea_titu_04 := '' ;
+  s_linea_titu_05 := '' ;
+  s_linea_titu_06 := '' ;
+  s_linea_titu_07 := '' ;
+  s_linea_titu_08 := '' ;
+  s_linea_titu_09 := '' ;
+  s_linea_titu_10 := '' ;
+
+  i_linea_mens_i  := 1 ;
+  s_linea_mens_01 := '' ;
+  s_linea_mens_02 := '' ;
+  s_linea_mens_03 := '' ;
+  s_linea_mens_04 := '' ;
+  s_linea_mens_05 := '' ;
+  s_linea_mens_06 := '' ;
+  s_linea_mens_07 := '' ;
+  s_linea_mens_08 := '' ;
+  s_linea_mens_09 := '' ;
+  s_linea_mens_10 := '' ;
+
+
+
+  (* 4. Llenado del Titulo y del Mensaje *)
+  (* NOTA MUY IMPORTANTE: Colocar "TRUE" solo en la ultima variable a registrar *)
+
+  d_vacio := F_TitM_s ( s_sysdat_r1_yy                 , 'Year'                           , FALSE) ; 
+  d_vacio := F_TitM_s ( s_sysdat_r1_mm                 , 'Month'                          , FALSE) ; 
+  d_vacio := F_TitM_s ( s_sysdat_r1_dd                 , 'Day'                            , FALSE) ; 
+  d_vacio := F_TitM_s ( s_systim_r1_hh                 , 'Hour'                           , FALSE) ; 
+  d_vacio := F_TitM_s ( s_systim_r1_mm                 , 'Minute'                         , FALSE) ; 
+  d_vacio := F_TitM_s ( s_systim_r1_ss                 , 'Second'                         , FALSE) ; 
+  d_vacio := F_TitM_r ( fb_LEVEL_PID_r_CVEU            , 'fb_LEVEL_PID_r_CVEU'            , FALSE) ; 
+  d_vacio := F_TitM_r ( fb_PRESS_PID_r_CVEU            , 'fb_PRESS_PID_r_CVEU'            , FALSE) ; 
+  d_vacio := F_TitM_r ( r_API_MEZCLA_TEORICO           , 'r_API_MEZCLA_TEORICO'           , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Beta_mp                      , 'r_Beta_mp'                      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Bo                           , 'r_Bo'                           , FALSE) ; 
+  d_vacio := F_TitM_r ( r_CAUDAL_NETO_Dil_TEORICO      , 'r_CAUDAL_NETO_Dil_TEORICO'      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_CAUDAL_TOTAL_TEORICO         , 'r_CAUDAL_TOTAL_TEORICO'         , FALSE) ; 
+  d_vacio := F_TitM_r ( r_DP_gas_PK                    , 'r_DP_gas_PK'                    , FALSE) ; 
+  d_vacio := F_TitM_r ( r_ERROR_API_MEZCLA             , 'r_ERROR_API_MEZCLA'             , FALSE) ; 
+  d_vacio := F_TitM_r ( r_ERROR_CAUDAL_NETO            , 'r_ERROR_CAUDAL_NETO'            , FALSE) ; 
+  d_vacio := F_TitM_r ( r_ERROR_CAUDAL_NETO_Dil        , 'r_ERROR_CAUDAL_NETO_Dil'        , FALSE) ; 
+  d_vacio := F_TitM_r ( r_ERROR_CAUDAL_TOTAL           , 'r_ERROR_CAUDAL_TOTAL'           , FALSE) ; 
+  d_vacio := F_TitM_r ( r_GVoidF                       , 'r_GVoidF'                       , FALSE) ; 
+  d_vacio := F_TitM_r ( r_LIT_001                      , 'r_LIT_001'                      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_P_Gas                        , 'r_P_Gas'                        , FALSE) ; 
+  d_vacio := F_TitM_r ( r_P_Oil                        , 'r_P_Oil'                        , FALSE) ; 
+  d_vacio := F_TitM_r ( r_PDT_01                       , 'r_PDT_01'                       , FALSE) ; 
+  d_vacio := F_TitM_r ( r_PDT_02                       , 'r_PDT_02'                       , FALSE) ; 
+  d_vacio := F_TitM_r ( r_PDT_03                       , 'r_PDT_03'                       , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_Crudo                      , 'r_Q_Crudo'                      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_Crudo_Estimado             , 'r_Q_Crudo_Estimado'             , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_gas                        , 'r_Q_gas'                        , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_gas_STD                    , 'r_Q_gas_STD'                    , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_gas_T_sc                   , 'r_Q_gas_T_sc'                   , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_gat                        , 'r_Q_gat'                        , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_gat_Estimado               , 'r_Q_gat_Estimado'               , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_Liquido                    , 'r_Q_Liquido'                    , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_W                          , 'r_Q_W'                          , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_W_Estimado                 , 'r_Q_W_Estimado'                 , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Q_W_sc_Estimado              , 'r_Q_W_sc_Estimado'              , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Qb_Dil_Estimado              , 'r_Qb_Dil_Estimado'              , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Qb_Liquido_Estimado          , 'r_Qb_Liquido_Estimado'          , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Qb_Liquido_sc_Estimado       , 'r_Qb_Liquido_sc_Estimado'       , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Rso_PT                       , 'r_Rso_PT'                       , FALSE) ; 
+  d_vacio := F_TitM_r ( r_T_Gas                        , 'r_T_Gas'                        , FALSE) ; 
+  d_vacio := F_TitM_r ( r_T_Oil_C                      , 'r_T_Oil_C'                      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_T_Oil_F                      , 'r_T_Oil_F'                      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_T_Yac_F                      , 'r_T_Yac_F'                      , FALSE) ; 
+  d_vacio := F_TitM_r ( r_Transmisor_Gas               , 'r_Transmisor_Gas'               , FALSE) ; 
+  d_vacio := F_TitM_r ( r_v_oil_medida                 , 'r_v_oil_medida'                 , FALSE) ; 
+  d_vacio := F_TitM_r ( r_WC                           , 'r_WC'                           , FALSE) ; 
+  d_vacio := F_TitM_r ( r_nivel_aux                    , 'r_nivel_aux'                    , FALSE) ; 
+  d_vacio := F_TitM_r ( r_caudal_dil_BM                , 'r_caudal_dil_BM'                , TRUE ) ; 
+
+
+
+  (* 5. Actualizacion del Logger *)
+  b_actualizar_directorio := false ;
+  d_vacio := F_Logger() ;
+
+
+
+  (* 6. Actualizacion del Directorio *)
+
+  if b_actualizar_directorio then
+    s_archivo_nombre_temp := s_archivo_nombre ;
+    s_archivo_nombre := left(s_archivo_nombre, 6) + s_archivo_ext ;
+    s_linea_mens_temp := s_archivo_nombre_temp + '$0D' + '$0A' ;
+
+    i_linea_titu_i  := 1 ;
+    i_linea_titu_n  := 1 ;
+    s_linea_titu_01 := '' ;
+
+    i_linea_mens_i  := 1 ;
+    i_linea_mens_n  := 1 ;
+    s_linea_mens_01 := s_linea_mens_temp ;
+
+    d_vacio := f_logger() ;
+    s_archivo_nombre := s_archivo_nombre_temp ;
+  end_if ;
+end_if ;
+

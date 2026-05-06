@@ -1,0 +1,34 @@
+#combinatory
+(* Rutina: F_Ab_E_s ---> Abre un archivo de prueba de pozo para escribir datos string *)
+(* Tipo:   Funcion *)
+
+s_ruta_nombre_archivo := s_pba_pozo_ruta + 'PP_' + INT2MSG(i_num_pba, 3) + '_s' + s_pba_pozo_ext ;
+
+i_arch_temp := F_WOPEN(s_ruta_nombre_archivo) ;
+
+if i_arch_temp = 0 then
+  i_arch_temp := F_CREAT(s_ruta_nombre_archivo) ;
+end_if ;
+
+F_Ab_E_s := i_arch_temp ;
+
+if i_arch_temp = 0 then
+  s_pba_pozo_status_mensaje := 'Error F_Ab_E_s: F_CREAT ' + s_ruta_nombre_archivo ;
+  i_pba_pozo_status_codigo  := 3 ;
+  i_pba_pozo_status_year    := i_sysdat_r1_yy ;
+  i_pba_pozo_status_mes     := i_sysdat_r1_mm ;
+  i_pba_pozo_status_dia     := i_sysdat_r1_dd ;
+  i_pba_pozo_status_hora    := i_systim_r1_hh ;
+  i_pba_pozo_status_min     := i_systim_r1_mm ;
+  i_pba_pozo_status_seg     := i_systim_r1_ss ;
+end_if ;
+if i_arch_temp > 0 and i_pba_pozo_status_codigo = 0 then
+  s_pba_pozo_status_mensaje := s_ok ;
+  i_pba_pozo_status_year    := i_sysdat_r1_yy ;
+  i_pba_pozo_status_mes     := i_sysdat_r1_mm ;
+  i_pba_pozo_status_dia     := i_sysdat_r1_dd ;
+  i_pba_pozo_status_hora    := i_systim_r1_hh ;
+  i_pba_pozo_status_min     := i_systim_r1_mm ;
+  i_pba_pozo_status_seg     := i_systim_r1_ss ;
+end_if ;
+

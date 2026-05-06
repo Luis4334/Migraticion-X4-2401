@@ -1,0 +1,30 @@
+#combinatory
+(* Rutina: F_Conf_s ---> Funcion Evaluar Config String *)
+(* Tipo:   Funcion *)
+
+F_Conf_s := 0 ;
+
+case i_indice of
+  01: as_config_xxx := as_config_001 ;
+  02: as_config_xxx := as_config_002 ;
+  03: as_config_xxx := as_config_003 ;
+  04: as_config_xxx := as_config_004 ;
+  05: as_config_xxx := as_config_005 ;
+end_case ;
+
+if s_variable_valor <> as_config_xxx then
+  s_campo_dato_1 := s_variable_nombre ;
+  s_campo_dato_2 := s_variable_valor  ;
+  s_campo_dato_3 := '' ;
+  s_campo_dato_4 := '' ;
+  d_vacio := F_Regist() ;
+  case i_indice of
+    01: as_config_001 := s_variable_valor ;
+    02: as_config_002 := s_variable_valor ;
+    03: as_config_003 := s_variable_valor ;
+    04: as_config_004 := s_variable_valor ;
+    05: as_config_005 := s_variable_valor ;
+  end_case ;
+end_if ;
+
+

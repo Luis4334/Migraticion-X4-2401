@@ -1,0 +1,22 @@
+@WSLV1EDT
+.Numero de Pozo (6 Caracteres)
+as_Codigo_pozo_03
+.Metodo de Produccion (6 Caracteres)
+as_Codigo_pozo_06
+.RPM Bomba / Diametro Disco (4 Caracteres)
+as_Codigo_pozo_08
+.Lugar de la Prueba (16 Caracteres)
+as_Codigo_pozo_17
+.Inyeccion de Diluente (4 Caracteres)
+as_Codigo_pozo_18
+.
+ai_string_dato[0]
+ai_string_dato[1]
+ai_string_dato[11]
+ai_string_dato[254]
+.
+i_posicion_combo_box_1
+i_posicion_combo_box_2
+.
+r_caudal_dil_BM
+@END_WSLV1EDT

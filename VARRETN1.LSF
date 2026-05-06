@@ -1,0 +1,53 @@
+#combinatory
+(* Rutina: VarRetN1 ---> Variables_Retenidas_N1 *)
+(* Tipo:   Funcion *)
+
+VarRetN1 := 0 ;
+
+i_var_ret_n       := 1 ;
+i_var_ret_n_error := 0 ;
+
+b_var_ret_n := Retain_N(i_GVF_MAN                  , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  102 (Decimal) *)
+b_var_ret_n := Retain_N(i_Prueba_Deseada           , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  103 (Decimal) *)
+b_var_ret_n := Retain_N(i_WC_MAN                   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  105 (Decimal) *)
+b_var_ret_n := Retain_N(i_PLC_mode_usuario         , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  114 (Decimal) *)
+b_var_ret_n := Retain_N(d_T_EQUIPO                 , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  143 (Decimal) *)
+b_var_ret_n := Retain_N(i_duracion_prueba_horas    , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  144 (Decimal) *)
+b_var_ret_n := Retain_N(i_timeout_descarga_ftp_seg , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  145 (Decimal) *)
+b_var_ret_n := Retain_N(i_ciclo_1_max_mSeg         , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  158 (Decimal) *)
+b_var_ret_n := Retain_N(i_ciclo_2_max_mSeg         , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  159 (Decimal) *)
+b_var_ret_n := Retain_N(i_ciclo_3_max_mSeg         , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  160 (Decimal) *)
+b_var_ret_n := Retain_N(i_P01_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  161 (Decimal) *)
+b_var_ret_n := Retain_N(i_P02_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  162 (Decimal) *)
+b_var_ret_n := Retain_N(i_P03_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  163 (Decimal) *)
+b_var_ret_n := Retain_N(i_P04_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  164 (Decimal) *)
+b_var_ret_n := Retain_N(i_P05_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  165 (Decimal) *)
+b_var_ret_n := Retain_N(i_P06_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  166 (Decimal) *)
+b_var_ret_n := Retain_N(i_P07_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  167 (Decimal) *)
+b_var_ret_n := Retain_N(i_P08_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  168 (Decimal) *)
+b_var_ret_n := Retain_N(i_P09_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  169 (Decimal) *)
+b_var_ret_n := Retain_N(i_P01_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  170 (Decimal) *)
+b_var_ret_n := Retain_N(i_P02_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  171 (Decimal) *)
+b_var_ret_n := Retain_N(i_P03_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  172 (Decimal) *)
+b_var_ret_n := Retain_N(i_P04_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  173 (Decimal) *)
+b_var_ret_n := Retain_N(i_P05_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  174 (Decimal) *)
+b_var_ret_n := Retain_N(i_P06_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  175 (Decimal) *)
+b_var_ret_n := Retain_N(i_P07_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  176 (Decimal) *)
+b_var_ret_n := Retain_N(i_P08_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  177 (Decimal) *)
+b_var_ret_n := Retain_N(i_P09_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  178 (Decimal) *)
+b_var_ret_n := Retain_N(i_P10_ciclo_selector       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  180 (Decimal) *)
+b_var_ret_n := Retain_N(i_P10_ejec_prog_ref_mSeg   , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  181 (Decimal) *)
+b_var_ret_n := Retain_N(i_HART_1_direccion         , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  183 (Decimal) *)
+b_var_ret_n := Retain_N(i_HART_1_Canal             , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  184 (Decimal) *)
+b_var_ret_n := Retain_N(i_HART_2_direccion         , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  192 (Decimal) *)
+b_var_ret_n := Retain_N(i_HART_2_Canal             , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo =  193 (Decimal) *)
+b_var_ret_n := Retain_N(i_posicion_combo_box_1     , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2106 (Decimal) *)
+b_var_ret_n := Retain_N(i_posicion_combo_box_2     , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2107 (Decimal) *)
+b_var_ret_n := Retain_N(ad_IHM_HORA_inicio_0       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2110 (Decimal) *)
+b_var_ret_n := Retain_N(ad_IHM_HORA_inicio_1       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2111 (Decimal) *)
+b_var_ret_n := Retain_N(ad_IHM_HORA_inicio_2       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2112 (Decimal) *)
+b_var_ret_n := Retain_N(ad_IHM_HORA_inicio_3       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2113 (Decimal) *)
+b_var_ret_n := Retain_N(ad_IHM_HORA_inicio_4       , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = 2114 (Decimal) *)
+
+b_var_ret_n := Retain_N(i_Numero_Prueba            , i_var_ret_n ) ;   d_vacio := VarRetNp() ;   (* Mapeo = n/a  (Decimal) *)
+

@@ -1,0 +1,15 @@
+#combinatory
+(* Rutina: F_Conf_r ---> Funcion Evaluar Config Real *)
+(* Tipo:   Funcion *)
+
+F_Conf_r := 0 ;
+
+if r_variable_valor <> ar_config[i_indice] then
+  s_campo_dato_1 := s_variable_nombre ;
+  s_campo_dato_2 := REAL2MSG(r_variable_valor) ;
+  s_campo_dato_3 := '' ;
+  s_campo_dato_4 := '' ;
+  d_vacio := F_Regist() ;
+  ar_config[i_indice] := r_variable_valor ;
+end_if ;
+

@@ -1,0 +1,36 @@
+#combinatory
+(* Rutina: f04h_Caudal_Volumen_Diluente *)
+(* Tipo:   Funcion *)
+
+f04h_Cau := 0 ;
+
+(* Rung 0 *)
+if b_Prueba_en_Progreso and ad_TIEMPO_prueba[7] > 0 then
+  r_Vol_Dil_Total := r_caudal_dil_BM / 86400.0 ;
+  r_Vol_dil_total_real := r_Vol_Dil_Total + r_Vol_dil_total_real ;
+  if ad_TIEMPO_prueba[7] <> 0 then
+    r_Qb_Dil_Estimado := r_Vol_dil_total_real/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  end_if;
+  r_Q_Crudo_Neto_Estimado := r_Q_Crudo_Estimado - r_Qb_Dil_Estimado ;
+  r_Vol_Crudo_Total_neto := r_Vol_Crudo_Total - r_Vol_Dil_Total ;
+end_if ;
+
+(* Rung 1 *)
+if b_Prueba_en_Progreso then
+  if ad_TIEMPO_prueba[7] <> 0 then
+    r_Qb_Dil_Estimado_sc := r_Vol_dil_total_real/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  end_if;
+  r_Q_Crudo_Neto_Estimado_sc := r_Q_Crudo_sc_Estimado - r_Qb_Dil_Estimado_sc ;
+  r_Vol_Dil_Total_sc := r_Vol_dil_total_real*1.0 ;
+  r_Vol_Crudo_Total_neto_sc := r_Vol_Crudo_Total_sc - r_Vol_Dil_Total_sc ;
+end_if ;
+
+(* Rung 2 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso then
+  r_Vol_dil_total_real := 0.0 ;
+  r_Qb_Dil_Estimado := 0.0 ;
+  r_Qb_Dil_Estimado_sc := 0.0 ;
+  r_Q_Crudo_Neto_Estimado := 0.0 ;
+  r_Q_Crudo_Neto_Estimado_sc := 0.0 ;
+end_if ;
+

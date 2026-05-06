@@ -1,0 +1,15 @@
+#R<r_PV
+#B<b_ControlAction
+#B<b_ProgOverrideReq
+#B<b_OperAutoReq
+#B<b_OperManualReq
+#R<r_SP
+#R<r_CVOverride
+#R<r_CVOper
+#R<r_KP
+#R<r_KI
+#R<r_KD
+#T<t_TS
+#R<r_FI_in
+#R>r_CVEU
+#R>r_FI_out

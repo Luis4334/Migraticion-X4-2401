@@ -1,0 +1,38 @@
+#combinatory
+(* Rutina: VarRet_B ---> Variables_Retenidas_B *)
+(* Tipo:   Funcion *)
+
+VarRet_B := 0 ;
+
+i_var_ret_b       := 1 ;
+i_var_ret_b_error := 0 ;
+
+b_var_ret_b := Retain_B(b_AUTO_GAS_01              , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    2 (Decimal) *)
+b_var_ret_b := Retain_B(b_DESHABILITA_PID          , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    3 (Decimal) *)
+b_var_ret_b := Retain_B(b_GVF_SW                   , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    4 (Decimal) *)
+b_var_ret_b := Retain_B(b_MAN_LC                   , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    5 (Decimal) *)
+b_var_ret_b := Retain_B(b_MAN_PC                   , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    6 (Decimal) *)
+b_var_ret_b := Retain_B(b_PB_PVT                   , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    8 (Decimal) *)
+b_var_ret_b := Retain_B(b_PID_POSIC_SW             , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =    9 (Decimal) *)
+b_var_ret_b := Retain_B(b_Sel_T_baja               , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   11 (Decimal) *)
+b_var_ret_b := Retain_B(b_SEL_VLV_GAS_01           , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   12 (Decimal) *)
+b_var_ret_b := Retain_B(b_SW_DIL_MEDIDO_CALC       , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   13 (Decimal) *)
+b_var_ret_b := Retain_B(b_Sw_Wedge_Gas             , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   14 (Decimal) *)
+b_var_ret_b := Retain_B(b_VI_SW                    , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   15 (Decimal) *)
+b_var_ret_b := Retain_B(b_WC_SW                    , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   16 (Decimal) *)
+b_var_ret_b := Retain_B(b_sw_AM_Laminar_Wedge_x    , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   80 (Decimal) *)
+b_var_ret_b := Retain_B(b_sw_AM_Laminar_Wedge_y    , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   81 (Decimal) *)
+b_var_ret_b := Retain_B(b_Sw_Wedge_Gas_2           , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   83 (Decimal) *)
+b_var_ret_b := Retain_B(b_Control_PID_Gas          , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo =   99 (Decimal) *)
+b_var_ret_b := Retain_B(b_habilitar_Str_ModB       , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2001 (Decimal) *)
+b_var_ret_b := Retain_B(b_habilitar_MBus_Son       , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2002 (Decimal) *)
+b_var_ret_b := Retain_B(b_habilitar_MBus_Vis       , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2003 (Decimal) *)
+b_var_ret_b := Retain_B(b_habilitar_F_HART         , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2004 (Decimal) *)
+b_var_ret_b := Retain_B(b_habilitar_Loggers        , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2005 (Decimal) *)
+b_var_ret_b := Retain_B(b_HART_1_hab_comunic       , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2007 (Decimal) *)
+b_var_ret_b := Retain_B(b_HART_2_hab_comunic       , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2008 (Decimal) *)
+b_var_ret_b := Retain_B(b_externa                  , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2021 (Decimal) *)
+b_var_ret_b := Retain_B(b_SEL_LAMINAR              , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2022 (Decimal) *)
+b_var_ret_b := Retain_B(b_IHM_PB_miu               , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2023 (Decimal) *)
+b_var_ret_b := Retain_B(b_sel_tipo_instrum_dil     , i_var_ret_b ) ;   d_vacio := VarRetBp() ;   (* Mapeo = 2031 (Decimal) *)
+

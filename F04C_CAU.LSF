@@ -1,0 +1,117 @@
+#combinatory
+(* Rutina: f04c_Caudal_Wedge *)
+(* Tipo:   Funcion *)
+
+f04c_Cau := 0 ;
+
+(* Rung 0 *)
+r_z := r_m * r_D_Wedge ;
+
+(* Rung 1 *)
+r_D_Wedge1 := r_D_Wedge / 25.4 ;
+
+(* Rung 2 *)
+if r_D_Wedge <> 0.0 then
+  r_fi := 2.0*acos(1.0-(2.0*r_z/r_D_Wedge)) ;
+end_if ;
+
+(* Rung 3 *)
+(* r_A_cd := 3.141593*(r_D_Wedge^2)/4 ; *)
+r_A_cd := 3.141593*pow(r_D_Wedge,2.0)/4.0 ;
+
+(* Rung 4 *)
+(* r_Ao_cd := r_A_cd-(r_D_Wedge^2*(2*3.141593-r_fi+(2*(1-(2*r_z/r_D_Wedge))*SIN(r_fi/2)))/8) ; *)
+if r_D_Wedge <> 0.0 then
+  r_Ao_cd := r_A_cd-(pow(r_D_Wedge,2.0)*(2.0*3.141593-r_fi+(2.0*(1.0-(2.0*r_z/r_D_Wedge))*SIN(r_fi/2.0)))/8.0) ;
+end_if ;
+
+(* Rung 5 *)
+(* r_Beta_cd := SQR(r_fi/(2*3.141593)-(1/3.141593*(1-(2*r_z/r_D_Wedge))*SQR(r_z/r_D_Wedge-((r_z/r_D_Wedge)^2)))) ; *)
+if r_D_Wedge <> 0.0 then
+  r_Beta_cd := sqrt(r_fi/(2.0*3.141593)-(1.0/3.141593*(1.0-(2.0*r_z/r_D_Wedge))*sqrt(r_z/r_D_Wedge-pow((r_z/r_D_Wedge),2.0)))) ;
+end_if ;
+
+(* Rung 6 *)
+(* r_Cd_Beta := 0.5433+(0.2453*(1-(r_Beta^2))) ; *)
+r_Cd_Beta := 0.5433+(0.2453*(1.0-pow(r_Beta_cd,2.0))) ;
+
+(* Rung 7 *)
+if r_d_m_PT <> 0.0 then
+  r_Q_Mezcla_W := r_K_wedge*r_Cd_Beta*r_Ao_cd/1000000.0*sqrt(2.0*r_DP_W*248.84/(r_d_m_PT*1000.0))+(r_AK_W/543600.0) ;
+end_if ;
+
+(* Rung 8 *)
+r_Q_Liquido_W := (1.0-(r_GVoidF/100.0))*r_Q_Mezcla_W ;
+
+(* Rung 9 *)
+r_Qb_Liquido_W := r_Q_Liquido_W*3600.0*151.0 ;
+
+(* Rung 10 *)
+r_Qb_Liquido_sc_W := r_Q_Crudo_sc_W+r_Q_W_sc_W ;
+
+(* Rung 11 *)
+r_Q_Crudo_W := (1.0-(r_WC/100.0))*r_Q_Liquido_W*3600.0*151.0 ;
+
+(* Rung 12 *)
+if r_Bo <> 0.0 then
+  r_Q_Crudo_sc_W := r_Coil*(1.0/r_Bo)*r_Q_Crudo_W ;
+end_if ;
+
+(* Rung 13 *)
+(* Tiene AFI *)
+(* r_Q_Dil_lina_W := r_C_Dil_T/r_C_Dil_T2*r_Q_Dil ; *)
+
+(* Rung 14 *)
+(* Tiene AFI *)
+(* r_Q_Dil_sc_W := r_C_Dil_T*r_Q_Dil ; *)
+
+(* Rung 15 *)
+(* Tiene AFI *)
+(* r_Q_Crudo_W_neto := r_Q_Crudo_W - r_Q_Dil_lina_W ; *)
+
+(* Rung 16 *)
+(* Tiene AFI *)
+(* r_Q_Crudo_sc_W_neto := r_Q_Crudo_sc_W - r_Q_Dil_sc_W ; *)
+
+(* Rung 17 *)
+r_Q_Dil_lina_W := 0.0 ;
+r_Q_Dil_sc_W := 0.0 ;
+r_Q_Crudo_W_neto := 0.0 ;
+r_Q_Crudo_sc_W_neto := 0.0 ;
+
+(* Rung 18 *)
+if r_Q_Liquido_W <> 0.0 then
+  r_Q_W_W := r_WC/100.0*r_Q_Liquido_W*3600.0*151.0 ;
+end_if ;
+
+(* Rung 19 *)
+r_Q_W_sc_W := r_Q_W_W*r_CW_TP ;
+
+(* Rung 20 *)
+if r_Q_Mezcla_W <> 0.0 then
+  r_Q_gat_W := r_GVoidF/100.0*r_Q_Mezcla_W*35.31467*3600.0*24.0 ;
+end_if ;
+
+(* Rung 21 *)
+(* Tiene AFI *)
+(* r_Q_gas_T_W := r_Q_gas+(r_Q_gat_W/1000.0) ; *)
+
+(* Rung 22 *)
+r_Q_gat_sc_W := r_Ee_PT * r_Q_gat_W ;
+
+(* Rung 23 *)
+r_Q_gas_T_W := r_Q_gas+(r_Q_gat_sc_W/1000.0) ;
+
+(* Rung 24 *)
+r_Qgsol_W := r_Rso_PT * r_Q_Crudo_sc_W ;
+
+(* Rung 25 *)
+r_Q_gas_T_sc_W := r_Q_gas_STD+((r_Q_gat_sc_W+r_Qgsol_W)/1000.0) ;
+
+(* Rung 26 *)
+if r_miu_Oil <> 0.0 then
+  if r_D_Wedge <> 0.0 then
+    r_RE_W := r_d_m_PT*1000.0*r_Q_Mezcla_W/(3.1415925/4.0*r_miu_Oil/1000.0*r_D_Wedge/1000.0) ;
+  end_if ;
+end_if ;
+

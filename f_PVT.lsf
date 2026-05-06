@@ -1,0 +1,561 @@
+#combinatory
+(* Rutina: f_PVT ------> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_PVT := 0 ;
+
+(* PVT *)
+
+(* 1. Datos que pueden Variar *)
+
+if b_probar_mejoras then
+
+end_if ;
+
+(* 2. Constantes *)
+
+r_PVT_B27  := 1015.0 ;
+
+r_PVT_C6   := 157.0 ;
+
+r_PVT_E39  := 1.0 ;
+
+r_PVT_E40  := 2.0 ;
+
+r_PVT_E41  := 3.0 ;
+
+r_PVT_E42  := 4.0 ;
+
+r_PVT_E43  := 5.0 ;
+
+r_PVT_E44  := 6.0 ;
+
+r_PVT_E45  := 7.0 ;
+
+r_PVT_G6   := 60.0 ;
+
+r_PVT_H25  := 5.0 ;
+
+r_PVT_I6   := 180000.0 ;
+
+r_PVT_L5   := 0.0 ;
+
+(* 3. Formulas*)
+
+r_PVT_B6   := r_Calculo1_C10 ;
+
+r_PVT_B12  := r_PVT_E54 ;
+
+r_PVT_B16  := r_PVT_E94 ;
+
+r_PVT_B20  := r_PVT_E142 ;
+
+r_PVT_B26  := r_PVT_B12 ;
+
+r_PVT_B28  := 1.0-(r_PVT_B26/r_PVT_B27) ;
+
+r_PVT_C12  := r_PVT_E63 ;
+
+r_PVT_C16  := r_PVT_E102 ;
+
+r_PVT_C20  := r_PVT_E151 ;
+
+r_PVT_C26  := r_PVT_C12 ;
+
+r_PVT_C27  := r_Data1_F36 ;
+
+r_PVT_C28  := 1.0-(r_PVT_C26/r_PVT_C27) ;
+
+r_PVT_C49  := r_PVT_E6*(1.0+5.912*pow(10.0,-5.0)*r_PVT_F6*r_PVT_H6*LOG((r_PVT_G6+14.7)/114.7)) ;
+
+r_PVT_C50  := pow(r_PVT_D6/r_PVT_E6,0.816)*pow(r_PVT_C6,0.172)/pow(r_PVT_F6,0.989) ;
+ 
+if r_PVT_F6<=10.0 then
+  r_PVT_C51 :=12.847 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_C51 := 25.2755 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_C51 := 216.4711 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_C52 := 0.05958 ;
+else
+  r_PVT_C52 := 0.0315 ;
+end_if ;
+
+r_PVT_C59 := pow(10.0,2.8869-pow(14.1811-3.3093*LOG(r_PVT_B6),0.5)) ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_C60 := 12.2651 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_C60 := 15.0057 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_C60 := 112.9251 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_C61 := 0.05958 ;
+else
+  r_PVT_C61 := 0.0315 ;
+end_if ;
+
+r_PVT_C69  := r_PVT_G33/r_PVT_E67 ;
+
+r_PVT_C71  := (0.62-0.23*r_PVT_E69)*r_PVT_C69+(0.066/(r_PVT_E69-0.86)-0.037)*pow(r_PVT_C69,2.0)+0.32*pow(r_PVT_C69,6.0)/pow(10.0,9.0*(r_PVT_E69-1.0)) ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_C82 := 4.677*pow(10.0,-4.0) ;
+else
+  r_PVT_C82 := 4.67*pow(10.0,-4.0) ;
+end_if ;
+
+r_PVT_C83  := r_PVT_E63*pow(r_PVT_E6/r_PVT_E50,0.526)+0.968*r_PVT_C6 ;
+
+r_PVT_C98  := 8.15839-6.12265*pow(10.0,-2.0)*r_PVT_C6+1.91663*pow(10.0,-4.0)*pow(r_PVT_C6,2.0)-2.1654*pow(10.0,-7.0)*pow(r_PVT_C6,3.0) ;
+
+r_PVT_C108 := 3.0324-0.02023*r_PVT_F6 ;
+
+r_PVT_C121 := 3.5+986.0/(r_PVT_C6+460.0)+0.01*r_PVT_D119 ;
+
+r_PVT_C147 := 3.8546-0.000134*r_PVT_B6 ;
+
+r_PVT_D6   := r_Data1_F12 ;
+
+r_PVT_D12  := r_PVT_E73 ;
+
+r_PVT_D16  := r_PVT_E114 ;
+
+r_PVT_D20  := r_PVT_E155 ;
+
+r_PVT_D26  := r_PVT_D16 ;
+
+r_PVT_D27  := r_Data1_F37 ;
+
+r_PVT_D28  := 1.0-(r_PVT_D26/r_PVT_D27) ;
+
+r_PVT_D92  := -1.0001*pow(10.0,-2.0)+1.33391*pow(10.0,-4.0)*r_PVT_C6+5.50654*pow(10.0,-7.0)*pow(r_PVT_C6,2.0) ;
+
+r_PVT_D100 := pow(10.0,(-0.0840655*pow(r_PVT_C6,-0.285854)*r_PVT_I6*pow(10.0,-4.0))) ;
+
+r_PVT_D112 := 10.715*pow(r_PVT_E63+100.0,-0.515) ;
+
+r_PVT_D119 := 28.96*r_PVT_E6 ;
+
+r_PVT_D138 := 0.27*r_PVT_C69/(r_PVT_E73*r_PVT_E69) ;
+
+r_PVT_E6   := r_Data1_F18 ;
+
+r_PVT_E12  := r_PVT_E77 ;
+
+r_PVT_E16  := r_PVT_E123 ;
+
+r_PVT_E20  := r_PVT_E159 ;
+
+r_PVT_E26  := r_PVT_E12 ;
+
+r_PVT_E27  := r_Data1_F35 ;
+
+r_PVT_E28  := 1.0-(r_PVT_E26/r_PVT_E27) ;
+
+r_PVT_E47  := r_PVT_H25 ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_E49 := 27.64 ;
+else
+  r_PVT_E49 := 56.06 ;
+end_if ;
+
+r_PVT_E50  := 141.5/(131.5+r_PVT_F6) ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_E51 := 0.9636 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_E51 := 0.7617 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_E51 := 0.6922 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_E52 :=0.7972 ;
+else
+  r_PVT_E52 :=0.7587 ;
+end_if ;
+
+if r_PVT_E47=1.0 then
+  r_PVT_E54 := 18.2*(pow(r_PVT_D6/r_PVT_E6,0.83)*pow(10.0,0.00091*r_PVT_C6-0.0125*r_PVT_F6)-1.4) ;
+else
+  if r_PVT_E47=2.0 then
+    r_PVT_E54 := pow(r_PVT_E49*(r_PVT_D6/r_PVT_C49)*pow(10.0,-r_PVT_G49*r_PVT_F6/(r_PVT_C6+460.0)),1.0/r_PVT_I49) ;
+  else
+    if r_PVT_E47=3.0 then
+      r_PVT_E54 := pow(10.0,1.7669+1.7447*LOG(r_PVT_C50)-0.30218*pow(LOG(r_PVT_C50),2.0)) ;
+    else
+      if r_PVT_E47=4.0 then
+        r_PVT_E54 := 84.88*(pow(r_PVT_D6/r_PVT_E6,0.53)*pow(10.0,0.000922*r_PVT_C6-0.0072*r_PVT_F6)) ;
+      else
+        if r_PVT_E47=5.0 then
+          r_PVT_E54 := r_PVT_C51*(pow(r_PVT_D6/r_PVT_E6,r_PVT_E51)*pow(10.0,r_PVT_G51*r_PVT_C6-r_PVT_I51*r_PVT_F6)) ;
+        else
+          if r_PVT_E47=6.0 then
+            r_PVT_E54 := 5.38088*pow(10.0,-3.0)*pow(r_PVT_D6,0.715082)*pow(r_PVT_E6,-1.87784)*pow(r_PVT_E50,3.1437)*pow(r_PVT_C6+460.0,1.32657) ;
+          else
+            if r_PVT_E47=7.0 then
+              r_PVT_E54 := pow(r_PVT_D6/(r_PVT_C52*pow(r_PVT_G50,r_PVT_E52)*pow(10.0,r_PVT_G52*r_PVT_F6/(r_PVT_C6+460.0))),r_PVT_I52) ;
+            end_if ;
+          end_if ;
+        end_if ;
+      end_if ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_E60 := 0.03045 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_E60 := 0.0152 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_E60 := 0.0248 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_E61 := 0.7972 ;
+else
+  r_PVT_E61 := 0.7587 ;
+end_if ;
+
+if r_PVT_E47=1.0 then
+  r_PVT_E63 := r_PVT_E6*pow((r_PVT_B6/18.2+1.4)*pow(10.0,0.0125*r_PVT_F6-0.00091*r_PVT_C6),1.2048) ;
+else
+  if r_PVT_E47=2.0 then
+    r_PVT_E63 := r_PVT_C49*pow(r_PVT_B6,r_PVT_I49)/r_PVT_E49*pow(10.0,r_PVT_G49*r_PVT_F6/(r_PVT_C6+460.0)) ;
+  else
+    if r_PVT_E47=3.0 then
+      r_PVT_E63 := r_PVT_E6*pow(r_PVT_C59*(pow(r_PVT_F6,0.989)/pow(r_PVT_C6,0.172)),1.2255) ;
+    else
+      if r_PVT_E47=4.0 then
+        r_PVT_E63 := r_PVT_E6*pow((r_PVT_B6/84.88)*pow(10.0,0.0072*r_PVT_F6-0.000922*r_PVT_C6),1.8868) ;
+      else
+        if r_PVT_E47=5.0 then
+          r_PVT_E63 := r_PVT_E6*pow(r_PVT_B6*(pow(10.0,r_PVT_E60*r_PVT_F6-r_PVT_G60*r_PVT_C6)/r_PVT_C60),r_PVT_I60) ;
+        else
+          if r_PVT_E47=6.0 then
+            r_PVT_E63 := pow(185.84321*r_PVT_B6*pow(r_PVT_E6,1.87784)*pow(r_PVT_E50,-3.1437)/(pow(r_PVT_C6+460.0,1.32657)),1.3984) ;
+          else
+            if r_PVT_E47=7.0 then
+              r_PVT_E63 := r_PVT_C61*pow(r_PVT_G50,r_PVT_E61)*pow(r_PVT_B6,r_PVT_G61)*pow(10.0,r_PVT_I61*r_PVT_F6/(r_PVT_C6+460.0)) ;
+            end_if ;
+          end_if ;
+        end_if ;
+      end_if ;
+    end_if ;
+  end_if ;
+end_if ;
+
+r_PVT_E67  := 677.0+15.0*r_PVT_E6-37.5*pow(r_PVT_E6,2.0) ;
+
+r_PVT_E69  := (r_PVT_G34+460.0)/r_PVT_G67 ;
+
+r_PVT_E71  := 0.132-0.32*LOG(r_PVT_E69) ;
+
+r_PVT_E73  := r_PVT_G69+(1.0-r_PVT_G69)/pow(2.718281828,r_PVT_C71)+r_PVT_E71*pow(r_PVT_C69,r_PVT_G71) ;
+
+r_PVT_E77  := 0.00504*r_PVT_E73*(r_PVT_C6+460.0)/r_PVT_B6 ;
+
+r_PVT_E81  := 141.5/(131.5+r_PVT_F6) ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_E82 := 1.751*pow(10.0,-5.0) ;
+else
+  r_PVT_E82 := 1.1*pow(10.0,-5.0) ;
+end_if ;
+
+r_PVT_E83  := 1.69*pow(r_PVT_B6,-0.0429)*pow(10.0,-0.000796*r_PVT_C6) ;
+
+if r_PVT_E47=1.0 then
+  r_PVT_E84 := 0.9759+1.2*pow(10.0,-4.0)*pow(r_PVT_E63*pow(r_PVT_E6/r_PVT_E81,0.5)+1.25*r_PVT_C6,1.2) ;
+else
+  if r_PVT_E47=2.0 then
+    r_PVT_E84 := 1.0+r_PVT_C82*r_PVT_E63+r_PVT_E82*(r_PVT_C6-60.0)*(r_PVT_F6/r_PVT_C49)+r_PVT_G82*r_PVT_E63*(r_PVT_C6-60.0)*(r_PVT_F6/r_PVT_C49) ;
+  else
+    if r_PVT_E47=3.0 then
+      r_PVT_E84 := 1.0+pow(10.0,-6.58511+2.91329*LOG(r_PVT_C83)-0.27683*pow(LOG(r_PVT_C83),2.0)) ;
+    else
+      if r_PVT_E47=4.0 then
+        r_PVT_E84 := 2.49*pow(r_PVT_E63/r_PVT_E6,0.1046)*pow(r_PVT_B6,-0.0526)*pow(10.0,-0.48*r_PVT_E83) ;
+      else
+        if r_PVT_E47=5.0 then
+          r_PVT_E84 := 1.022+4.857*pow(10.0,-4.0)*r_PVT_E63-2.009*pow(10.0,-6.0)*(r_PVT_C6-60.0)*(r_PVT_F6/r_PVT_E6)+17.569*pow(10.0,-9.0)*r_PVT_E63*(r_PVT_C6-60.0)*(r_PVT_F6/r_PVT_E6) ;
+        else
+          if r_PVT_E47=6.0 then
+            r_PVT_E84 := 0.497069+0.862963*pow(10.0,-3.0)*(r_PVT_C6+460.0)+0.1852594*pow(10.0,-2.0)*r_PVT_G83+0.318099*pow(10.0,-5.0)*pow(r_PVT_G83,2.0) ;
+          else
+            if r_PVT_E47=7.0 then
+              r_PVT_E84 := 0.98496+0.0001*pow(pow(r_PVT_E63,0.755)*pow(r_PVT_G50,0.25)*pow(r_PVT_E81,-1.5)+0.45*r_PVT_C6,1.5) ;
+            end_if ;
+          end_if ;
+        end_if ;
+      end_if ;
+    end_if ;
+  end_if ;
+end_if ;
+
+r_PVT_E88  := r_PVT_E84+(r_PVT_D6-r_PVT_E63)*r_PVT_E77 ;
+
+r_PVT_E94  := (1.0+r_PVT_G92)*(1.0+r_PVT_D92) ;
+
+r_PVT_E98  := 1.01021*pow(10.0,-2.0)-7.44241*pow(10.0,-5.0)*r_PVT_C6+3.05553*pow(10.0,-7.0)*pow(r_PVT_C6,2.0)-2.94883*pow(10.0,-10.0)*pow(r_PVT_C6,3.0) ;
+
+r_PVT_E102 := (r_PVT_C98+r_PVT_E98*r_PVT_B6+r_PVT_G98*pow(r_PVT_B6,2.0))*r_PVT_D100 ;
+
+r_PVT_E108 := pow(10.0,r_PVT_C108) ;
+
+r_PVT_E110 := pow(10.0,r_PVT_G108)-1.0 ;
+
+r_PVT_E114 := r_PVT_D112*pow(r_PVT_E110,r_PVT_G112) ;
+
+r_PVT_E121 := 2.4-0.2*r_PVT_C121 ;
+
+r_PVT_E123 := r_PVT_G121*pow(2.718281828,r_PVT_C121*pow(r_PVT_G119,r_PVT_E121))*pow(10.0,-4.0) ;
+
+r_PVT_E128 := pow(2.718281828,1.003-1.479*pow(10.0,-2.0)*r_PVT_C6+1.982*pow(10.0,-5.0)*pow(r_PVT_C6,2.0)) ;
+
+r_PVT_E134 := pow(2.718281828,-7.573-1.45*LOG(r_PVT_B6)/r_LOG_e-0.383*LOG(r_PVT_E54)/r_LOG_e+1.402*LOG(r_PVT_C6)/r_LOG_e+0.256*LOG(r_PVT_F6)/r_LOG_e+0.449*LOG(r_PVT_E63)/r_LOG_e) ;
+
+r_PVT_E140 := 1.0/r_PVT_C69-0.27/(pow(r_PVT_E73,2.0)*r_PVT_E69)*(r_PVT_G139/(1.0+r_PVT_D138/r_PVT_E73*r_PVT_G139)) ;
+
+r_PVT_E142 := r_PVT_E140/r_PVT_E67 ;
+
+r_PVT_E147 := -0.01052+4.77*pow(10.0,-7.0)*r_PVT_B6 ;
+
+r_PVT_E149 := (r_PVT_C147+r_PVT_E147*r_PVT_C6+r_PVT_G147*pow(r_PVT_C6,2.0))/pow(10.0,6.0) ;
+
+r_PVT_E151 := r_PVT_E149*(1.0+0.0088*r_PVT_E102) ;
+
+r_PVT_E155 := (350.0*r_PVT_E81+29.0*r_PVT_E6*r_PVT_E63/379.0)/(5.615*r_PVT_E84) ;
+
+r_PVT_E159 := r_PVT_B6*r_PVT_D119/(r_PVT_E73*10.73*(r_PVT_C6+460.0)) ;
+
+r_PVT_E163 := 62.368+0.438603*pow(10.0,-4.0)*r_PVT_I6+1.60074*pow(10.0,-11.0)*pow(r_PVT_I6,2.0) ;
+
+r_PVT_E165 := r_PVT_E163/r_PVT_E94 ;
+
+r_PVT_E171 := (r_PVT_K19-r_PVT_K5)/15.0 ;
+
+r_PVT_E172 := (r_PVT_L19-r_PVT_L5)/15.0 ;
+
+r_PVT_F6   := r_Data1_F7 ;
+
+r_PVT_F12  := r_PVT_E84 ;
+
+r_PVT_F16  := r_PVT_E128 ;
+
+r_PVT_F20  := r_PVT_E165 ;
+
+r_PVT_F26  := r_PVT_F12 ;
+
+r_PVT_F27  := r_Data1_F34 ;
+
+r_PVT_F28  := 1.0-(r_PVT_F26/r_PVT_F27) ;
+
+r_PVT_G12  := r_PVT_E88 ;
+
+r_PVT_G16  := r_PVT_E134 ;
+
+r_PVT_G33  := r_PVT_B6 ;
+
+r_PVT_G34  := r_PVT_C6 ;
+
+r_PVT_G42  := (r_PVT_E47) ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_G49 := 11.172 ;
+else
+  r_PVT_G49 := 10.393 ;
+end_if ;
+
+r_PVT_G50  := r_PVT_E6*(1.0+0.1595*pow(r_PVT_F6,0.4078)*pow(r_PVT_H6,-0.2466)*LOG((r_PVT_G6+14.7)/114.7)) ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_G51 := 0.000993 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_G51 := 0.000835 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_G51 := -0.000427 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_G52 := 13.1405 ;
+else
+  r_PVT_G52 := 11.2895 ;
+end_if ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_G60 := 0.0 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_G60 := 4.484*pow(10.0,-4.0) ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_G60 := -1.469*pow(10.0,-3.0) ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_G61 := 1.0014 ;
+else
+  r_PVT_G61 := 1.0937 ;
+end_if ;
+
+r_PVT_G67  := 168.0+325.0*r_PVT_E6-12.5*pow(r_PVT_E6,2.0) ;
+
+r_PVT_G69  := 1.39*pow(r_PVT_E69-0.92,0.5)-0.36*r_PVT_E69-0.101 ;
+
+r_PVT_G71  := pow(10.0,0.3106-0.49*r_PVT_E69+0.1824*pow(r_PVT_E69,2.0)) ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_G82 := -1.8106*pow(10.0,-8.0) ;
+else
+  r_PVT_G82 := 1.337*pow(10.0,-9.0) ;
+end_if ;
+
+r_PVT_G83  := pow(r_PVT_E63,0.74239)*pow(r_PVT_E6,0.323294)*pow(r_PVT_E50,-1.20204) ;
+
+r_PVT_G92  := -1.95301*pow(10.0,-9.0)*r_PVT_B6*r_PVT_C6-1.72834*pow(10.0,-13.0)*pow(r_PVT_B6,2.0)*r_PVT_C6-3.58922*pow(10.0,-7.0)*r_PVT_B6-2.25341*pow(10.0,-10.0)*pow(r_PVT_B6,2.0) ;
+
+r_PVT_G98  := (-9.02505+0.130237*r_PVT_C6-8.53425*pow(10.0,-4.0)*pow(r_PVT_C6,2.0)+2.34122*pow(10.0,-6.0)*pow(r_PVT_C6,3.0)-2.37049*pow(10.0,-9.0)*pow(r_PVT_C6,4.0))*pow(10.0,-7.0) ;
+
+r_PVT_G108 := r_PVT_E108*pow(r_PVT_C6,-1.163) ;
+
+r_PVT_G112 := 5.44*pow(r_PVT_E63+150.0,-0.338) ;
+
+r_PVT_G119 := r_PVT_B6*r_PVT_D119/(10.73*r_PVT_E73*(r_PVT_C6+460.0))/62.4 ;
+
+r_PVT_G121 := (9.4+0.02*r_PVT_D119)*pow(r_PVT_C6+460.0,1.5)/(209.0+19.0*r_PVT_D119+(r_PVT_C6+460.0)) ;
+
+r_PVT_G139 := 0.3265-1.07/r_PVT_E69-0.5339/pow(r_PVT_E69,3.0)+0.01569/pow(r_PVT_E69,4.0)-0.05165/pow(r_PVT_E69,5.0)+2.0*r_PVT_D138*(0.5475-0.7361/r_PVT_E69+0.1844/pow(r_PVT_E6,2.0))-5.0*r_PVT_D138*0.1056/r_PVT_E69*(-0.7361+0.1844/r_PVT_E69)+2.0*r_PVT_D138*0.6134/pow(r_PVT_E69,3.0)*(1.0+0.721*pow(r_PVT_D138,2.0)-pow(0.721*pow(r_PVT_D138,2.0),2.0))*pow(2.718281828,-0.721*pow(r_PVT_D138,2.0)) ;
+
+r_PVT_G147 := 3.9267*pow(10.0,-5.0)-8.8*pow(10.0,-10.0)*r_PVT_B6 ;
+
+r_PVT_H6   := r_Data1_F24 ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_I49 := 1.0937 ;
+else
+  r_PVT_I49 := 1.187 ;
+end_if ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_I51 := 0.03417 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_I51 := 0.011292 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_I51 := 0.02314 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_I52 := 0.9966 ;
+else
+  r_PVT_I52 := 0.9143 ;
+end_if ;
+
+if r_PVT_F6<=10.0 then
+  r_PVT_I60 := 0.9669 ;
+else
+  if r_PVT_F6>10.0 and r_PVT_F6<=35.0 then
+    r_PVT_I60 := 1.095 ;
+  else
+    if r_PVT_F6>35.0 and r_PVT_F6<=45.0 then
+      r_PVT_I60 := 1.129 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+if r_PVT_F6<=30.0 then
+  r_PVT_I61 := 13.1405 ;
+else
+  r_PVT_I61 := 11.2895 ;
+end_if ;
+
+r_PVT_K5   := r_PVT_H6 ;
+
+r_PVT_K6   := r_PVT_K5+r_PVT_E171 ;
+
+r_PVT_K7   := r_PVT_K6+r_PVT_E171 ;
+
+r_PVT_K8   := r_PVT_K7+r_PVT_E171 ;
+
+r_PVT_K9   := r_PVT_K8+r_PVT_E171 ;
+
+r_PVT_K10  := r_PVT_K9+r_PVT_E171 ;
+
+r_PVT_K11  := r_PVT_K10+r_PVT_E171 ;
+
+r_PVT_K12  := r_PVT_K11+r_PVT_E171 ;
+
+r_PVT_K13  := r_PVT_K12+r_PVT_E171 ;
+
+r_PVT_K14  := r_PVT_K13+r_PVT_E171 ;
+
+r_PVT_K15  := r_PVT_K14+r_PVT_E171 ;
+
+r_PVT_K16  := r_PVT_K15+r_PVT_E171 ;
+
+r_PVT_K17  := r_PVT_K16+r_PVT_E171 ;
+
+r_PVT_K18  := r_PVT_K17+r_PVT_E171 ;
+
+r_PVT_K19  := r_Data1_F26 ;
+
+r_PVT_L6   := r_PVT_L5+r_PVT_E172 ;
+
+r_PVT_L7   := r_PVT_L6+r_PVT_E172 ;
+
+r_PVT_L8   := r_PVT_L7+r_PVT_E172 ;
+
+r_PVT_L9   := r_PVT_L8+r_PVT_E172 ;
+
+r_PVT_L10  := r_PVT_L9+r_PVT_E172 ;
+
+r_PVT_L11  := r_PVT_L10+r_PVT_E172 ;
+
+r_PVT_L12  := r_PVT_L11+r_PVT_E172 ;
+
+r_PVT_L13  := r_PVT_L12+r_PVT_E172 ;
+
+r_PVT_L14  := r_PVT_L13+r_PVT_E172 ;
+
+r_PVT_L15  := r_PVT_L14+r_PVT_E172 ;
+
+r_PVT_L16  := r_PVT_L15+r_PVT_E172 ;
+
+r_PVT_L17  := r_PVT_L16+r_PVT_E172 ;
+
+r_PVT_L18  := r_PVT_L17+r_PVT_E172 ;
+
+r_PVT_L19  := r_Data1_C8 ;

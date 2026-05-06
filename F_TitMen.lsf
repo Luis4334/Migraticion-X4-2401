@@ -1,0 +1,133 @@
+#combinatory
+(* Rutina: F_TitMen ---> Funcion_Titulo_Mensaje *)
+(* Tipo:   Funcion *)
+
+F_TitMen := 0 ;
+
+
+
+(* 1. Evaluacion del Parametro b_campo_final *)
+if b_campo_final then
+  s_campo_desc := s_campo_desc + '$0D' + '$0A' ;
+  s_campo_dato := s_campo_dato + '$0D' + '$0A' ;
+else
+  s_campo_desc := s_campo_desc + ',' ;
+  s_campo_dato := s_campo_dato + ',' ;
+end_if ;
+
+
+
+(* 2. Evaluacion de la Cantidad de Caracteres del Titulo *)
+case i_linea_titu_i of
+  01: if mlen(s_linea_titu_01) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  02: if mlen(s_linea_titu_02) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  03: if mlen(s_linea_titu_03) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  04: if mlen(s_linea_titu_04) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  05: if mlen(s_linea_titu_05) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  06: if mlen(s_linea_titu_06) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  07: if mlen(s_linea_titu_07) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  08: if mlen(s_linea_titu_08) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  09: if mlen(s_linea_titu_09) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+      end_if ;
+  10: if mlen(s_linea_titu_10) + mlen(s_campo_desc) > 255 then
+        i_linea_titu_i := i_linea_titu_i + 1 ;
+        (* Cuando es superado el "Limite Maximo de Caracteres", *)
+        (* se asigna el valor 11, el cual sera interpretado *)
+        (* como: "Error de Cantidad de Caracteres Excedidos" *)
+      end_if ;
+end_case; 
+
+
+
+(* 3. Llenado del Titulo *)
+case i_linea_titu_i of
+  01: s_linea_titu_01 := s_linea_titu_01 + s_campo_desc ;
+  02: s_linea_titu_02 := s_linea_titu_02 + s_campo_desc ;
+  03: s_linea_titu_03 := s_linea_titu_03 + s_campo_desc ;
+  04: s_linea_titu_04 := s_linea_titu_04 + s_campo_desc ;
+  05: s_linea_titu_05 := s_linea_titu_05 + s_campo_desc ;
+  06: s_linea_titu_06 := s_linea_titu_06 + s_campo_desc ;
+  07: s_linea_titu_07 := s_linea_titu_07 + s_campo_desc ;
+  08: s_linea_titu_08 := s_linea_titu_08 + s_campo_desc ;
+  09: s_linea_titu_09 := s_linea_titu_09 + s_campo_desc ;
+  10: s_linea_titu_10 := s_linea_titu_10 + s_campo_desc ;
+end_case; 
+
+
+
+(* 4. Evaluacion de la Cantidad de Caracteres del Mensaje *)
+case i_linea_mens_i of
+  01: if mlen(s_linea_mens_01) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  02: if mlen(s_linea_mens_02) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  03: if mlen(s_linea_mens_03) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  04: if mlen(s_linea_mens_04) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  05: if mlen(s_linea_mens_05) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  06: if mlen(s_linea_mens_06) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  07: if mlen(s_linea_mens_07) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  08: if mlen(s_linea_mens_08) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  09: if mlen(s_linea_mens_09) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+      end_if ;
+  10: if mlen(s_linea_mens_10) + mlen(s_campo_dato) > 255 then
+        i_linea_mens_i := i_linea_mens_i + 1 ;
+        (* Cuando es superado el "Limite Maximo de Caracteres", *)
+        (* se asigna el valor 11, el cual sera interpretado *)
+        (* como: "Error de Cantidad de Caracteres Excedidos" *)
+      end_if ;
+end_case; 
+
+
+
+(* 5. Llenado del Mensaje *)
+case i_linea_mens_i of
+  01: s_linea_mens_01 := s_linea_mens_01 + s_campo_dato ;
+  02: s_linea_mens_02 := s_linea_mens_02 + s_campo_dato ;
+  03: s_linea_mens_03 := s_linea_mens_03 + s_campo_dato ;
+  04: s_linea_mens_04 := s_linea_mens_04 + s_campo_dato ;
+  05: s_linea_mens_05 := s_linea_mens_05 + s_campo_dato ;
+  06: s_linea_mens_06 := s_linea_mens_06 + s_campo_dato ;
+  07: s_linea_mens_07 := s_linea_mens_07 + s_campo_dato ;
+  08: s_linea_mens_08 := s_linea_mens_08 + s_campo_dato ;
+  09: s_linea_mens_09 := s_linea_mens_09 + s_campo_dato ;
+  10: s_linea_mens_10 := s_linea_mens_10 + s_campo_dato ;
+end_case; 
+
+
+
+(* 6. Actualizacion de Variables N del Titulo y del Mensaje *)
+i_linea_titu_n := i_linea_titu_i ;
+i_linea_mens_n := i_linea_mens_i ;
+

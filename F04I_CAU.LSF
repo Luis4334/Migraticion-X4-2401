@@ -1,0 +1,50 @@
+#combinatory
+(* Rutina: f04i_Caudal_Proyeccion *)
+(* Tipo:   Funcion *)
+
+f04i_Cau := 0 ;
+
+(* Rung 0 *)
+d_TIEMPO_prueba_proy_seg := ana(i_TIEMPO_prueba_proy_H * 3600) ;
+
+(* Rung 1 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_m_Total_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_m_Total/real(ad_TIEMPO_prueba[7]) ;
+  r_Vol_m_Total_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_m_Total_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 2 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_Crudo_Total_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_Crudo_Total/real(ad_TIEMPO_prueba[7]) ;
+  r_Vol_Crudo_Total_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_Crudo_Total_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 3 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_Crudo_Total_neto_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_Crudo_Total_neto/real(ad_TIEMPO_prueba[7]) ;
+  r_Vol_Crudo_Total_neto_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_Crudo_Total_neto_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 4 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_Dil_Total_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_Dil_Total/real(ad_TIEMPO_prueba[7]) ;
+  r_Vol_Dil_Total_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_Dil_Total_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 5 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_W_Total_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_W_Total/real(ad_TIEMPO_prueba[7]) ;
+  r_Vol_W_Total_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_W_Total_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 6 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_gat_Total_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_gat_Total/real(ad_TIEMPO_prueba[7]) ;
+  r_Vol_gat_Total_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_gat_Total_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 7 *)
+if ad_TIEMPO_prueba[7] <> 0 then
+  r_Vol_gas_Total_sc_Proy := real(d_TIEMPO_prueba_proy_seg)*r_Vol_gas_Total_sc/real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+

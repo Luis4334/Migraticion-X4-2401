@@ -1,0 +1,285 @@
+#combinatory
+(* Rutina: Str_Modb ---> String ModBus *)
+(* Tipo:   Funcion *)
+
+Str_Modb := 0 ;
+
+(* 01. Se define la Cantidad de Variables String A a ser Procesadas para el Mapeo ModBus *)
+
+i_string_cant_procesar := 21 ;
+
+(* 02. Se define la Longitud Maxima de cada Variables String A *)
+
+ai_string_long_max[01] :=  9 ; (* s_aaaaa *)
+ai_string_long_max[02] :=  6 ; (* as_Codigo_pozo_03 - Numero de Pozo *)
+ai_string_long_max[03] :=  6 ; (* as_Codigo_pozo_06 - Metodo de Produccion *)
+ai_string_long_max[04] :=  4 ; (* as_Codigo_pozo_08 - RPM Bomba / Diametro Disco *)
+ai_string_long_max[05] := 32 ; (* as_Codigo_pozo_16 - Codigo Reporte *)
+ai_string_long_max[06] := 16 ; (* as_Codigo_pozo_17 - Lugar de la Prueba *)
+ai_string_long_max[07] :=  4 ; (* as_Codigo_pozo_18 - Inyeccion de Diluente *)
+ai_string_long_max[08] :=  4 ; (* as_Codigo_pozo_19 - Numero Reporte *)
+ai_string_long_max[09] := 32 ; (* x_Hist_Pba_s_Codigo *)
+ai_string_long_max[10] := 10 ; (* x_Hist_Pba_s_Fecha_Fin *)
+ai_string_long_max[11] := 10 ; (* x_Hist_Pba_s_Fecha_Inicio *)
+ai_string_long_max[12] :=  8 ; (* x_Hist_Pba_s_Hora_Inicio *)
+ai_string_long_max[13] :=  4 ; (* x_Hist_Pba_s_Inyeccion_Dil *)
+ai_string_long_max[14] :=  6 ; (* x_Hist_Pba_s_Metodo *)
+ai_string_long_max[15] :=  6 ; (* x_Hist_Pba_s_Pozo *)
+ai_string_long_max[16] :=  4 ; (* x_Hist_Pba_s_RPM *)
+ai_string_long_max[17] :=  8 ; (* x_Hist_Pba_s_Tiempo_Pba *)
+ai_string_long_max[18] := 32 ; (* x_Pba_Act_s_Codigo *)
+ai_string_long_max[19] := 10 ; (* x_Pba_Act_s_Fecha_Fin *)
+ai_string_long_max[20] := 10 ; (* x_Pba_Act_s_Fecha_Inicio *)
+ai_string_long_max[21] :=  8 ; (* x_Pba_Act_s_Hora_Inicio *)
+
+(* 03. Se define el Tipo de Acceso de cada Variables String A *)
+(*     - true  = Lectura   "PLC ---> InduSoft" *)
+(*     - false = Escritura "PLC <--- InduSoft" *)
+
+if b_string_asignar_valores_defecto then
+
+ab_string_leer[01] := true  ; (* s_aaaaa *)
+ab_string_leer[02] := true  ; (* as_Codigo_pozo_03 - Numero de Pozo *)
+ab_string_leer[03] := true  ; (* as_Codigo_pozo_06 - Metodo de Produccion *)
+ab_string_leer[04] := true  ; (* as_Codigo_pozo_08 - RPM Bomba / Diametro Disco *)
+ab_string_leer[05] := true  ; (* as_Codigo_pozo_16 - Codigo Reporte *)
+ab_string_leer[06] := true  ; (* as_Codigo_pozo_17 - Lugar de la Prueba *)
+ab_string_leer[07] := true  ; (* as_Codigo_pozo_18 - Inyeccion de Diluente *)
+ab_string_leer[08] := true  ; (* as_Codigo_pozo_19 - Numero Reporte *)
+ab_string_leer[09] := true  ; (* x_Hist_Pba_s_Codigo *)
+ab_string_leer[10] := true  ; (* x_Hist_Pba_s_Fecha_Fin *)
+ab_string_leer[11] := true  ; (* x_Hist_Pba_s_Fecha_Inicio *)
+ab_string_leer[12] := true  ; (* x_Hist_Pba_s_Hora_Inicio *)
+ab_string_leer[13] := true  ; (* x_Hist_Pba_s_Inyeccion_Dil *)
+ab_string_leer[14] := true  ; (* x_Hist_Pba_s_Metodo *)
+ab_string_leer[15] := true  ; (* x_Hist_Pba_s_Pozo *)
+ab_string_leer[16] := true  ; (* x_Hist_Pba_s_RPM *)
+ab_string_leer[17] := true  ; (* x_Hist_Pba_s_Tiempo_Pba *)
+ab_string_leer[18] := true  ; (* x_Pba_Act_s_Codigo *)
+ab_string_leer[19] := true  ; (* x_Pba_Act_s_Fecha_Fin *)
+ab_string_leer[20] := true  ; (* x_Pba_Act_s_Fecha_Inicio *)
+ab_string_leer[21] := true  ; (* x_Pba_Act_s_Hora_Inicio *)
+
+else
+
+ab_string_leer[01] := true  ; (* s_aaaaa *)
+ab_string_leer[02] := false ; (* as_Codigo_pozo_03 - Numero de Pozo *)
+ab_string_leer[03] := false ; (* as_Codigo_pozo_06 - Metodo de Produccion *)
+ab_string_leer[04] := false ; (* as_Codigo_pozo_08 - RPM Bomba / Diametro Disco *)
+ab_string_leer[05] := true  ; (* as_Codigo_pozo_16 - Codigo Reporte *)
+ab_string_leer[06] := false ; (* as_Codigo_pozo_17 - Lugar de la Prueba *)
+ab_string_leer[07] := false ; (* as_Codigo_pozo_18 - Inyeccion de Diluente *)
+ab_string_leer[08] := true  ; (* as_Codigo_pozo_19 - Numero Reporte *)
+ab_string_leer[09] := true  ; (* x_Hist_Pba_s_Codigo *)
+ab_string_leer[10] := true  ; (* x_Hist_Pba_s_Fecha_Fin *)
+ab_string_leer[11] := true  ; (* x_Hist_Pba_s_Fecha_Inicio *)
+ab_string_leer[12] := true  ; (* x_Hist_Pba_s_Hora_Inicio *)
+ab_string_leer[13] := true  ; (* x_Hist_Pba_s_Inyeccion_Dil *)
+ab_string_leer[14] := true  ; (* x_Hist_Pba_s_Metodo *)
+ab_string_leer[15] := true  ; (* x_Hist_Pba_s_Pozo *)
+ab_string_leer[16] := true  ; (* x_Hist_Pba_s_RPM *)
+ab_string_leer[17] := true  ; (* x_Hist_Pba_s_Tiempo_Pba *)
+ab_string_leer[18] := true  ; (* x_Pba_Act_s_Codigo *)
+ab_string_leer[19] := true  ; (* x_Pba_Act_s_Fecha_Fin *)
+ab_string_leer[20] := true  ; (* x_Pba_Act_s_Fecha_Inicio *)
+ab_string_leer[21] := true  ; (* x_Pba_Act_s_Hora_Inicio *)
+
+end_if ;
+
+(* 04. Inicializar Variables *)
+
+i_ind_dato_mlen := 0 ;
+ai_string_long_max[0] := 0 ;
+
+(* 05. Procesar Variables String A *)
+
+for i_ind_str := 1 to i_string_cant_procesar do
+
+  i_ind_str_ant := i_ind_str - 1 ;
+  i_ind_dato_mlen := i_ind_dato_mlen + ai_string_long_max[i_ind_str_ant] + 1 ;
+
+  if ab_string_leer[i_ind_str] then
+
+    s_string_dato := Str_LeeA(i_ind_str) ;
+
+    ai_string_dato_a[i_ind_dato_mlen] := mlen(s_string_dato) ;
+    if ai_string_dato_a[i_ind_dato_mlen] > ai_string_long_max[i_ind_str] then
+      ai_string_dato_a[i_ind_dato_mlen] := ai_string_long_max[i_ind_str] ;
+    end_if ;
+
+    for i_ind_caracter := 1 to ai_string_dato_a[i_ind_dato_mlen] do
+      i_ind_dato := i_ind_dato_mlen + i_ind_caracter ;
+      ai_string_dato_a[i_ind_dato] := ascii(s_string_dato, i_ind_caracter);
+    end_for ;
+
+    for i_ind_caracter := ai_string_dato_a[i_ind_dato_mlen] + 1 to ai_string_long_max[i_ind_str] do
+      i_ind_dato := i_ind_dato_mlen + i_ind_caracter ;
+      ai_string_dato_a[i_ind_dato] := 0 ;
+    end_for ;
+
+  else
+
+    s_string_dato := '' ;
+
+    for i_ind_caracter := 1 to ai_string_dato_a[i_ind_dato_mlen] do
+      i_ind_dato := i_ind_dato_mlen + i_ind_caracter ;
+      s_string_dato := s_string_dato + char(ai_string_dato_a[i_ind_dato]) ;
+    end_for ;
+
+    d_vacio := Str_EscA(i_ind_str, s_string_dato) ;
+
+  end_if ;
+
+end_for ;
+
+(* 06. Se define la Cantidad de Variables String B a ser Procesadas para el Mapeo ModBus *)
+
+   i_string_cant_procesar := 21 ;    (* tam req arreglo ai_string_dato_b = 179 (ahorro var lic InduSoft =  36) *)
+(* i_string_cant_procesar := 27 ; *) (* tam req arreglo ai_string_dato_b = 215 (ahorro var lic InduSoft =   0) *)
+
+(* 07. Se define la Longitud Maxima de cada Variables String B *)
+
+ai_string_long_max[01] :=  4 ; (* x_Pba_Act_s_Inyeccion_Dil *)
+ai_string_long_max[02] :=  6 ; (* x_Pba_Act_s_Metodo *)
+ai_string_long_max[03] :=  6 ; (* x_Pba_Act_s_Pozo *)
+ai_string_long_max[04] :=  4 ; (* x_Pba_Act_s_RPM *)
+ai_string_long_max[05] :=  8 ; (* x_Pba_Act_s_Tiempo_Pba *)
+ai_string_long_max[06] := 10 ; (* s_get_ver1_os *)
+ai_string_long_max[07] := 50 ; (* s_get_ver1_dr *)          (* tam req arreglo ai_string_dato_b =  95 (ahorro var lic InduSoft = 120) *)
+ai_string_long_max[08] :=  6 ; (* s_combo_box_1_linea_01 *)
+ai_string_long_max[09] :=  4 ; (* s_combo_box_2_linea_01 *) (* tam req arreglo ai_string_dato_b = 107 (ahorro var lic InduSoft = 108) *)
+ai_string_long_max[10] :=  6 ; (* s_combo_box_1_linea_02 *)
+ai_string_long_max[11] :=  4 ; (* s_combo_box_2_linea_02 *) (* tam req arreglo ai_string_dato_b = 119 (ahorro var lic InduSoft =  96) *)
+ai_string_long_max[12] :=  6 ; (* s_combo_box_1_linea_03 *)
+ai_string_long_max[13] :=  4 ; (* s_combo_box_2_linea_03 *) (* tam req arreglo ai_string_dato_b = 131 (ahorro var lic InduSoft =  84) *)
+ai_string_long_max[14] :=  6 ; (* s_combo_box_1_linea_04 *)
+ai_string_long_max[15] :=  4 ; (* s_combo_box_2_linea_04 *) (* tam req arreglo ai_string_dato_b = 143 (ahorro var lic InduSoft =  72) *)
+ai_string_long_max[16] :=  6 ; (* s_combo_box_1_linea_05 *)
+ai_string_long_max[17] :=  4 ; (* s_combo_box_2_linea_05 *) (* tam req arreglo ai_string_dato_b = 155 (ahorro var lic InduSoft =  60) *)
+ai_string_long_max[18] :=  6 ; (* s_combo_box_1_linea_06 *)
+ai_string_long_max[19] :=  4 ; (* s_combo_box_2_linea_06 *) (* tam req arreglo ai_string_dato_b = 167 (ahorro var lic InduSoft =  48) *)
+ai_string_long_max[20] :=  6 ; (* s_combo_box_1_linea_07 *)
+ai_string_long_max[21] :=  4 ; (* s_combo_box_2_linea_07 *) (* tam req arreglo ai_string_dato_b = 179 (ahorro var lic InduSoft =  36) *) (* Seleccionado *)
+ai_string_long_max[22] :=  6 ; (* s_combo_box_1_linea_08 *)
+ai_string_long_max[23] :=  4 ; (* s_combo_box_2_linea_08 *) (* tam req arreglo ai_string_dato_b = 191 (ahorro var lic InduSoft =  24) *)
+ai_string_long_max[24] :=  6 ; (* s_combo_box_1_linea_09 *)
+ai_string_long_max[25] :=  4 ; (* s_combo_box_2_linea_09 *) (* tam req arreglo ai_string_dato_b = 203 (ahorro var lic InduSoft =  12) *)
+ai_string_long_max[26] :=  6 ; (* s_combo_box_1_linea_10 *)
+ai_string_long_max[27] :=  4 ; (* s_combo_box_2_linea_10 *) (* tam req arreglo ai_string_dato_b = 215 (ahorro var lic InduSoft =   0) *)
+
+(* 08. Se define el Tipo de Acceso de cada Variables String B *)
+(*     - true  = Lectura   "PLC ---> InduSoft" *)
+(*     - false = Escritura "PLC <--- InduSoft" *)
+
+if b_string_asignar_valores_defecto then
+
+ab_string_leer[01] := true  ; (* x_Pba_Act_s_Inyeccion_Dil *)
+ab_string_leer[02] := true  ; (* x_Pba_Act_s_Metodo *)
+ab_string_leer[03] := true  ; (* x_Pba_Act_s_Pozo *)
+ab_string_leer[04] := true  ; (* x_Pba_Act_s_RPM *)
+ab_string_leer[05] := true  ; (* x_Pba_Act_s_Tiempo_Pba *)
+ab_string_leer[06] := true  ; (* s_get_ver1_os *)
+ab_string_leer[07] := true  ; (* s_get_ver1_dr *)
+ab_string_leer[08] := true  ; (* s_combo_box_1_linea_01 *)
+ab_string_leer[09] := true  ; (* s_combo_box_2_linea_01 *)
+ab_string_leer[10] := true  ; (* s_combo_box_1_linea_02 *)
+ab_string_leer[11] := true  ; (* s_combo_box_2_linea_02 *)
+ab_string_leer[12] := true  ; (* s_combo_box_1_linea_03 *)
+ab_string_leer[13] := true  ; (* s_combo_box_2_linea_03 *)
+ab_string_leer[14] := true  ; (* s_combo_box_1_linea_04 *)
+ab_string_leer[15] := true  ; (* s_combo_box_2_linea_04 *)
+ab_string_leer[16] := true  ; (* s_combo_box_1_linea_05 *)
+ab_string_leer[17] := true  ; (* s_combo_box_2_linea_05 *)
+ab_string_leer[18] := true  ; (* s_combo_box_1_linea_06 *)
+ab_string_leer[19] := true  ; (* s_combo_box_2_linea_06 *)
+ab_string_leer[20] := true  ; (* s_combo_box_1_linea_07 *)
+ab_string_leer[21] := true  ; (* s_combo_box_2_linea_07 *)
+ab_string_leer[22] := true  ; (* s_combo_box_1_linea_08 *)
+ab_string_leer[23] := true  ; (* s_combo_box_2_linea_08 *)
+ab_string_leer[24] := true  ; (* s_combo_box_1_linea_09 *)
+ab_string_leer[25] := true  ; (* s_combo_box_2_linea_09 *)
+ab_string_leer[26] := true  ; (* s_combo_box_1_linea_10 *)
+ab_string_leer[27] := true  ; (* s_combo_box_2_linea_10 *)
+
+else
+
+ab_string_leer[01] := true  ; (* x_Pba_Act_s_Inyeccion_Dil *)
+ab_string_leer[02] := true  ; (* x_Pba_Act_s_Metodo *)
+ab_string_leer[03] := true  ; (* x_Pba_Act_s_Pozo *)
+ab_string_leer[04] := true  ; (* x_Pba_Act_s_RPM *)
+ab_string_leer[05] := true  ; (* x_Pba_Act_s_Tiempo_Pba *)
+ab_string_leer[06] := true  ; (* s_get_ver1_os *)
+ab_string_leer[07] := true  ; (* s_get_ver1_dr *)
+ab_string_leer[08] := true  ; (* s_combo_box_1_linea_01 *)
+ab_string_leer[09] := true  ; (* s_combo_box_2_linea_01 *)
+ab_string_leer[10] := true  ; (* s_combo_box_1_linea_02 *)
+ab_string_leer[11] := true  ; (* s_combo_box_2_linea_02 *)
+ab_string_leer[12] := true  ; (* s_combo_box_1_linea_03 *)
+ab_string_leer[13] := true  ; (* s_combo_box_2_linea_03 *)
+ab_string_leer[14] := true  ; (* s_combo_box_1_linea_04 *)
+ab_string_leer[15] := true  ; (* s_combo_box_2_linea_04 *)
+ab_string_leer[16] := true  ; (* s_combo_box_1_linea_05 *)
+ab_string_leer[17] := true  ; (* s_combo_box_2_linea_05 *)
+ab_string_leer[18] := true  ; (* s_combo_box_1_linea_06 *)
+ab_string_leer[19] := true  ; (* s_combo_box_2_linea_06 *)
+ab_string_leer[20] := true  ; (* s_combo_box_1_linea_07 *)
+ab_string_leer[21] := true  ; (* s_combo_box_2_linea_07 *)
+ab_string_leer[22] := true  ; (* s_combo_box_1_linea_08 *)
+ab_string_leer[23] := true  ; (* s_combo_box_2_linea_08 *)
+ab_string_leer[24] := true  ; (* s_combo_box_1_linea_09 *)
+ab_string_leer[25] := true  ; (* s_combo_box_2_linea_09 *)
+ab_string_leer[26] := true  ; (* s_combo_box_1_linea_10 *)
+ab_string_leer[27] := true  ; (* s_combo_box_2_linea_10 *)
+
+end_if ;
+
+(* 09. Inicializar Variables *)
+
+i_ind_dato_mlen := 0 ;
+ai_string_long_max[0] := 0 ;
+
+(* 10. Procesar Variables String B *)
+
+for i_ind_str := 1 to i_string_cant_procesar do
+
+  i_ind_str_ant := i_ind_str - 1 ;
+  i_ind_dato_mlen := i_ind_dato_mlen + ai_string_long_max[i_ind_str_ant] + 1 ;
+
+  if ab_string_leer[i_ind_str] then
+
+    s_string_dato := Str_LeeB(i_ind_str) ;
+
+    ai_string_dato_b[i_ind_dato_mlen] := mlen(s_string_dato) ;
+    if ai_string_dato_b[i_ind_dato_mlen] > ai_string_long_max[i_ind_str] then
+      ai_string_dato_b[i_ind_dato_mlen] := ai_string_long_max[i_ind_str] ;
+    end_if ;
+
+    for i_ind_caracter := 1 to ai_string_dato_b[i_ind_dato_mlen] do
+      i_ind_dato := i_ind_dato_mlen + i_ind_caracter ;
+      ai_string_dato_b[i_ind_dato] := ascii(s_string_dato, i_ind_caracter);
+    end_for ;
+
+    for i_ind_caracter := ai_string_dato_b[i_ind_dato_mlen] + 1 to ai_string_long_max[i_ind_str] do
+      i_ind_dato := i_ind_dato_mlen + i_ind_caracter ;
+      ai_string_dato_b[i_ind_dato] := 0 ;
+    end_for ;
+
+  else
+
+    s_string_dato := '' ;
+
+    for i_ind_caracter := 1 to ai_string_dato_b[i_ind_dato_mlen] do
+      i_ind_dato := i_ind_dato_mlen + i_ind_caracter ;
+      s_string_dato := s_string_dato + char(ai_string_dato_b[i_ind_dato]) ;
+    end_for ;
+
+    d_vacio := Str_EscB(i_ind_str, s_string_dato) ;
+
+  end_if ;
+
+end_for ;
+
+(* 11. Reiniciar Asignacion de Valores por Defecto a las Variables String *)
+
+b_string_asignar_valores_defecto := false ;
+

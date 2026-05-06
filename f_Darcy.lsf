@@ -1,0 +1,171 @@
+#combinatory
+(* Rutina: f_Darcy ----> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_Darcy := 0 ;
+
+(* Darcy *)
+
+(* 1. Datos que pueden Variar *)
+
+if b_probar_mejoras then
+
+end_if ;
+
+(* 2. Constantes *)
+
+r_Darcy_D13 := 0.0 ;
+
+r_Modelos_de_IPR_Datos_P9 := 271.7777778 ;
+
+r_Modelos_de_IPR_Datos_P10 := 407.6666667 ;
+
+r_Modelos_de_IPR_Datos_P11 := 543.5555556 ;
+
+r_Modelos_de_IPR_Datos_P12 := 679.4444445 ;
+
+r_Modelos_de_IPR_Datos_P13 := 815.3333333 ;
+
+r_Modelos_de_IPR_Datos_P14 := 951.2222222 ;
+
+r_Modelos_de_IPR_Datos_P15 := 1087.111111 ;
+
+r_Modelos_de_IPR_Datos_P18 := 1223.0 ;
+
+(* 3. Formulas*)
+
+r_Darcy_C4  := r_Data1_C11 ;
+
+r_Darcy_C5  := r_Data1_C12 ;
+
+r_Darcy_C6  := r_Data1_F9 ;
+
+r_Darcy_C7  := r_Data1_F7 ;
+
+r_Darcy_C8  := r_Data1_F8 ;
+
+r_Darcy_C9  := r_Data1_F17 ;
+
+r_Darcy_C10 := r_Data1_C8 ;
+
+if b_usar_Modelos_de_IPR_Datos then
+
+  r_Darcy_D14 := r_Modelos_de_IPR_Datos_P9-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D15 := r_Modelos_de_IPR_Datos_P10-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D16 := r_Modelos_de_IPR_Datos_P11-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D17 := r_Modelos_de_IPR_Datos_P12-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D18 := r_Modelos_de_IPR_Datos_P13-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D19 := r_Modelos_de_IPR_Datos_P14-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D20 := r_Modelos_de_IPR_Datos_P15-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+  r_Darcy_D21 := r_Modelos_de_IPR_Datos_P18-r_Modelos_de_IPR_Datos_P18/9.0 ;
+
+else
+
+  r_Darcy_D14 := r_Darcy_D15-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D15 := r_Darcy_D16-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D16 := r_Darcy_D17-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D17 := r_Darcy_D18-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D18 := r_Darcy_D19-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D19 := r_Darcy_D20-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D20 := r_Darcy_D21-r_Darcy_D22/9.0 ;
+
+  r_Darcy_D21 := r_Darcy_D22-r_Darcy_D22/9.0 ;
+
+end_if ;
+
+r_Darcy_D22 := r_Darcy_C4 ;
+
+r_Darcy_E13 := (r_Darcy_I5) ;
+
+r_Darcy_E14 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D14)) ;
+
+r_Darcy_E15 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D15)) ;
+
+r_Darcy_E16 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D16)) ;
+
+r_Darcy_E17 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D17)) ;
+
+r_Darcy_E18 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D18)) ;
+
+r_Darcy_E19 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D19)) ;
+
+r_Darcy_E20 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D20)) ;
+
+r_Darcy_E21 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D21)) ;
+
+r_Darcy_E22 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_D22)) ;
+
+r_Darcy_F13 := (r_Darcy_E13*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F14 := (r_Darcy_E14*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F15 := (r_Darcy_E15*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F16 := (r_Darcy_E16*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F17 := (r_Darcy_E17*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F18 := (r_Darcy_E18*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F19 := (r_Darcy_E19*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F20 := (r_Darcy_E20*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F21 := (r_Darcy_E21*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_F22 := (r_Darcy_E22*(1.0-r_Darcy_C8)) ;
+
+r_Darcy_G13 := (r_Darcy_E13-r_Darcy_F13) ;
+
+r_Darcy_G14 := (r_Darcy_E14-r_Darcy_F14) ;
+
+r_Darcy_G15 := (r_Darcy_E15-r_Darcy_F15) ;
+
+r_Darcy_G16 := (r_Darcy_E16-r_Darcy_F16) ;
+
+r_Darcy_G17 := (r_Darcy_E17-r_Darcy_F17) ;
+
+r_Darcy_G18 := (r_Darcy_E18-r_Darcy_F18) ;
+
+r_Darcy_G19 := (r_Darcy_E19-r_Darcy_F19) ;
+
+r_Darcy_G20 := (r_Darcy_E20-r_Darcy_F20) ;
+
+r_Darcy_G21 := (r_Darcy_E21-r_Darcy_F21) ;
+
+r_Darcy_G22 := (r_Darcy_E22-r_Darcy_F22) ;
+
+r_Darcy_I4  := (r_Darcy_C6/(r_Darcy_C4-r_Darcy_C5)) ;
+
+r_Darcy_I5  := (r_Darcy_I4*r_Darcy_C4) ;
+
+r_Darcy_I6  := (r_Darcy_I5*r_Darcy_C8) ;
+
+r_Darcy_I7  := (r_Darcy_I5-r_Darcy_I6) ;
+
+r_Darcy_I8  := (141.5/(131.5+r_Darcy_C7)) ;
+
+r_Darcy_I9  := ((141.5/(131.5+r_Darcy_C7))*(1.0-(r_Darcy_C8/100.0)))+((r_Darcy_C8/100.0)*r_Darcy_C9) ;
+
+r_Darcy_I10 := (r_Darcy_I9*0.433) ;
+
+r_Darcy_J16 := r_Calculo1_C10+(r_Data1_C8-r_Data1_C9)*r_Darcy_I10 ;
+
+r_Darcy_J18 := (r_Darcy_I4*(r_Darcy_C4-r_Darcy_J16)) ;
+
+r_Darcy_J19 := r_Darcy_J18*(1.0-r_Darcy_C8) ;
+
+r_Darcy_J20 := r_Darcy_J18-r_Darcy_J19 ;

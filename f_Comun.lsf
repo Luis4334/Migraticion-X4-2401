@@ -1,0 +1,13 @@
+#combinatory
+(* Rutina: f_Comun ----> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_Comun := 0 ;
+
+(* General *)
+
+r_LOG_e := LOG(2.718281828) ;
+
+(* Dh *)
+
+r_Dh_B3 := 0.025 ;

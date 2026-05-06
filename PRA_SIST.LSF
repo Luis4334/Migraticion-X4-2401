@@ -1,0 +1,52 @@
+#combinatory
+(* Rutina: prA_Sistema *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+(* t_PrA_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+b_aaaaa_ton:=not(ton_aaaaa.q) ;
+ton_aaaaa(b_aaaaa_ton,t#30s) ;      (* Duracion del Temporizador = 30 Segundos *)
+t_aaaaa:=ton_aaaaa.et ;
+i_aaaaa:=ana(t_aaaaa) ;             (* i_aaaaa va de 0   a 29999 *)
+r_aaaaa:=real(t_aaaaa) / 1000.0 ;   (* r_aaaaa va de 0.0 a 29.999 *)
+if ton_aaaaa.q then
+  b_aaaaa:=not(b_aaaaa) ;
+end_if ;
+s_aaaaa := 'Test' + msg(i_aaaaa) ;   (* s_aaaaa va de 'Test0 'a 'Test29999'*)
+
+(* ax_Reg_Pba_i_Pba[0] := 1111 ; *) (* Prueba para verificar el Mapeo ModBus de un Arreglo *)
+(* ax_Reg_Pba_i_Pba[1] := 2222 ; *) (* Prueba para verificar el Mapeo ModBus de un Arreglo *)
+(* ax_Reg_Pba_i_Pba[2] := 3333 ; *) (* Prueba para verificar el Mapeo ModBus de un Arreglo *)
+
+s_string_desglosar := s_aaaaa ;
+ai_string_desglosado[0] := mlen(s_string_desglosar) ;
+if ai_string_desglosado[0] > 82 then
+  ai_string_desglosado[0] := 82 ;
+end_if ;
+for i_string_indice := 1 to ai_string_desglosado[0] by 1 do
+  ai_string_desglosado[i_string_indice] := ascii(s_string_desglosar, i_string_indice) ;
+end_for ;
+i_string_reg_modbus_1001 := ai_string_desglosado[0] ;
+i_string_reg_modbus_1002 := ai_string_desglosado[1] ;
+i_string_reg_modbus_1003 := ai_string_desglosado[2] ;
+i_string_reg_modbus_1004 := ai_string_desglosado[3] ;
+i_string_reg_modbus_1005 := ai_string_desglosado[4] ;
+i_string_reg_modbus_1006 := ai_string_desglosado[5] ;
+i_string_reg_modbus_1007 := ai_string_desglosado[6] ;
+i_string_reg_modbus_1008 := ai_string_desglosado[7] ;
+i_string_reg_modbus_1009 := ai_string_desglosado[8] ;
+i_string_reg_modbus_1010 := ai_string_desglosado[9] ;
+
+
+
+(* C. Fin del Programa *)
+i_PrA_duracion_mSeg := ANA(t_PrA_duracion) ;
+t_PrA_duracion := t#0s ;
+

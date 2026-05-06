@@ -1,0 +1,99 @@
+#combinatory
+(* Rutina: L_Evento ---> Logger_Eventos *)
+(* Tipo:   Funcion *)
+
+L_Evento := 0 ;
+
+
+
+(* 1. Asignacion del Nombre del Archivo Logger *)
+s_archivo_nombre :=
+  'Evento_' +
+  s_sysdat_r1_yy + '_' +
+  s_sysdat_r1_mm + '_' +
+  s_sysdat_r1_dd +
+  s_archivo_ext ;
+
+
+
+(* 2. Evaluacion de las Variables String *)
+
+d_vacio := F_Even_s ( s_get_ver1_os                  , 's_get_ver1_os'                  , 001) ; 
+d_vacio := F_Even_s ( s_get_ver1_dr                  , 's_get_ver1_dr'                  , 002) ; 
+
+
+
+(* 3. Evaluacion de las Variables Binarias *)
+
+d_vacio := F_Even_b ( b_PB_inicio_prueba             , 'b_PB_inicio_prueba'             , 001) ; 
+d_vacio := F_Even_b ( b_Prueba_en_Progreso           , 'b_Prueba_en_Progreso'           , 002) ; 
+d_vacio := F_Even_b ( b_PB_parada_prueba             , 'b_PB_parada_prueba'             , 003) ; 
+d_vacio := F_Even_b ( b_IHM_Validar_Prueba           , 'b_IHM_Validar_Prueba'           , 004) ; 
+d_vacio := F_Even_b ( b_IHM_Abortar_Prueba           , 'b_IHM_Abortar_Prueba'           , 005) ; 
+d_vacio := F_Even_b ( b_PLC_mode                     , 'b_PLC_mode'                     , 006) ; 
+d_vacio := F_Even_b ( b_PLC_reiniciar_ton            , 'b_PLC_reiniciar_ton'            , 007) ; 
+d_vacio := F_Even_b ( b_fijar_valores_defecto_ton    , 'b_fijar_valores_defecto_ton'    , 008) ; 
+d_vacio := F_Even_b ( b_S_MB_ADR_A                   , 'b_S_MB_ADR_A'                   , 009) ; 
+d_vacio := F_Even_b ( b_boton_F1                     , 'b_boton_F1'                     , 010) ; 
+d_vacio := F_Even_b ( b_boton_F2                     , 'b_boton_F2'                     , 011) ; 
+d_vacio := F_Even_b ( b_boton_F3                     , 'b_boton_F3'                     , 012) ; 
+d_vacio := F_Even_b ( b_boton_F4                     , 'b_boton_F4'                     , 013) ; 
+d_vacio := F_Even_b ( b_boton_F5                     , 'b_boton_F5'                     , 014) ; 
+d_vacio := F_Even_b ( b_boton_F6                     , 'b_boton_F6'                     , 015) ; 
+d_vacio := F_Even_b ( b_PLC_reiniciar_usuario        , 'b_PLC_reiniciar_usuario'        , 016) ; 
+d_vacio := F_Even_b ( b_fijar_valores_defecto_usuario, 'b_fijar_valores_defecto_usuario', 017) ; 
+d_vacio := F_Even_b ( b_simular_ai                   , 'b_simular_ai'                   , 018) ; 
+d_vacio := F_Even_b ( b_mbus_r1_1_Q                  , 'b_mbus_r1_1_Q'                  , 019) ; 
+d_vacio := F_Even_b ( b_mbus_r1_2_Q                  , 'b_mbus_r1_2_Q'                  , 020) ; 
+d_vacio := F_Even_b ( b_mbus_r1_3_Q                  , 'b_mbus_r1_3_Q'                  , 021) ; 
+d_vacio := F_Even_b ( b_mbus_r1_4_Q                  , 'b_mbus_r1_4_Q'                  , 022) ; 
+d_vacio := F_Even_b ( b_mbus_n_w_1_Q                 , 'b_mbus_n_w_1_Q'                 , 023) ; 
+d_vacio := F_Even_b ( b_mbus_r1_5_Q                  , 'b_mbus_r1_5_Q'                  , 024) ; 
+d_vacio := F_Even_b ( b_mbus_r1_6_Q                  , 'b_mbus_r1_6_Q'                  , 025) ; 
+d_vacio := F_Even_b ( b_Wedge                        , 'b_Wedge'                        , 026) ; 
+d_vacio := F_Even_b ( b_reset_tiempo_ejec_prog       , 'b_reset_tiempo_ejec_prog'       , 027) ; 
+d_vacio := F_Even_b ( b_HART_Reset                   , 'b_HART_Reset'                   , 028) ; 
+d_vacio := F_Even_b ( b_HART_1_Comando_Status        , 'b_HART_1_Comando_Status'        , 029) ; 
+d_vacio := F_Even_b ( b_HART_1_Respuesta_Status      , 'b_HART_1_Respuesta_Status'      , 030) ; 
+d_vacio := F_Even_b ( b_HART_2_Comando_Status        , 'b_HART_2_Comando_Status'        , 031) ; 
+d_vacio := F_Even_b ( b_HART_2_Respuesta_Status      , 'b_HART_2_Respuesta_Status'      , 032) ; 
+d_vacio := F_Even_b ( b_S_MB_ADR_B                   , 'b_S_MB_ADR_B'                   , 033) ; 
+d_vacio := F_Even_b ( b_condicion_laminar            , 'b_condicion_laminar'            , 034) ; 
+d_vacio := F_Even_b ( b_condicion_wedge              , 'b_condicion_wedge'              , 035) ; 
+d_vacio := F_Even_b ( b_Laminar                      , 'b_Laminar'                      , 036) ; 
+d_vacio := F_Even_b ( b_transmisor_baja              , 'b_transmisor_baja'              , 037) ; 
+d_vacio := F_Even_b ( b_Wedge                        , 'b_Wedge'                        , 038) ; 
+d_vacio := F_Even_b ( b_evaluar_tiempo_resp_habilitar, 'b_evaluar_tiempo_resp_habilitar', 039) ; 
+d_vacio := F_Even_b ( b_controlador_estado_error     , 'b_controlador_estado_error'     , 040) ; 
+d_vacio := F_Even_b ( b_Parada_en_Progreso           , 'b_Parada_en_Progreso'           , 041) ; 
+d_vacio := F_Even_b ( b_Borra_todos_Reg_usuario      , 'b_Borra_todos_Reg_usuario'      , 042) ; 
+d_vacio := F_Even_b ( b_estado_bateria_1             , 'b_estado_bateria_1'             , 043) ; 
+d_vacio := F_Even_b ( b_estado_bateria_2             , 'b_estado_bateria_2'             , 044) ; 
+d_vacio := F_Even_b ( b_Borra_todos_Reg_ton          , 'b_Borra_todos_Reg_ton'          , 045) ; 
+
+
+
+(* 4. Evaluacion de las Variables Enteras *)
+
+d_vacio := F_Even_i ( i_PLC_mode_actual              , 'i_PLC_mode_actual'              , 001) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn1                  , 'i_get_sn1_sn1'                  , 002) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn2                  , 'i_get_sn1_sn2'                  , 003) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn3                  , 'i_get_sn1_sn3'                  , 004) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn4                  , 'i_get_sn1_sn4'                  , 005) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn5                  , 'i_get_sn1_sn5'                  , 006) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn6                  , 'i_get_sn1_sn6'                  , 007) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn7                  , 'i_get_sn1_sn7'                  , 008) ; 
+d_vacio := F_Even_i ( i_get_sn1_sn8                  , 'i_get_sn1_sn8'                  , 009) ; 
+d_vacio := F_Even_i ( i_var_ret_b                    , 'i_var_ret_b'                    , 010) ; 
+d_vacio := F_Even_i ( i_var_ret_b_error              , 'i_var_ret_b_error'              , 011) ; 
+d_vacio := F_Even_i ( i_var_ret_n                    , 'i_var_ret_n'                    , 012) ; 
+d_vacio := F_Even_i ( i_var_ret_n_error              , 'i_var_ret_n_error'              , 013) ; 
+d_vacio := F_Even_i ( i_var_ret_f                    , 'i_var_ret_f'                    , 014) ; 
+d_vacio := F_Even_i ( i_var_ret_f_error              , 'i_var_ret_f_error'              , 015) ; 
+d_vacio := F_Even_i ( i_HART_1_Respuesta_Error       , 'i_HART_1_Respuesta_Error'       , 016) ; 
+d_vacio := F_Even_i ( i_HART_2_Respuesta_Error       , 'i_HART_2_Respuesta_Error'       , 017) ; 
+d_vacio := F_Even_i ( i_Numero_Prueba                , 'i_Numero_Prueba'                , 018) ; 
+d_vacio := F_Even_i ( i_Ultima_Prueba                , 'i_Ultima_Prueba'                , 019) ; 
+d_vacio := F_Even_i ( i_Tipo_medidor                 , 'i_Tipo_medidor'                 , 020) ; 
+d_vacio := F_Even_i ( i_controlador_codigo_error     , 'i_controlador_codigo_error'     , 021) ; 
+

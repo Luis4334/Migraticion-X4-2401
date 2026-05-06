@@ -1,0 +1,11 @@
+@WSLV1EDT
+Duración Deseada prueba de pozo (horas)
+i_duracion_prueba_horas
+ad_IHM_TIEMPO_prueba[3]
+.
+Duración Deseada prueba de pozo (seg)
+ad_IHM_TIEMPO_prueba[2]
+.
+Duración Actual prueba de pozo (seg)
+ad_TIEMPO_prueba[7]
+@END_WSLV1EDT

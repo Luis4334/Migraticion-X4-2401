@@ -1,0 +1,147 @@
+#combinatory
+(* Rutina: f_Data_1 ---> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_Data_1 := 0 ;
+
+(* Data 1 *)
+
+(* 1. Datos que pueden Variar *)
+
+if b_probar_mejoras then
+
+end_if ;
+
+(* 2. Constantes *)
+
+r_Data1_C8  := 6500.0 ;
+
+r_Data1_C9  := 6240.0 ;
+
+r_Data1_C11 := 1200.0 ;
+
+r_Data1_C12 := 750.0 ;
+
+r_Data1_C13 := 900.0 ;
+
+r_Data1_C14 := 35.0 ;
+
+r_Data1_C15 := 2.5 ;
+
+r_Data1_C16 := 4.0 ;
+
+r_Data1_C19 := 3.995 ;
+
+r_Data1_C20 := 30.0 ;
+
+r_Data1_C21 := 1.125 ;
+
+r_Data1_C22 := 120.0 ;
+
+r_Data1_C23 := 120.0 ;
+
+r_Data1_C27 := 708.0 ;
+
+r_Data1_C28 := 110.0 ;
+
+r_Data1_C31 := 120.0 ;
+
+r_Data1_C34 := 53.0 ;
+
+r_Data1_C35 := 9500.0 ;
+
+r_Data1_C36 := 2.75 ;
+
+r_Data1_C37 := 100.0 ;
+
+r_Data1_C38 := 275.0 ;
+
+r_Data1_C39 := 137.0 ;
+
+r_Data1_C40 := 80.0 ;
+
+r_Data1_C41 := 2400.0 ;
+
+r_Data1_C42 := 4089.0 ;
+
+r_Data1_F7  := 12.0 ;
+
+r_Data1_F8  := 0.1 ;
+
+r_Data1_F9  := 180.0 ;
+
+r_Data1_F13 := 0.01 ;
+
+r_Data1_F14 := 0.044 ;
+
+r_Data1_F15 := 0.009 ;
+
+r_Data1_F16 := 67.0 ;
+
+r_Data1_F17 := 1.02 ;
+
+r_Data1_F18 := 0.69 ;
+
+r_Data1_F23 := 0.378 ;
+
+r_Data1_F24 := 90.0 ;
+
+r_Data1_F25 := 1600.0 ;
+
+r_Data1_F26 := 160.0 ;
+
+r_Data1_F27 := 45.0 ;
+
+r_Data1_F31 := 100.0 ;
+
+r_Data1_F32 := 50.0 ;
+
+r_Data1_F33 := 0.3 ;
+
+r_Data1_F34 := 1.064 ;
+
+r_Data1_F35 := 0.0058 ;
+
+(* 3. Formulas*)
+
+r_Data1_C10 := r_Data1_C9-r_Data1_C34 ;
+
+r_Data1_C17 := r_Data1_C10/r_Data1_C20+3.0 ;
+
+r_Data1_C18 := r_Data1_C17*r_Data1_C16/12.0 ;
+
+r_Data1_C24 := 1.478*r_Data1_F9*62.4/(r_Data1_F28*(r_Data1_C19+r_Data1_C15)) ;
+
+r_Data1_C25 := r_Dh_B3 ;
+
+r_Data1_C30 := (0.0000000477*pow(r_Data1_C21,2.0)*pow(r_Data1_C19,2.0)*r_Data1_C10*r_Data1_F28*r_Data1_C37)/(pow(r_Data1_C19,2.0)-pow(r_Data1_C21,2.0)) ;
+
+r_Data1_C32 := r_Data1_C27-r_Data1_C31-r_Data1_C30 ;
+
+r_Data1_F10 := r_Data1_F9*(1.0-r_Data1_F8) ;
+
+r_Data1_F11 := r_Data1_F9-r_Data1_F10 ;
+
+r_Data1_F12 := r_Data1_C14*1000.0/r_Data1_F10 ;
+
+r_Data1_F19 := 141.5/(131.5+r_Data1_F7) ;
+
+r_Data1_F20 := (r_Data1_F19*(1.0-r_Data1_F8))+r_Data1_F17*r_Data1_F8 ;
+
+r_Data1_F21 := 62.4*r_Data1_F19 ;
+
+r_Data1_F22 := 0.433*r_Data1_F20 ;
+
+r_Data1_F28 := (r_Data1_F25+r_Data1_F27)/2.0 ;
+
+r_Data1_F29 := (r_Data1_F24+r_Data1_F26)/2.0 ;
+
+r_Data1_F30 := r_Calculo1_C10 ;
+
+r_Data1_F36 := r_Data1_F32 ;
+
+r_Data1_F37 := r_Data1_F27 ;
+
+r_Data1_F39 := 0.0188*(r_Data1_C23+14.7)*r_Data1_F18*r_Calculo1_C14/(r_Data1_F29+460.0)*r_PVT_D12 ;
+
+r_Data1_F40 := (r_Data1_C23+14.7)*r_Calculo1_C14/30000.0 ;

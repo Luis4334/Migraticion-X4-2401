@@ -1,0 +1,67 @@
+#combinatory
+(* Rutina: fb_PIDE *)
+(* Tipo:   Bloque de Funcion *)
+
+(* Parametros: *)
+(* 00 r_PV ----------------> Entrada ---> OK *)
+(* 01 b_ControlAction -----> Entrada ---> OK *)
+(* 02 b_ProgOverrideReq ---> Entrada ---> OK *)
+(* 03 b_OperAutoReq -------> Entrada ---> OK *)
+(* 04 b_OperManualReq -----> Entrada ---> No es usado *)
+(* 05 r_SP ----------------> Entrada ---> OK *)
+(* 06 r_CVOverride --------> Entrada ---> OK *)
+(* 07 r_CVOper ------------> Entrada ---> OK *)
+(* 08 r_KP ----------------> Entrada ---> OK *)
+(* 09 r_KI ----------------> Entrada ---> OK *)
+(* 10 r_KD ----------------> Entrada ---> No es usado *)
+(* 11 t_TS ----------------> Entrada ---> No es usado *)
+(* 12 r_FI_in -------------> Entrada ---> OK *)
+(* 13 r_CVEU --------------> Salida ----> OK *)
+(* 14 r_FI_out  -----------> Salida ----> OK *)
+
+(* La siguiente seccion se debe ejecutar cada 1 segundo*)
+
+if i_systim_r1_ss_ant <> i_systim_r1_ss then
+
+  (* Calculo del Error r_pid_error *)
+
+  if b_ControlAction then
+    r_pid_error := r_PV - r_SP ;
+  else
+    r_pid_error := r_SP - r_PV ;
+  end_if ;
+
+  (* Calculo del Factor Integrativo r_FI_out *)
+
+  if b_ProgOverrideReq then
+    r_FI_out := r_CVOverride - r_KP * r_pid_error ; (* Modo Override *)
+  else
+    if b_OperAutoReq then
+      r_FI_out := r_FI_in + r_KI * r_pid_error ; (* Modo Auto *)
+    else
+      r_FI_out := r_CVOper - r_KP * r_pid_error ; (* Modo Manual *)
+    end_if ;
+  end_if ;
+
+  (* Calculo de la Variable Controlada r_CVEU *)
+
+  if b_ProgOverrideReq then
+    r_CVEU := r_CVOverride ; (* Modo Override *)
+  else
+    if b_OperAutoReq then
+      r_CVEU := r_KP * r_pid_error + r_FI_in + r_KI * r_pid_error ; (* Modo Auto *)
+      if (r_KP * r_pid_error + r_FI_in + r_KI * r_pid_error) < 0.0 then
+        r_FI_out := 0.0 - r_KP * r_pid_error - r_KI * r_pid_error ;
+        r_CVEU := 0.0 ;
+      end_if ;
+      if (r_KP * r_pid_error + r_FI_in + r_KI * r_pid_error) > 100.0 then
+        r_FI_out := 100.0 - r_KP * r_pid_error - r_KI * r_pid_error ;
+        r_CVEU := 100.0 ;
+      end_if ;
+    else
+      r_CVEU := r_CVOper ; (* Modo Manual *)
+    end_if ;
+  end_if ;
+
+end_if; 
+

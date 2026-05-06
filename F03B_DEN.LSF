@@ -1,0 +1,79 @@
+#combinatory
+(* Rutina: f03b_Densidad_Crudo *)
+(* Tipo:   Funcion *)
+
+f03b_Den := 0 ;
+
+(* Rung 0 *)
+(* r_coef_Oil := 341.0957*((r_d_Oil_ref*1000)^-2) ; *)
+r_coef_Oil := 341.0957*pow((r_d_Oil_ref*1000.0),-2.0) ;
+
+(* Rung 1 *)
+r_T_W_C := r_T_Oil_C ;
+r_T_Oil_F := r_T_W_C*9.0/5.0+32.0 ;
+
+(* Rung 2 *)
+r_T_Yac_F := r_T_Yac_C*9.0/5.0+32.0 ;
+
+(* Rung 3 *)
+r_d_Oil_ref := r_S_Oil_ref * 0.9990121 ;
+
+(* Rung 4 *)
+(* r_ZL_Oil_T := 10^-5*(2.7182817^(-1.9947+(0.00013427*r_T_Oil_F)+(0.79549*(yo^-2))+(0.0023306*r_T_Oil_F*(yo^-2)))) ; *)
+r_ZL_Oil_T := pow(10.0,-5.0)*pow(2.7182817,(-1.9947+(0.00013427*r_T_Oil_F)+(0.79549*pow(r_S_Oil_ref,-2.0))+(0.0023306*r_T_Oil_F*pow(r_S_Oil_ref,-2.0)))) ;
+
+(* Rung 5 *)
+(* r_S_Oil_PT := 1/(1-(r_ZL_Oil_T*(r_P_Gas+r_PA)))*yo*(2.718282^(-r_coef_Oil*(r_T_Oil_F-60)*(1+(0.8*r_coef_Oil*(r_T_Oil_F-60))))) ; *)
+r_S_Oil_PT := 1.0/(1.0-(r_ZL_Oil_T*(r_P_Gas+r_PA)))*r_S_Oil_ref*pow(2.718282,(-r_coef_Oil*(r_T_Oil_F-60.0)*(1.0+(0.8*r_coef_Oil*(r_T_Oil_F-60.0))))) ;
+
+(* Rung 6 *)
+r_d_Oil_PT := r_S_Oil_PT * 0.9990121 ;
+
+(* Rung 7 *)
+(* r_Coil := 1/(1-(r_ZL_Oil_T*(r_P_Gas+r_PA)))*(2.718282^(-r_coef_Oil*(r_T_Oil_F-60)*(1+(0.8*r_coef_Oil*(r_T_Oil_F-60))))) ; *)
+r_Coil := 1.0/(1.0-(r_ZL_Oil_T*(r_P_Gas+r_PA)))*pow(2.718282,(-r_coef_Oil*(r_T_Oil_F-60.0)*(1.0+(0.8*r_coef_Oil*(r_T_Oil_F-60.0))))) ;
+
+(* Rung 8 *)
+r_OC := 100.0-r_WC-r_GVoidF ;
+
+(* Rung 9 *)
+if (LOG(r_t1+273.2)-LOG(r_t2+273.2)) <> 0.0 then
+  r_A_v := LOG(LOG(r_v1+0.7))+(LOG(r_t1+273.2)*(LOG(LOG(r_v2+0.7))-LOG(LOG(r_v1+0.7)))/(LOG(r_t1+273.2)-LOG(r_t2+273.2))) ;
+end_if ;
+
+(* Rung 10 *)
+if (LOG(r_t1+273.2)-LOG(r_t2+273.2)) <> 0.0 then
+  r_B_v := (LOG(LOG(r_v2+0.7))-LOG(LOG(r_v1+0.7)))/(LOG(r_t1+273.2)-LOG(r_t2+273.2)) ;
+end_if ;
+
+(* Rung 11 *)
+(* r_v_oil_calc := 10^(10^(r_A_v-(r_B_v*LOG(r_T_W_C+273.2))))-0.7 ; *)
+r_v_oil_calc := pow(10.0,pow(10.0,(r_A_v-(r_B_v*LOG(r_T_W_C+273.2)))))-0.7 ;
+
+(* Rung 12 *)
+(* Tiene AFI *)
+(* r_A_v := LOG(LOG(r_v1))+(r_B_v*LOG(r_t1*9.0/5.0+32.0+459.67)) ; *)
+
+(* Rung 13 *)
+(* Tiene AFI *)
+(* r_B_v := (LOG(LOG(r_v1))-LOG(LOG(r_v2)))/(LOG(r_t2*9.0/5.0+32.0+459.67)-LOG(r_t1*9.0/5.0+32.0+459.67)) ; *)
+
+(* Rung 14 *)
+(* Tiene AFI *)
+(* r_v_oil_calc := 10^(10^(r_A_v-(r_B_v*LOG(r_T_Oil_F+459.67))))-0.7 ; *)
+(* r_v_oil_calc := pow(10.0,pow(10.0,(r_A_v-(r_B_v*LOG(r_T_Oil_F+459.67)))))-0.7 ; *)
+
+(* Rung 15 *)
+if b_IHM_PB_miu then
+  r_miu_Oil := r_v_oil_calc * r_d_m_PT ;
+end_if ;
+
+(* Rung 16 *)
+if not b_IHM_PB_miu then
+  r_miu_Oil := r_v_oil_medida * r_d_m_PT ;
+end_if ;
+
+(* Rung 17 *)
+(* Tiene RET *)
+
+

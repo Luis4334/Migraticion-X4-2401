@@ -1,0 +1,15 @@
+#combinatory
+(* Rutina: F_Even_b ---> Funcion Evaluar Evento Binario *)
+(* Tipo:   Funcion *)
+
+F_Even_b := 0 ;
+
+if b_variable_valor <> ab_evento[i_indice] then
+  s_campo_dato_1 := s_variable_nombre ;
+  s_campo_dato_2 := MSG(b_variable_valor) ;
+  s_campo_dato_3 := '' ;
+  s_campo_dato_4 := '' ;
+  d_vacio := F_Regist() ;
+  ab_evento[i_indice] := b_variable_valor ;
+end_if ;
+

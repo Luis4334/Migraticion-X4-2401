@@ -1,0 +1,13 @@
+@WSLV1EDT
+r_INPUT0(fb_moves)
+r_INPUT1(fb_moves)
+r_INPUT2(fb_moves)
+r_INPUT3(fb_moves)
+r_INPUT4(fb_moves)
+r_INPUT5(fb_moves)
+r_INPUT6(fb_moves)
+r_INPUT7(fb_moves)
+r_INPUT8(fb_moves)
+r_INPUT9(fb_moves)
+r_INPUT10(fb_moves)
+@END_WSLV1EDT

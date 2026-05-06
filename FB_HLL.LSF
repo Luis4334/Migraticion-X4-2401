@@ -1,0 +1,16 @@
+#combinatory
+(* Rutina: fb_HLL *)
+(* Tipo:   Bloque de Funcion *)
+
+if r_In >= r_LowLimit and r_In <= r_HighLimit then
+  r_Out := r_In ;
+end_if ;
+
+if r_In < r_LowLimit then
+  r_Out := r_LowLimit ;
+end_if ;
+
+if r_In > r_HighLimit then
+  r_Out := r_HighLimit ;
+end_if ;
+

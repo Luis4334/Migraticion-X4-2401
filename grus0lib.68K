@@ -1,0 +1,46 @@
+#include <tasy0def.h>
+
+
+extern UFP uspdef_i_reset (char *name);
+extern UFP uspdef_eep_b_r (char *name);
+extern UFP uspdef_r_mb_adr (char *name);
+extern UFP uspdef_retain_b (char *name);
+extern UFP uspdef_retain_n (char *name);
+extern UFP uspdef_retain_f (char *name);
+extern UFP uspdef_int_real (char *name);
+extern UFP uspdef_real_int (char *name);
+extern UFP uspdef_wd_long (char *name);
+extern UFP uspdef_f_creat (char *name);
+extern UFP uspdef_f_end (char *name);
+extern UFP uspdef_f_writ_s (char *name);
+extern UFP uspdef_comready (char *name);
+extern UFP uspdef_comary_w (char *name);
+extern UFP uspdef_comary_r (char *name);
+extern UFP uspdef_plc_mode (char *name);
+extern UFP uspdef_s_mb_adr (char *name);
+extern UFP uspdef_f_writ_f (char *name);
+extern UFP uspdef_f_read_f (char *name);
+
+_asm ("
+USPDEF:
+		dc.l	uspdef_i_reset
+		dc.l	uspdef_eep_b_r
+		dc.l	uspdef_r_mb_adr
+		dc.l	uspdef_retain_b
+		dc.l	uspdef_retain_n
+		dc.l	uspdef_retain_f
+		dc.l	uspdef_int_real
+		dc.l	uspdef_real_int
+		dc.l	uspdef_wd_long
+		dc.l	uspdef_f_creat
+		dc.l	uspdef_f_end
+		dc.l	uspdef_f_writ_s
+		dc.l	uspdef_comready
+		dc.l	uspdef_comary_w
+		dc.l	uspdef_comary_r
+		dc.l	uspdef_plc_mode
+		dc.l	uspdef_s_mb_adr
+		dc.l	uspdef_f_writ_f
+		dc.l	uspdef_f_read_f
+		dc.l	0
+");

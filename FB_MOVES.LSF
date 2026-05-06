@@ -1,0 +1,35 @@
+#combinatory
+(* Rutina: fb_MoveSONAR *)
+(* Tipo:   Bloque de Funcion *)
+
+(* r_EnableIn ---> Este parametro de entrada no es util para el programa completo *)
+
+r_CAUDAL_1       := r_INPUT0 ;
+r_FLUJO_TOTAL_03 := r_INPUT1 ;
+r_VF_CALIDAD_05  := r_INPUT2 ;
+r_RANGO_FLUJO_07 := r_INPUT3 ;
+r_GVF_09         := r_INPUT4 ;
+r_PRESION_11     := r_INPUT5 ;
+r_TEMPERATURA_13 := r_INPUT6 ;
+r_SOS_15         := r_INPUT7 ;
+r_SOS_CALIDAD_17 := r_INPUT8 ;
+r_SOS_RANGO_19   := r_INPUT9 ;
+r_SOS_CAUDAL_21  := r_INPUT10 ;
+
+(* 
+
+Las Funciones de Bloques solo pueden tener hasta 32 parametros E/S en ISaGRAF v3.55,
+por lo tanto, faltaron estos parametros de salida que no son relevantes:
+
+r_SOS_CALIDAD_23 := r_INPUT11 ;
+r_TLF_25         := r_INPUT12 ;
+r_TLF_TOTAL_27   := r_INPUT13 ;
+r_TLF_RANGO_29   := r_INPUT14 ;
+r_TEMP_BAND_31   := r_INPUT15 ;
+r_ENTRADA_ANA_33 := r_INPUT16 ;
+r_ENTRADA_ANA_35 := r_INPUT17 ;
+r_SALIDA_ANA_37  := r_INPUT18 ;
+r_SALIDA_ANA_39  := r_INPUT19 ;
+
+*)
+

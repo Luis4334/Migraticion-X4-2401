@@ -1,0 +1,149 @@
+#combinatory
+(* Rutina: f_Weller ---> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_Weller := 0 ;
+
+(* Weller *)
+
+(* 1. Datos que pueden Variar *)
+
+if b_probar_mejoras then
+
+end_if ;
+
+(* 2. Constantes *)
+
+r_Weller_E17 := 0.0 ;
+
+(* 3. Formulas*)
+
+r_Weller_D4  := r_Data1_C11 ;
+
+r_Weller_D5  := r_Data1_C12 ;
+
+r_Weller_D6  := r_Data1_C13 ;
+
+r_Weller_D7  := r_Data1_F10 ;
+
+r_Weller_D8  := r_Data1_F11 ;
+
+r_Weller_D9  := r_Data1_F7 ;
+
+r_Weller_D10 := r_Data1_F8 ;
+
+r_Weller_D11 := r_Data1_F17 ;
+
+r_Weller_D12 := r_Data1_C14 ;
+
+r_Weller_D13 := r_Data1_F26 ;
+
+r_Weller_D14 := r_Calculo1_C10 ;
+
+r_Weller_E18 := r_Weller_E19-r_Weller_E26/9.0 ;
+
+r_Weller_E19 := r_Weller_E20-r_Weller_E26/9.0 ;
+
+r_Weller_E20 := r_Weller_E21-r_Weller_E26/9.0 ;
+
+r_Weller_E21 := r_Weller_E22-r_Weller_E26/9.0 ;
+
+r_Weller_E22 := r_Weller_E23-r_Weller_E26/9.0 ;
+
+r_Weller_E23 := r_Weller_E24-r_Weller_E26/9.0 ;
+
+r_Weller_E24 := r_Weller_E25-r_Weller_E26/9.0 ;
+
+r_Weller_E25 := r_Weller_E26-r_Weller_E26/9.0 ;
+
+r_Weller_E26 := r_Weller_D4 ;
+
+r_Weller_E28 := r_Weller_D14+(r_Data1_C8-r_Data1_C9)*r_Weller_I10 ;
+
+r_Weller_E29 := (r_Weller_I4*((1.0-0.2*(r_Weller_E28/r_Weller_D4)-0.8*pow(r_Weller_E28/r_Weller_D4,2.0)))) ;
+
+r_Weller_E30 := r_Weller_E29*(1.0-r_Weller_D10) ;
+
+r_Weller_E31 := r_Weller_E29-r_Weller_E30 ;
+
+r_Weller_F17 := r_Weller_I4 ;
+
+r_Weller_F18 := (r_Weller_I4*((1.0-0.2*(r_Weller_E18/r_Weller_D4)-0.8*pow(r_Weller_E18/r_Weller_D4,2.0)))) ;
+
+r_Weller_F19 := (r_Weller_I4*((1.0-0.2*(r_Weller_E19/r_Weller_D4)-0.8*pow(r_Weller_E19/r_Weller_D4,2.0)))) ;
+
+r_Weller_F20 := (r_Weller_I4*((1.0-0.2*(r_Weller_E20/r_Weller_D4)-0.8*pow(r_Weller_E20/r_Weller_D4,2.0)))) ;
+
+r_Weller_F21 := (r_Weller_I4*((1.0-0.2*(r_Weller_E21/r_Weller_D4)-0.8*pow(r_Weller_E21/r_Weller_D4,2.0)))) ;
+
+r_Weller_F22 := (r_Weller_I4*((1.0-0.2*(r_Weller_E22/r_Weller_D4)-0.8*pow(r_Weller_E22/r_Weller_D4,2.0)))) ;
+
+r_Weller_F23 := (r_Weller_I4*((1.0-0.2*(r_Weller_E23/r_Weller_D4)-0.8*pow(r_Weller_E23/r_Weller_D4,2.0)))) ;
+
+r_Weller_F24 := (r_Weller_I4*((1.0-0.2*(r_Weller_E24/r_Weller_D4)-0.8*pow(r_Weller_E24/r_Weller_D4,2.0)))) ;
+
+r_Weller_F25 := (r_Weller_I4*((1.0-0.2*(r_Weller_E25/r_Weller_D4)-0.8*pow(r_Weller_E25/r_Weller_D4,2.0)))) ;
+
+r_Weller_F26 := (r_Weller_I4*((1.0-0.2*(r_Weller_E26/r_Weller_D4)-0.8*pow(r_Weller_E26/r_Weller_D4,2.0)))) ;
+
+r_Weller_G17 := r_Weller_F17*(1.0-r_Weller_D10) ;
+
+r_Weller_G18 := r_Weller_F18*(1.0-r_Weller_D10) ;
+
+r_Weller_G19 := r_Weller_F19*(1.0-r_Weller_D10) ;
+
+r_Weller_G20 := r_Weller_F20*(1.0-r_Weller_D10) ;
+
+r_Weller_G21 := r_Weller_F21*(1.0-r_Weller_D10) ;
+
+r_Weller_G22 := r_Weller_F22*(1.0-r_Weller_D10) ;
+
+r_Weller_G23 := r_Weller_F23*(1.0-r_Weller_D10) ;
+
+r_Weller_G24 := r_Weller_F24*(1.0-r_Weller_D10) ;
+
+r_Weller_G25 := r_Weller_F25*(1.0-r_Weller_D10) ;
+
+r_Weller_G26 := r_Weller_F26*(1.0-r_Weller_D10) ;
+
+r_Weller_H17 := r_Weller_F17-r_Weller_G17 ;
+
+r_Weller_H18 := r_Weller_F18-r_Weller_G18 ;
+
+r_Weller_H19 := r_Weller_F19-r_Weller_G19 ;
+
+r_Weller_H20 := r_Weller_F20-r_Weller_G20 ;
+
+r_Weller_H21 := r_Weller_F21-r_Weller_G21 ;
+
+r_Weller_H22 := r_Weller_F22-r_Weller_G22 ;
+
+r_Weller_H23 := r_Weller_F23-r_Weller_G23 ;
+
+r_Weller_H24 := r_Weller_F24-r_Weller_G24 ;
+
+r_Weller_H25 := r_Weller_F25-r_Weller_G25 ;
+
+r_Weller_H26 := r_Weller_F26-r_Weller_G26 ;
+
+r_Weller_I4  := (r_Weller_I5+((r_Weller_I11*r_Weller_D6)/1.8)) ;
+
+r_Weller_I5  := (r_Weller_I11*(r_Weller_D4-r_Weller_D6)) ;
+
+r_Weller_I6  := (r_Weller_D10*r_Weller_I4) ;
+
+r_Weller_I7  := (r_Weller_I4-r_Weller_I6) ;
+
+r_Weller_I8  := (141.5/(131.5+r_Weller_D9)) ;
+
+r_Weller_I9  := ((141.5/(131.5+r_Weller_D9))*(1.0-(r_Weller_D10/100.0)))+((r_Weller_D10/100.0)*r_Weller_D11) ;
+
+r_Weller_I10 := (r_Weller_I9*0.433) ;
+
+r_Weller_I11 := ABS(r_Weller_I13)/(r_Weller_D4-r_Weller_D6+(r_Weller_D6/1.8)*(1.0-0.2*(r_Weller_D5/r_Weller_D6)-0.8*(r_Weller_D5/r_Weller_D6)*(r_Weller_D5/r_Weller_D6))) ;
+
+r_Weller_I12 := (r_Weller_D4-r_Weller_D5) ;
+
+r_Weller_I13 := (r_Weller_D7+r_Weller_D8+r_Weller_I14) ;
+
+r_Weller_I14 := ((0.005*((r_Weller_D12*r_Weller_D7))*(r_Weller_D13+460.0)/(r_Weller_D14+14.7))*0.5) ;

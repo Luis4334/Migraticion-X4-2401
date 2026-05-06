@@ -1,0 +1,14 @@
+#combinatory
+(* Rutina: F_Vali_i ---> Validar Valor Entero *)
+(* Tipo:   Funcion *)
+
+F_Vali_i := i_valor_a_validar ;
+
+if i_valor_a_validar < i_valor_minimo then
+  F_Vali_i := i_valor_minimo ;
+end_if ;
+
+if i_valor_a_validar > i_valor_maximo then
+  F_Vali_i := i_valor_maximo ;
+end_if ;
+

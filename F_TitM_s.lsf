@@ -1,0 +1,10 @@
+#combinatory
+(* Rutina: F_TitM_s ---> Funcion_Titulo_Mensaje String *)
+(* Tipo:   Funcion *)
+
+F_TitM_s := 0 ;
+
+s_campo_desc := s_campo_desc_aux ;
+s_campo_dato := s_campo_dato_aux ;
+d_vacio := F_TitMen (b_campo_final_aux) ;
+

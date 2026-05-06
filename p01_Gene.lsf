@@ -1,0 +1,96 @@
+#combinatory
+(* Rutina: p01_General *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+if b_P01_ejec_prog and not b_P01_ejec_prog_ant then
+(* t_P01_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+
+
+(* 01. Validaciones *)
+d_vacio := F_Valida() ;
+
+
+
+(* 02. Capturar Estado Botones del VP-25W6 *)
+
+b_boton_F1 := EEP_B_R(16#A00F1) ;
+b_boton_F2 := EEP_B_R(16#A00F2) ;
+b_boton_F3 := EEP_B_R(16#A00F3) ;
+b_boton_F4 := EEP_B_R(16#A00F4) ;
+b_boton_F5 := EEP_B_R(16#A00F5) ;
+b_boton_F6 := EEP_B_R(16#A00F6) ;
+
+
+
+(* 03. Capturar Estado del Controlador *)
+
+i_controlador_estado_error := R_MB_ADR(1,9999) ; (* 0 = OK, 1 = Falla *)
+
+if i_controlador_estado_error = 0 then
+  b_controlador_estado_error := false ;
+else
+  b_controlador_estado_error := true ;
+end_if ;
+
+
+
+(* 04. Capturar Codigo de Falla del Controlador *)
+
+i_controlador_codigo_error := R_MB_ADR(1,9998) ;
+
+
+
+(* 05. Capturar Estado de las Baterias de la Memoria de Variables Retenidas *)
+
+i_estado_bateria_1 := R_MB_ADR(1,9992) ; (* 0 = Poder Bajo, 99 = Poder OK *)
+i_estado_bateria_2 := R_MB_ADR(1,9993) ; (* 0 = Poder Bajo, 99 = Poder OK *)
+
+if i_estado_bateria_1 = 99 then 
+  b_estado_bateria_1 := true ;
+else
+  b_estado_bateria_1 := false ;
+end_if ;
+
+if i_estado_bateria_2 = 99 then 
+  b_estado_bateria_2 := true ;
+else
+  b_estado_bateria_2 := false ;
+end_if ;
+
+
+
+(* 06. Capturar Serial del PLC *)
+
+fb_get_sn1( ) ;                        (* Lee el Serial del PLC *)
+i_get_sn1_sn1 := fb_get_sn1.sn_1_ ;    (* Serial 1 del PLC *)
+i_get_sn1_sn2 := fb_get_sn1.sn_2_ ;    (* Serial 2 del PLC *)
+i_get_sn1_sn3 := fb_get_sn1.sn_3_ ;    (* Serial 3 del PLC *)
+i_get_sn1_sn4 := fb_get_sn1.sn_4_ ;    (* Serial 4 del PLC *)
+i_get_sn1_sn5 := fb_get_sn1.sn_5_ ;    (* Serial 5 del PLC *)
+i_get_sn1_sn6 := fb_get_sn1.sn_6_ ;    (* Serial 6 del PLC *)
+i_get_sn1_sn7 := fb_get_sn1.sn_7_ ;    (* Serial 7 del PLC *)
+i_get_sn1_sn8 := fb_get_sn1.sn_8_ ;    (* Serial 8 del PLC *)
+
+
+
+(* 07. Capturar Version del Driver del PLC *)
+
+fb_get_ver1( ) ;                       (* Lee la Version del Driver del PLC *)
+s_get_ver1_os := fb_get_ver1.os_ ;     (* Version del Sistema Op del PLC *)
+s_get_ver1_dr := fb_get_ver1.driver_ ; (* Version del Driver del PLC *)
+
+
+
+(* C. Fin del Programa *)
+i_P01_duracion_mSeg := ANA(t_P01_duracion) ;
+t_P01_duracion := t#0s ;
+end_if ;
+

@@ -1,0 +1,25 @@
+#combinatory
+(* Rutina: prZ_Fin *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+(* t_PrZ_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+b_primer_scan := false ;
+b_fijar_valores_defecto := false;
+
+i_systim_r1_ss_ant := i_systim_r1_ss ;
+i_systim_r1_mm_ant := i_systim_r1_mm ;
+
+
+
+(* C. Fin del Programa *)
+i_PrZ_duracion_mSeg := ANA(t_PrZ_duracion) ;
+t_PrZ_duracion := t#0s ;
+

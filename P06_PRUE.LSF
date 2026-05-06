@@ -1,0 +1,272 @@
+#combinatory
+(* Rutina: p06_Prueba_Inicio_de_Prueba *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+if b_P06_ejec_prog and not b_P06_ejec_prog_ant then
+(* t_P06_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+(* Rung 0 *)
+if not b_Parada_en_Progreso and not b_Prueba_en_Progreso then
+  for d_i := 0 to 6 by 1 do
+    ad_TIEMPO_inicio_prueba[d_i] := 0 ;
+  end_for ;
+  for d_i := 0 to 7 by 1 do
+    ad_TIEMPO_prueba[d_i] := 0 ;
+  end_for ;
+  for d_i := 0 to 6 by 1 do
+    ad_TIEMPO_final_prueba[d_i] := 0 ;
+  end_for ;
+end_if ;
+
+(* Rung 1 *)
+if
+  (    
+    ((r_TIPO_EQUIPO = 1.0) and b_PB_inicio_prueba)
+  or 
+    (not b_primer_scan and b_AUX_T_ON_INICIO and (r_TIPO_EQUIPO = 2.0)) 
+  or 
+    (
+      (ad_CLOCK[0] = ad_IHM_HORA_inicio[0])
+    and
+      (ad_CLOCK[1] = ad_IHM_HORA_inicio[1])
+    and
+      (ad_CLOCK[2] = ad_IHM_HORA_inicio[2])
+    and
+      (ad_CLOCK[3] = ad_IHM_HORA_inicio[3])
+    and
+      (ad_CLOCK[4] = ad_IHM_HORA_inicio[4])
+    and
+      (ad_CLOCK[0] <> 0)
+    and
+      (ad_CLOCK[1] <> 0)
+    and
+      (ad_CLOCK[2] <> 0)
+    and
+      (ad_CLOCK[3] <> 0)
+    and
+      (ad_CLOCK[4] <> 0)
+    )
+  ) 
+and 
+  not b_Bit_0 
+and 
+  not b_Parada_en_Progreso 
+then
+  b_Prueba_en_Progreso := true ;
+  i_ESTATUS := 1 ;
+end_if ;
+
+b_Bit_0 := 
+  ((r_TIPO_EQUIPO = 1.0) and b_PB_inicio_prueba) 
+or 
+  (not b_primer_scan and b_AUX_T_ON_INICIO and (r_TIPO_EQUIPO = 2.0)) 
+or 
+  (
+    (ad_CLOCK[0] = ad_IHM_HORA_inicio[0])
+  and
+    (ad_CLOCK[1] = ad_IHM_HORA_inicio[1])
+  and
+    (ad_CLOCK[2] = ad_IHM_HORA_inicio[2])
+  and
+    (ad_CLOCK[3] = ad_IHM_HORA_inicio[3])
+  and
+    (ad_CLOCK[4] = ad_IHM_HORA_inicio[4])
+  and
+    (ad_CLOCK[0] <> 0)
+  and
+    (ad_CLOCK[1] <> 0)
+  and
+    (ad_CLOCK[2] <> 0)
+  and
+    (ad_CLOCK[3] <> 0)
+  and
+    (ad_CLOCK[4] <> 0)
+  ) ; (* ONS *)
+
+
+
+(* Rung 2 *)
+if b_Parada_en_Progreso and ton_TIMER_Parada_de_Prueba.q and (i_Numero_Prueba <= 500) and not b_Bit_1 then
+  i_Numero_Prueba := i_Numero_Prueba + 1 ;
+end_if ;
+b_Bit_1 := b_Parada_en_Progreso and ton_TIMER_Parada_de_Prueba.q and (i_Numero_Prueba <= 500) ; (* ONS *)
+
+(* Rung 3 *)
+if (r_TIPO_EQUIPO = 1.0) and (b_Parada_en_Progreso or b_IHM_Abortar_Prueba) then
+  b_Prueba_en_Progreso := false ;
+  b_PB_inicio_prueba := false ;
+  b_IHM_Abortar_Prueba := false ;
+end_if ;
+
+(* Rung 4 *)
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso then
+  ad_IHM_TIEMPO_prueba[2] := ad_IHM_TIEMPO_prueba[3] * 3600 ;
+end_if ;
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso and ((b_PB_parada_prueba and not b_Bit_5) or (ad_TIEMPO_prueba[7] >= ad_IHM_TIEMPO_prueba[2])) then
+  b_Parada_en_Progreso := true ;
+  i_ESTATUS := 3 ;
+end_if ;
+b_Bit_5 := (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso and b_PB_parada_prueba ; (* ONS *)
+
+(* Rung 5 *)
+if (r_TIPO_EQUIPO = 1.0) and ((b_Parada_en_Progreso and b_IHM_Validar_Prueba) or b_TIMER_Parada_de_Prueba) and not ton_TIMER_Parada_de_Prueba.q then
+  b_TIMER_Parada_de_Prueba := true ;
+else
+  b_TIMER_Parada_de_Prueba := false ;
+end_if ;
+ton_TIMER_Parada_de_Prueba(b_TIMER_Parada_de_Prueba, t#1s) ;
+
+(* Rung 6 *)
+if b_Parada_en_Progreso and (ton_TIMER_Parada_de_Prueba.et >= t#700ms) and (i_Numero_Prueba <= 500) and not b_Bit_2 then
+  i_Numero_Prueba := i_Numero_Prueba + 1 ;
+end_if ;
+b_Bit_2 := b_Parada_en_Progreso and (ton_TIMER_Parada_de_Prueba.et >= t#700ms) and (i_Numero_Prueba <= 500) ; (* ONS *)
+if i_Numero_Prueba < 1 or i_Numero_Prueba > 500 then
+  i_Numero_Prueba := 1 ;
+end_if ;
+
+(* Rung 7 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso then
+  i_ESTATUS := 0 ;
+  if (i_Numero_Prueba >= 2) then
+    i_Ultima_Prueba := i_Numero_Prueba - 1 ;
+  else
+    i_Ultima_Prueba := 500 ;
+  end_if ;
+end_if ;
+
+(* Rung 8 *)
+if b_Parada_en_Progreso and (ton_TIMER_Parada_de_Prueba.et >= t#700ms) then
+  b_Parada_en_Progreso := false ;
+  b_PB_parada_prueba := false ;
+  b_IHM_Validar_Prueba := false ;
+end_if ;
+
+(* Rung 9 *)
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso and not b_Bit_6 then
+  ad_TIEMPO_inicio_prueba[0] := ad_CLOCK[0] ;
+  ad_TIEMPO_inicio_prueba[1] := ad_CLOCK[1] ;
+  ad_TIEMPO_inicio_prueba[2] := ad_CLOCK[2] ;
+  ad_TIEMPO_inicio_prueba[3] := ad_CLOCK[3] ;
+  ad_TIEMPO_inicio_prueba[4] := ad_CLOCK[4] ;
+  ad_TIEMPO_inicio_prueba[5] := ad_CLOCK[5] ;
+  ad_TIEMPO_inicio_prueba[6] := ad_CLOCK[6] ;
+end_if ;
+b_Bit_6 := (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso ; (* ONS *)
+
+(* Rung 10 *)
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso then
+  ad_TIEMPO_prueba[1] := ad_CLOCK[1] - ad_TIEMPO_inicio_prueba[1] ;
+  ad_TIEMPO_prueba[2] := ad_CLOCK[2] - ad_TIEMPO_inicio_prueba[2] ;
+  ad_TIEMPO_prueba[3] := ad_CLOCK[3] - ad_TIEMPO_inicio_prueba[3] ;
+  ad_TIEMPO_prueba[4] := ad_CLOCK[4] - ad_TIEMPO_inicio_prueba[4] ;
+  ad_TIEMPO_prueba[5] := ad_CLOCK[5] - ad_TIEMPO_inicio_prueba[5] ;
+  ad_TIEMPO_prueba[6] := ad_CLOCK[6] - ad_TIEMPO_inicio_prueba[6] ;
+end_if ;
+
+(* Rung 11 *)
+ad_TIEMPO_prueba[7] := ad_TIEMPO_prueba[2]*86400+(ad_TIEMPO_prueba[3]*3600)+(ad_TIEMPO_prueba[4]*60)+ad_TIEMPO_prueba[5] ;
+
+(* Rung 12 *)
+ar_TIEMPO_prueba_TOTAL[3] := trunc(real(ad_TIEMPO_prueba[7])/3600.0) ;
+ar_TIEMPO_prueba_TOTAL[4] := (real(ad_TIEMPO_prueba[7])/3600.0-ar_TIEMPO_prueba_TOTAL[3])*60.0 ;
+ar_TIEMPO_prueba_TOTAL[5] := trunc(ar_TIEMPO_prueba_TOTAL[4]) ;
+ar_TIEMPO_prueba_TOTAL[6] := trunc((ar_TIEMPO_prueba_TOTAL[4]-ar_TIEMPO_prueba_TOTAL[5])*60.0) ;
+
+(* Rung 13 *)
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso and not b_Bit_8 then
+  as_Codigo_pozo_16 := as_Codigo_pozo_19 + as_Codigo_pozo_01 ; (* Numero de Reporte = Numero de la Prueba ---> Maximo 4 caracteres *) (* Guion *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_15 ; (* Year del inicio de la prueba --------------> Maximo 4 caracteres *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_01 ;                                                                        (* Guion *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_03 ; (* Numero del Pozo ---------------------------> Maximo 6 caracteres *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_01 ;                                                                        (* Guion *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_06 ; (* Metodo de Produccion ----------------------> Maximo 6 caracteres *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_08 ; (* RPM Bomba / Diametro Disco ----------------> Maximo 4 caracteres *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_01 ;                                                                        (* Guion *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_11 ; (* Dia del inicio de la prueba ---------------> Maximo 2 caracteres *)
+  as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_13 ; (* Mes del inicio de la prueba ---------------> Maximo 2 caracteres *)
+  (* Tiene AFI *)
+  (* as_Codigo_pozo_16 := as_Codigo_pozo_16 + as_Codigo_pozo_15 ; *)
+end_if ;
+b_Bit_8 := (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso ; (* ONS *)
+
+(* Rung 14 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso then
+  as_Codigo_pozo_19 := INT2MSG(i_Numero_Prueba, 4) ; (* Numero de Reporte = Numero de la Prueba ---> Maximo 4 caracteres *)
+  as_Codigo_pozo_11 := INT2MSG(ad_CLOCK[2], 2) ;     (* Dia  del inicio de la prueba --------------> Maximo 2 caracteres *)
+  as_Codigo_pozo_13 := INT2MSG(ad_CLOCK[1], 2) ;     (* Mes  del inicio de la prueba --------------> Maximo 2 caracteres *)
+  as_Codigo_pozo_15 := INT2MSG(ad_CLOCK[0], 4) ;     (* Year del inicio de la prueba --------------> Maximo 4 caracteres *)
+end_if ;
+
+(* Rung 15 *)
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso and not b_Bit_10 then
+  as_Fecha_Inicio_Prueba_1 := msg(ad_CLOCK[2]) ;
+  as_Fecha_Inicio_Prueba_2 := msg(ad_CLOCK[1]) ;
+  as_Fecha_Inicio_Prueba_3 := msg(ad_CLOCK[0]) ;
+  as_Fecha_Inicio_Prueba_4 := as_Fecha_Inicio_Prueba_1 + as_Fecha_Inicio_Prueba_0 ;
+  as_Fecha_Inicio_Prueba_4 := as_Fecha_Inicio_Prueba_4 + as_Fecha_Inicio_Prueba_2 ;
+  as_Fecha_Inicio_Prueba_4 := as_Fecha_Inicio_Prueba_4 + as_Fecha_Inicio_Prueba_0 ;
+  as_Fecha_Inicio_Prueba_4 := as_Fecha_Inicio_Prueba_4 + as_Fecha_Inicio_Prueba_3 ;
+end_if ;
+b_Bit_10 := (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso ; (* ONS *)
+
+(* Rung 16 *)
+if (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso and not b_Bit_11 then
+  as_Hora_Inicio_Prueba_1 := msg(ad_CLOCK[3]) ;
+  as_Hora_Inicio_Prueba_2 := msg(ad_CLOCK[4]) ;
+  as_Hora_Inicio_Prueba_3 := msg(ad_CLOCK[5]) ;
+  as_Hora_Inicio_Prueba_4 := as_Hora_Inicio_Prueba_1 + as_Hora_Inicio_Prueba_0 ;
+  as_Hora_Inicio_Prueba_4 := as_Hora_Inicio_Prueba_4 + as_Hora_Inicio_Prueba_2 ;
+  as_Hora_Inicio_Prueba_4 := as_Hora_Inicio_Prueba_4 + as_Hora_Inicio_Prueba_0 ;
+  as_Hora_Inicio_Prueba_4 := as_Hora_Inicio_Prueba_4 + as_Hora_Inicio_Prueba_3 ;
+end_if ;
+b_Bit_11 := (r_TIPO_EQUIPO = 1.0) and b_Prueba_en_Progreso ; (* ONS *)
+
+(* Rung 17 *)
+d_vacio := f06a_Pru() ; (* f06a_Prueba_Historico, Llamado a una Rutina declarada como Funcion *)
+
+(* Rung 18 *)
+d_vacio := f06b_Pru() ; (* f06b_Prueba_Data, Llamado a una Rutina declarada como Funcion *)
+
+
+
+(* Asignacion a Variable Final *)
+
+ad_TIEMPO_inicio_prueba_0 := ad_TIEMPO_inicio_prueba[0] ;
+ad_TIEMPO_inicio_prueba_1 := ad_TIEMPO_inicio_prueba[1] ;
+ad_TIEMPO_inicio_prueba_2 := ad_TIEMPO_inicio_prueba[2] ;
+ad_TIEMPO_inicio_prueba_3 := ad_TIEMPO_inicio_prueba[3] ;
+ad_TIEMPO_inicio_prueba_4 := ad_TIEMPO_inicio_prueba[4] ;
+ad_TIEMPO_inicio_prueba_5 := ad_TIEMPO_inicio_prueba[5] ;
+
+ar_TIEMPO_prueba_TOTAL_3 := ar_TIEMPO_prueba_TOTAL[3] ;
+ar_TIEMPO_prueba_TOTAL_5 := ar_TIEMPO_prueba_TOTAL[5] ;
+ar_TIEMPO_prueba_TOTAL_6 := ar_TIEMPO_prueba_TOTAL[6] ;
+
+
+
+(* Asignacion de parametros de inicio automatico de prueba de pozo *)
+
+i_TIEMPO_prueba_proy_H   := i_duracion_prueba_horas ;
+ad_IHM_TIEMPO_prueba[3]  := i_duracion_prueba_horas ;
+
+ad_IHM_HORA_inicio[0] := ad_IHM_HORA_inicio_0 ;
+ad_IHM_HORA_inicio[1] := ad_IHM_HORA_inicio_1 ;
+ad_IHM_HORA_inicio[2] := ad_IHM_HORA_inicio_2 ;
+ad_IHM_HORA_inicio[3] := ad_IHM_HORA_inicio_3 ;
+ad_IHM_HORA_inicio[4] := ad_IHM_HORA_inicio_4 ;
+
+
+
+(* C. Fin del Programa *)
+i_P06_duracion_mSeg := ANA(t_P06_duracion) ;
+t_P06_duracion := t#0s ;
+end_if ;
+

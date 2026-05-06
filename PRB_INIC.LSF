@@ -1,0 +1,538 @@
+#combinatory
+(* Rutina: prB_Inicio *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+(* t_PrB_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+
+
+(* 01. Lectura de la Fecha y Hora del PLC *)
+
+fb_sysdat_r1( ) ;                      (* Lee la Fecha del PLC *)
+i_sysdat_r1_yy := fb_sysdat_r1.yy_ ;   (* Year de la Fecha del PLC *)
+i_sysdat_r1_mm := fb_sysdat_r1.mm_ ;   (* Mes de la Fecha del PLC *)
+i_sysdat_r1_dd := fb_sysdat_r1.dd_ ;   (* Dia de la Fecha del PLC *)
+
+fb_systim_r1( ) ;                      (* Lee el Reloj del PLC *)
+i_systim_r1_hh := fb_systim_r1.hh_ ;   (* Hora del Reloj del PLC *)
+i_systim_r1_mm := fb_systim_r1.mm_ ;   (* Minutos del Reloj del PLC *)
+i_systim_r1_ss := fb_systim_r1.ss_ ;   (* Segundos del Reloj del PLC *)
+
+s_sysdat_r1_yy := INT2MSG(i_sysdat_r1_yy, 4) ;
+s_sysdat_r1_mm := INT2MSG(i_sysdat_r1_mm, 2) ;
+s_sysdat_r1_dd := INT2MSG(i_sysdat_r1_dd, 2) ;
+
+s_systim_r1_hh := INT2MSG(i_systim_r1_hh, 2) ;
+s_systim_r1_mm := INT2MSG(i_systim_r1_mm, 2) ;
+s_systim_r1_ss := INT2MSG(i_systim_r1_ss, 2) ;
+
+
+
+(* 02. Activacion Inicial del Reinicio del Status de Archivos *)
+
+if b_primer_scan then
+  b_logger_status_reinicia := true ;
+  b_pba_pozo_status_reinicia := true ;
+  b_list_combo_box_status_reinicia := true ;
+end_if ;
+
+
+
+(* 03. Reinicio del Status de Archivos de los Loggers *)
+
+if b_logger_status_reinicia then
+  s_logger_status_mensaje := s_ok ;
+  i_logger_status_codigo  := 0 ;
+  i_logger_status_year    := i_sysdat_r1_yy ;
+  i_logger_status_mes     := i_sysdat_r1_mm ;
+  i_logger_status_dia     := i_sysdat_r1_dd ;
+  i_logger_status_hora    := i_systim_r1_hh ;
+  i_logger_status_min     := i_systim_r1_mm ;
+  i_logger_status_seg     := i_systim_r1_ss ;
+  b_logger_status_reinicia := false ;
+end_if ;
+
+
+
+(* 04. Reinicio del Status de Archivos de las Pruebas de Pozos *)
+
+if b_pba_pozo_status_reinicia then
+  s_pba_pozo_status_mensaje := s_ok ;
+  i_pba_pozo_status_codigo  := 0 ;
+  i_pba_pozo_status_year    := i_sysdat_r1_yy ;
+  i_pba_pozo_status_mes     := i_sysdat_r1_mm ;
+  i_pba_pozo_status_dia     := i_sysdat_r1_dd ;
+  i_pba_pozo_status_hora    := i_systim_r1_hh ;
+  i_pba_pozo_status_min     := i_systim_r1_mm ;
+  i_pba_pozo_status_seg     := i_systim_r1_ss ;
+  b_pba_pozo_status_reinicia := false ;
+end_if ;
+
+
+
+(* 05. Reinicio del Status de Archivos de las Listas de Combo Box *)
+
+if b_list_combo_box_status_reinicia then
+  s_list_combo_box_status_mensaje := s_ok ;
+  i_list_combo_box_status_codigo  := 0 ;
+  i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+  i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+  i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+  i_list_combo_box_status_hora    := i_systim_r1_hh ;
+  i_list_combo_box_status_min     := i_systim_r1_mm ;
+  i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  b_list_combo_box_status_reinicia := false ;
+end_if ;
+
+
+
+(* 06. Definicion de las Constantes *)
+
+if b_primer_scan then
+  d_vacio := F_Consta() ;
+end_if ;
+
+
+
+(* 07. Instalacion de la Configuracion *)
+
+if b_primer_scan then
+  d_vacio := F_Instal() ;
+end_if ;
+
+
+
+(* 08. Procesamiento de Fecha y Hora de Inicio de Prueba de Pozo *)
+
+s_TIEMPO_inicio_prueba_0 := INT2MSG(ad_TIEMPO_inicio_prueba_0, 4) ;
+s_TIEMPO_inicio_prueba_1 := INT2MSG(ad_TIEMPO_inicio_prueba_1, 2) ;
+s_TIEMPO_inicio_prueba_2 := INT2MSG(ad_TIEMPO_inicio_prueba_2, 2) ;
+s_TIEMPO_inicio_prueba_3 := INT2MSG(ad_TIEMPO_inicio_prueba_3, 2) ;
+s_TIEMPO_inicio_prueba_4 := INT2MSG(ad_TIEMPO_inicio_prueba_4, 2) ;
+s_TIEMPO_inicio_prueba_5 := INT2MSG(ad_TIEMPO_inicio_prueba_5, 2) ;
+
+
+
+(* 09. Calculo del PLC Scan mSeg *)
+
+i_PLC_scan_mSeg := ANA(t_PLC_scan) ;
+t_PLC_scan := t#0s ;
+
+
+
+(* 10. Llamado Funcion ModBus Sonar *)
+
+if b_habilitar_MBus_Son then
+  d_vacio := MBus_Son() ;
+end_if ;
+
+
+
+(* 11. Llamado Funcion ModBus Viscosimetro *)
+
+if b_habilitar_MBus_Vis then
+  d_vacio := MBus_Vis() ;
+end_if ;
+
+
+
+(* 12. Llamado Funcion HART *)
+
+if b_habilitar_F_HART then
+  d_vacio := F_HART() ;
+end_if ;
+
+
+
+(* 13. Llamado Funcion Variables String Mapeo ModBus *)
+
+if b_habilitar_Str_ModB then
+
+  d_vacio := Str_ModB() ;
+
+  if ai_string_dato_a[000] = 0 then
+    d_vacio := Str_CarA() ;
+  else
+    d_vacio := Str_SalA() ;
+  end_if ;
+
+  if ai_string_dato_b[000] = 0 then
+    d_vacio := Str_CarB() ;
+  else
+    d_vacio := Str_SalB() ;
+  end_if ;
+
+  as_Codigo_pozo_03 := F_Filt_C( as_Codigo_pozo_03, 32, 125 ) ; (* Numero de Pozo             -  6 Caracteres Maximo *)
+  as_Codigo_pozo_06 := F_Filt_C( as_Codigo_pozo_06, 32, 125 ) ; (* Metodo de Produccion       -  6 Caracteres Maximo *)
+  as_Codigo_pozo_08 := F_Filt_C( as_Codigo_pozo_08, 32, 125 ) ; (* RPM Bomba / Diametro Disco -  4 Caracteres Maximo *)
+  as_Codigo_pozo_17 := F_Filt_C( as_Codigo_pozo_17, 32, 125 ) ; (* Lugar de la Prueba         - 16 Caracteres Maximo *)
+  as_Codigo_pozo_18 := F_Filt_C( as_Codigo_pozo_18, 32, 125 ) ; (* Inyeccion de Diluente      -  4 Caracteres Maximo *)
+
+end_if ;
+
+
+
+(* 14. Llamado Funciones Loggers *)
+
+if b_habilitar_Loggers_Individual then
+  b_habilitar_L_Config := true ;
+  b_habilitar_L_Evento := true ;
+  b_habilitar_L_Alarma := true ;
+  b_habilitar_L_Data_G := true ;
+  b_habilitar_L_Data_C := true ;
+  b_habilitar_L_Prueba := true ;
+  b_habilitar_L_ResPba := true ;
+  b_habilitar_Loggers_Individual := false ;
+end_if ;
+
+if b_inhabilitar_Loggers_Individual then
+  b_habilitar_L_Config := false ;
+  b_habilitar_L_Evento := false ;
+  b_habilitar_L_Alarma := false ;
+  b_habilitar_L_Data_G := false ;
+  b_habilitar_L_Data_C := false ;
+  b_habilitar_L_Prueba := false ;
+  b_habilitar_L_ResPba := false ;
+  b_inhabilitar_Loggers_Individual := false ;
+end_if ;
+
+if b_habilitar_Loggers_ant or b_habilitar_Loggers then
+  if b_habilitar_L_Config then d_vacio := L_Config() ; end_if ;
+  if b_habilitar_L_Evento then d_vacio := L_Evento() ; end_if ;
+  if b_habilitar_L_Alarma then d_vacio := L_Alarma() ; end_if ;
+  if b_habilitar_L_Data_G then d_vacio := L_Data_G() ; end_if ;
+  if b_habilitar_L_Data_C then d_vacio := L_Data_C() ; end_if ;
+  if b_habilitar_L_Prueba then d_vacio := L_Prueba() ; end_if ;
+  if b_habilitar_L_ResPba then d_vacio := L_ResPba() ; end_if ;
+end_if ;
+
+b_habilitar_Loggers_ant := b_habilitar_Loggers ;
+b_TIMER_Parada_de_Prueba_ant := b_TIMER_Parada_de_Prueba ;
+
+
+
+(* 15. Fijar Valores por Defecto *)
+
+ton_fijar_valores_defecto(b_fijar_valores_defecto_ton,t#60s) ;
+i_fijar_valores_defecto_seg := 60 - ana(ton_fijar_valores_defecto.et) / 1000 ;
+if ton_fijar_valores_defecto.q then
+  b_fijar_valores_defecto_ton     := false ;
+end_if ;
+if NOT b_fijar_valores_defecto_ton then
+  b_fijar_valores_defecto_usuario := false ;
+end_if ;
+if b_fijar_valores_defecto_ton and b_fijar_valores_defecto_usuario then
+  b_fijar_valores_defecto_ton     := false ;
+  b_fijar_valores_defecto_usuario := false ;
+  b_fijar_valores_defecto         := true ;
+end_if ;
+
+
+
+(* 16. Reiniciar Controlador VP-25W6 *)
+
+ton_PLC_reiniciar(b_PLC_reiniciar_ton,t#60s) ;
+i_PLC_reiniciar_seg := 60 - ana(ton_PLC_reiniciar.et) / 1000 ;
+if ton_PLC_reiniciar.q then
+  b_PLC_reiniciar_ton     := false ;
+end_if ;
+if NOT b_PLC_reiniciar_ton then
+  b_PLC_reiniciar_usuario := false ;
+end_if ;
+if b_PLC_reiniciar_ton and b_PLC_reiniciar_usuario then
+  b_PLC_reiniciar_ton     := false ;
+  b_PLC_reiniciar_usuario := false ;
+  b_i_reset               := i_reset() ;
+end_if ;
+
+
+
+(* 17. Borrar todos los registros de las pruebas de pozos *)
+
+ton_Borra_todos_Reg(b_Borra_todos_Reg_ton,t#60s) ;
+i_Borra_todos_Reg_seg := 60 - ana(ton_Borra_todos_Reg.et) / 1000 ;
+if ton_Borra_todos_Reg.q then
+  b_Borra_todos_Reg_ton     := false ;
+end_if ;
+if NOT b_Borra_todos_Reg_ton then
+  b_Borra_todos_Reg_usuario := false ;
+end_if ;
+if b_Borra_todos_Reg_ton and b_Borra_todos_Reg_usuario then
+  b_Borra_todos_Reg_ton     := false ;
+  b_Borra_todos_Reg_usuario := false ;
+  b_Borra_todos_Registros   := true ;
+end_if ;
+
+
+
+(* 18. Desactivacion Automatico de la Simulacion *)
+
+ton_reset_sim(b_simular_ai,t#3600s) ;
+i_reset_sim_total_seg := 3600 - ana(ton_reset_sim.et) / 1000 ;
+i_reset_sim_min := i_reset_sim_total_seg / 60 ;
+i_reset_sim_seg := i_reset_sim_total_seg - i_reset_sim_min * 60 ;
+if ton_reset_sim.q then
+  b_simular_ai := false ;
+end_if ;
+
+
+
+(* 19. Procesar Tiempo de Respueta *)
+
+if b_evaluar_tiempo_resp_habilitar then
+  if b_evaluar_tiempo_resp_1 <> b_evaluar_tiempo_resp_2 then
+    r_evaluar_tiempo_resp_20_seg := r_evaluar_tiempo_resp_19_seg ;
+    r_evaluar_tiempo_resp_19_seg := r_evaluar_tiempo_resp_18_seg ;
+    r_evaluar_tiempo_resp_18_seg := r_evaluar_tiempo_resp_17_seg ;
+    r_evaluar_tiempo_resp_17_seg := r_evaluar_tiempo_resp_16_seg ;
+    r_evaluar_tiempo_resp_16_seg := r_evaluar_tiempo_resp_15_seg ;
+    r_evaluar_tiempo_resp_15_seg := r_evaluar_tiempo_resp_14_seg ;
+    r_evaluar_tiempo_resp_14_seg := r_evaluar_tiempo_resp_13_seg ;
+    r_evaluar_tiempo_resp_13_seg := r_evaluar_tiempo_resp_12_seg ;
+    r_evaluar_tiempo_resp_12_seg := r_evaluar_tiempo_resp_11_seg ;
+    r_evaluar_tiempo_resp_11_seg := r_evaluar_tiempo_resp_10_seg ;
+    r_evaluar_tiempo_resp_10_seg := r_evaluar_tiempo_resp_09_seg ;
+    r_evaluar_tiempo_resp_09_seg := r_evaluar_tiempo_resp_08_seg ;
+    r_evaluar_tiempo_resp_08_seg := r_evaluar_tiempo_resp_07_seg ;
+    r_evaluar_tiempo_resp_07_seg := r_evaluar_tiempo_resp_06_seg ;
+    r_evaluar_tiempo_resp_06_seg := r_evaluar_tiempo_resp_05_seg ;
+    r_evaluar_tiempo_resp_05_seg := r_evaluar_tiempo_resp_04_seg ;
+    r_evaluar_tiempo_resp_04_seg := r_evaluar_tiempo_resp_03_seg ;
+    r_evaluar_tiempo_resp_03_seg := r_evaluar_tiempo_resp_02_seg ;
+    r_evaluar_tiempo_resp_02_seg := r_evaluar_tiempo_resp_01_seg ;
+    r_evaluar_tiempo_resp_01_seg := real(t_evaluar_tiempo_resp) / 1000.0 ;
+    t_evaluar_tiempo_resp := t#0s ;
+    i_evaluar_tiempo_resp_contador := i_evaluar_tiempo_resp_contador + 1 ;
+    if i_evaluar_tiempo_resp_contador > 1000000 then i_evaluar_tiempo_resp_contador := 0 ; end_if ;
+    i_evaluar_tiempo_resp_n := i_evaluar_tiempo_resp_n + 1 ;
+    if i_evaluar_tiempo_resp_n > 20 then i_evaluar_tiempo_resp_n := 20 ; end_if ;
+    r_evaluar_tiempo_resp_total_seg := 0.0 ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_01_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_02_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_03_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_04_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_05_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_06_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_07_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_08_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_09_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_10_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_11_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_12_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_13_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_14_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_15_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_16_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_17_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_18_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_19_seg ;
+    r_evaluar_tiempo_resp_total_seg := r_evaluar_tiempo_resp_total_seg + r_evaluar_tiempo_resp_20_seg ;
+    r_evaluar_tiempo_resp_prom_seg := r_evaluar_tiempo_resp_total_seg / real(i_evaluar_tiempo_resp_n) ;
+    b_evaluar_tiempo_resp_2 := b_evaluar_tiempo_resp_1 ;
+  end_if ;
+else
+  r_evaluar_tiempo_resp_01_seg := 0.0 ;
+  r_evaluar_tiempo_resp_02_seg := 0.0 ;
+  r_evaluar_tiempo_resp_03_seg := 0.0 ;
+  r_evaluar_tiempo_resp_04_seg := 0.0 ;
+  r_evaluar_tiempo_resp_05_seg := 0.0 ;
+  r_evaluar_tiempo_resp_06_seg := 0.0 ;
+  r_evaluar_tiempo_resp_07_seg := 0.0 ;
+  r_evaluar_tiempo_resp_08_seg := 0.0 ;
+  r_evaluar_tiempo_resp_09_seg := 0.0 ;
+  r_evaluar_tiempo_resp_10_seg := 0.0 ;
+  r_evaluar_tiempo_resp_11_seg := 0.0 ;
+  r_evaluar_tiempo_resp_12_seg := 0.0 ;
+  r_evaluar_tiempo_resp_13_seg := 0.0 ;
+  r_evaluar_tiempo_resp_14_seg := 0.0 ;
+  r_evaluar_tiempo_resp_15_seg := 0.0 ;
+  r_evaluar_tiempo_resp_16_seg := 0.0 ;
+  r_evaluar_tiempo_resp_17_seg := 0.0 ;
+  r_evaluar_tiempo_resp_18_seg := 0.0 ;
+  r_evaluar_tiempo_resp_19_seg := 0.0 ;
+  r_evaluar_tiempo_resp_20_seg := 0.0 ;
+  t_evaluar_tiempo_resp := t#0s ;
+  i_evaluar_tiempo_resp_contador := 0 ;
+  i_evaluar_tiempo_resp_n := 0 ;
+  r_evaluar_tiempo_resp_total_seg := 0.0 ;
+  r_evaluar_tiempo_resp_prom_seg := 0.0 ;
+  b_evaluar_tiempo_resp_1 := false ;
+  b_evaluar_tiempo_resp_2 := false ;
+end_if ;
+
+
+
+(* 20. Ciclos para la Ejecucion de los Programas *)
+
+b_P01_ejec_prog_ant := b_P01_ejec_prog ;
+b_P02_ejec_prog_ant := b_P02_ejec_prog ;
+b_P03_ejec_prog_ant := b_P03_ejec_prog ;
+b_P04_ejec_prog_ant := b_P04_ejec_prog ;
+b_P05_ejec_prog_ant := b_P05_ejec_prog ;
+b_P06_ejec_prog_ant := b_P06_ejec_prog ;
+b_P07_ejec_prog_ant := b_P07_ejec_prog ;
+b_P08_ejec_prog_ant := b_P08_ejec_prog ;
+b_P09_ejec_prog_ant := b_P09_ejec_prog ;
+b_P10_ejec_prog_ant := b_P10_ejec_prog ;
+
+if i_ciclo_1_mSeg > i_ciclo_1_max_mSeg then
+  t_ciclo_1 := t#0s ;
+  if i_P01_ciclo_selector = 1 then b_P01_ejec_prog := false ; end_if ;
+  if i_P02_ciclo_selector = 1 then b_P02_ejec_prog := false ; end_if ;
+  if i_P03_ciclo_selector = 1 then b_P03_ejec_prog := false ; end_if ;
+  if i_P04_ciclo_selector = 1 then b_P04_ejec_prog := false ; end_if ;
+  if i_P05_ciclo_selector = 1 then b_P05_ejec_prog := false ; end_if ;
+  if i_P06_ciclo_selector = 1 then b_P06_ejec_prog := false ; end_if ;
+  if i_P07_ciclo_selector = 1 then b_P07_ejec_prog := false ; end_if ;
+  if i_P08_ciclo_selector = 1 then b_P08_ejec_prog := false ; end_if ;
+  if i_P09_ciclo_selector = 1 then b_P09_ejec_prog := false ; end_if ;
+  if i_P10_ciclo_selector = 1 then b_P10_ejec_prog := false ; end_if ;
+end_if ;
+
+if i_ciclo_2_mSeg > i_ciclo_2_max_mSeg then
+  t_ciclo_2 := t#0s ;
+  if i_P01_ciclo_selector = 2 then b_P01_ejec_prog := false ; end_if ;
+  if i_P02_ciclo_selector = 2 then b_P02_ejec_prog := false ; end_if ;
+  if i_P03_ciclo_selector = 2 then b_P03_ejec_prog := false ; end_if ;
+  if i_P04_ciclo_selector = 2 then b_P04_ejec_prog := false ; end_if ;
+  if i_P05_ciclo_selector = 2 then b_P05_ejec_prog := false ; end_if ;
+  if i_P06_ciclo_selector = 2 then b_P06_ejec_prog := false ; end_if ;
+  if i_P07_ciclo_selector = 2 then b_P07_ejec_prog := false ; end_if ;
+  if i_P08_ciclo_selector = 2 then b_P08_ejec_prog := false ; end_if ;
+  if i_P09_ciclo_selector = 2 then b_P09_ejec_prog := false ; end_if ;
+  if i_P10_ciclo_selector = 2 then b_P10_ejec_prog := false ; end_if ;
+end_if ;
+
+if i_ciclo_3_mSeg > i_ciclo_3_max_mSeg then
+  t_ciclo_3 := t#0s ;
+  if i_P01_ciclo_selector = 3 then b_P01_ejec_prog := false ; end_if ;
+  if i_P02_ciclo_selector = 3 then b_P02_ejec_prog := false ; end_if ;
+  if i_P03_ciclo_selector = 3 then b_P03_ejec_prog := false ; end_if ;
+  if i_P04_ciclo_selector = 3 then b_P04_ejec_prog := false ; end_if ;
+  if i_P05_ciclo_selector = 3 then b_P05_ejec_prog := false ; end_if ;
+  if i_P06_ciclo_selector = 3 then b_P06_ejec_prog := false ; end_if ;
+  if i_P07_ciclo_selector = 3 then b_P07_ejec_prog := false ; end_if ;
+  if i_P08_ciclo_selector = 3 then b_P08_ejec_prog := false ; end_if ;
+  if i_P09_ciclo_selector = 3 then b_P09_ejec_prog := false ; end_if ;
+  if i_P10_ciclo_selector = 3 then b_P10_ejec_prog := false ; end_if ;
+end_if ;
+
+i_ciclo_1_mSeg := ANA(t_ciclo_1) ;
+i_ciclo_2_mSeg := ANA(t_ciclo_2) ;
+i_ciclo_3_mSeg := ANA(t_ciclo_3) ;
+
+case i_P01_ciclo_selector of
+  0 : b_P01_ejec_prog := true ; b_P01_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P01_ejec_prog_ref_mSeg then b_P01_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P01_ejec_prog_ref_mSeg then b_P01_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P01_ejec_prog_ref_mSeg then b_P01_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P02_ciclo_selector of
+  0 : b_P02_ejec_prog := true ; b_P02_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P02_ejec_prog_ref_mSeg then b_P02_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P02_ejec_prog_ref_mSeg then b_P02_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P02_ejec_prog_ref_mSeg then b_P02_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P03_ciclo_selector of
+  0 : b_P03_ejec_prog := true ; b_P03_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P03_ejec_prog_ref_mSeg then b_P03_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P03_ejec_prog_ref_mSeg then b_P03_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P03_ejec_prog_ref_mSeg then b_P03_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P04_ciclo_selector of
+  0 : b_P04_ejec_prog := true ; b_P04_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P04_ejec_prog_ref_mSeg then b_P04_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P04_ejec_prog_ref_mSeg then b_P04_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P04_ejec_prog_ref_mSeg then b_P04_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P05_ciclo_selector of
+  0 : b_P05_ejec_prog := true ; b_P05_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P05_ejec_prog_ref_mSeg then b_P05_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P05_ejec_prog_ref_mSeg then b_P05_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P05_ejec_prog_ref_mSeg then b_P05_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P06_ciclo_selector of
+  0 : b_P06_ejec_prog := true ; b_P06_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P06_ejec_prog_ref_mSeg then b_P06_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P06_ejec_prog_ref_mSeg then b_P06_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P06_ejec_prog_ref_mSeg then b_P06_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P07_ciclo_selector of
+  0 : b_P07_ejec_prog := true ; b_P07_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P07_ejec_prog_ref_mSeg then b_P07_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P07_ejec_prog_ref_mSeg then b_P07_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P07_ejec_prog_ref_mSeg then b_P07_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P08_ciclo_selector of
+  0 : b_P08_ejec_prog := true ; b_P08_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P08_ejec_prog_ref_mSeg then b_P08_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P08_ejec_prog_ref_mSeg then b_P08_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P08_ejec_prog_ref_mSeg then b_P08_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P09_ciclo_selector of
+  0 : b_P09_ejec_prog := true ; b_P09_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P09_ejec_prog_ref_mSeg then b_P09_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P09_ejec_prog_ref_mSeg then b_P09_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P09_ejec_prog_ref_mSeg then b_P09_ejec_prog := true ; end_if ;
+end_case ;
+
+case i_P10_ciclo_selector of
+  0 : b_P10_ejec_prog := true ; b_P10_ejec_prog_ant := false ;
+  1 : if i_ciclo_1_mSeg >= i_P10_ejec_prog_ref_mSeg then b_P10_ejec_prog := true ; end_if ;
+  2 : if i_ciclo_2_mSeg >= i_P10_ejec_prog_ref_mSeg then b_P10_ejec_prog := true ; end_if ;
+  3 : if i_ciclo_3_mSeg >= i_P10_ejec_prog_ref_mSeg then b_P10_ejec_prog := true ; end_if ;
+end_case ;
+
+
+
+(* 21. Reset Tiempo de Ejecucion de Programas *)
+
+if b_reset_tiempo_ejec_prog then
+  i_PrA_duracion_mSeg := 0 ;
+  i_PrB_duracion_mSeg := 0 ;
+
+  i_P01_duracion_mSeg := 0 ;
+  i_P02_duracion_mSeg := 0 ;
+  i_P03_duracion_mSeg := 0 ;
+  i_P04_duracion_mSeg := 0 ;
+  i_P05_duracion_mSeg := 0 ;
+  i_P06_duracion_mSeg := 0 ;
+  i_P07_duracion_mSeg := 0 ;
+  i_P08_duracion_mSeg := 0 ;
+  i_P09_duracion_mSeg := 0 ;
+  i_P10_duracion_mSeg := 0 ;
+
+  i_PrY_duracion_mSeg := 0 ;
+  i_PrZ_duracion_mSeg := 0 ;
+
+  b_reset_tiempo_ejec_prog := false ;
+end_if ;
+
+
+
+(* 22. Reset b_primer_scan *)
+
+b_primer_scan := False ;  (* No more 1st PLC scan *)
+
+
+
+(* C. Fin del Programa *)
+
+i_PrB_duracion_mSeg := ANA(t_PrB_duracion) ;
+t_PrB_duracion := t#0s ;
+

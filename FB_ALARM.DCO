@@ -1,0 +1,13 @@
+#A[1]%+X0000%i_TIME_HH%%I0%0%
+#A[1]%+X0000%i_TIME_H%%I0%0%
+#A[1]%+X0000%i_TIME_L%%I0%0%
+#A[1]%+X0000%i_TIME_LL%%I0%0%
+#A[1]%+X0000%i_TIME_HH_ref%%I0%0%
+#A[1]%+X0000%i_TIME_H_ref%%I0%0%
+#A[1]%+X0000%i_TIME_L_ref%%I0%0%
+#A[1]%+X0000%i_TIME_LL_ref%%I0%0%
+#A[1]%+X0000%i_TIME_HH_et%%I0%0%
+#A[1]%+X0000%i_TIME_H_et%%I0%0%
+#A[1]%+X0000%i_TIME_L_et%%I0%0%
+#A[1]%+X0000%i_TIME_LL_et%%I0%0%
+

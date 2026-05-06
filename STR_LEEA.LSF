@@ -1,0 +1,30 @@
+#combinatory
+(* Rutina: Str_LeeA ---> String Leer A *)
+(* Tipo:   Funcion *)
+
+Str_LeeA := '' ;
+
+case i_indice of
+  01: Str_LeeA := s_aaaaa ;
+  02: Str_LeeA := as_Codigo_pozo_03 ;
+  03: Str_LeeA := as_Codigo_pozo_06 ;
+  04: Str_LeeA := as_Codigo_pozo_08 ;
+  05: Str_LeeA := as_Codigo_pozo_16 ;
+  06: Str_LeeA := as_Codigo_pozo_17 ;
+  07: Str_LeeA := as_Codigo_pozo_18 ;
+  08: Str_LeeA := as_Codigo_pozo_19 ;
+  09: Str_LeeA := x_Hist_Pba_s_Codigo ;
+  10: Str_LeeA := x_Hist_Pba_s_Fecha_Fin ;
+  11: Str_LeeA := x_Hist_Pba_s_Fecha_Inicio ;
+  12: Str_LeeA := x_Hist_Pba_s_Hora_Inicio ;
+  13: Str_LeeA := x_Hist_Pba_s_Inyeccion_Dil ;
+  14: Str_LeeA := x_Hist_Pba_s_Metodo ;
+  15: Str_LeeA := x_Hist_Pba_s_Pozo ;
+  16: Str_LeeA := x_Hist_Pba_s_RPM ;
+  17: Str_LeeA := x_Hist_Pba_s_Tiempo_Pba ;
+  18: Str_LeeA := x_Pba_Act_s_Codigo ;
+  19: Str_LeeA := x_Pba_Act_s_Fecha_Fin ;
+  20: Str_LeeA := x_Pba_Act_s_Fecha_Inicio ;
+  21: Str_LeeA := x_Pba_Act_s_Hora_Inicio ;
+end_case ;
+

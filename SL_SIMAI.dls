@@ -1,0 +1,34 @@
+@WSLV1EDT
+Nivel
+r_LIT_001
+.
+Nivel Auxiliar
+r_nivel_aux
+.
+Flujo Gas
+r_Transmisor_Gas
+.
+Presion Gas
+r_P_Gas
+.
+Temperatura Gas
+r_T_Gas
+.
+Flujo Liquido
+r_PDT_02
+.
+Presion Liquido
+r_P_Oil
+.
+Temperatura Liquido
+r_T_Oil_C
+.
+Laminar Alta
+r_PDT_01
+.
+Laminar Baja
+r_PDT_03
+.
+Flujo Diluente
+r_caudal_dil_BM
+@END_WSLV1EDT

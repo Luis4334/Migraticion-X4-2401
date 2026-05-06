@@ -1,0 +1,29 @@
+#combinatory
+(* Rutina: f03e_Densidad_Diluente *)
+(* Tipo:   Funcion *)
+
+f03e_Den := 0 ;
+
+(* Rung 0 *)
+r_S_D_ref := 141.5/(r_API_1+131.5) ;
+
+(* Rung 1 *)
+r_d_D_ref := r_S_D_ref * r_d_W_ref ;
+
+(* Rung 2 *)
+(* r_coef_Dil := (192.4571+(0.2438*(1000*r_d_D_ref)))/((1000*r_d_D_ref)^2) ; *)
+if pow((1000.0*r_d_D_ref),2.0) <> 0.0 then
+  r_coef_Dil := (192.4571+(0.2438*(1000.0*r_d_D_ref)))/pow((1000.0*r_d_D_ref),2.0) ;
+end_if ;
+
+(* Rung 3 *)
+r_T_Dil_F := 9.0*r_T_Dil_C/5.0+32.0 ;
+
+(* Rung 4 *)
+(* r_C_Dil_T := 2.718282^(-r_coef_Dil*(r_T_Dil_F-60)*(1+(0.8*r_coef_Dil*(r_T_Dil_F-60)))) ; *)
+r_C_Dil_T := pow(2.718282,(-r_coef_Dil*(r_T_Dil_F-60.0)*(1.0+(0.8*r_coef_Dil*(r_T_Dil_F-60.0))))) ;
+
+(* Rung 5 *)
+(* r_C_Dil_T2 := 2.718282^(-r_coef_Dil*(r_T_Oil_F-60)*(1+(0.8*r_coef_Dil*(r_T_Oil_F-60)))) ; *)
+r_C_Dil_T2 := pow(2.718282,(-r_coef_Dil*(r_T_Oil_F-60.0)*(1.0+(0.8*r_coef_Dil*(r_T_Oil_F-60.0))))) ;
+

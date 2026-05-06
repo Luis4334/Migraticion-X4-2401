@@ -1,0 +1,18 @@
+#combinatory
+(* Rutina: f05f_MainProgram_LADDER *)
+(* Tipo:   Funcion *)
+
+f05f_Mai := 0 ;
+
+(* Hoja 1 *)
+
+(*
+fb_MoveSONAR_01(b_GVF_EN, ar_Sonar_real[0], ar_Sonar_real[1], ar_Sonar_real[2], ar_Sonar_real[3], ar_Sonar_real[9], ar_Sonar_real[5], ar_Sonar_real[6], ar_Sonar_real[7], ar_Sonar_real[8], ar_Sonar_real[4], ar_Sonar_real[10], ar_Sonar_real[11], ar_Sonar_real[12], ar_Sonar_real[13], ar_Sonar_real[14], ar_Sonar_real[15], ar_Sonar_real[16], ar_Sonar_real[7], ar_Sonar_real[18], ar_Sonar_real[19]) ;
+*)
+
+fb_MoveSONAR_01(b_GVF_EN, ar_Sonar_real[0], ar_Sonar_real[1], ar_Sonar_real[2], ar_Sonar_real[3], ar_Sonar_real[4], ar_Sonar_real[5], ar_Sonar_real[6], ar_Sonar_real[7], ar_Sonar_real[8], ar_Sonar_real[9], ar_Sonar_real[10], ar_Sonar_real[11], ar_Sonar_real[12], ar_Sonar_real[13], ar_Sonar_real[14], ar_Sonar_real[15], ar_Sonar_real[16], ar_Sonar_real[7], ar_Sonar_real[18], ar_Sonar_real[19]) ;
+r_GVF_modbus_data := fb_MoveSONAR_01.r_GVF_09 ;
+
+fb_MoveVISCO_01(r_MBS_ORINOCO_I1_Data_4, r_MBS_ORINOCO_I1_Data_6, r_MBS_ORINOCO_I1_Data_8, r_d_m_PT_2) ;
+r_visco_modbus := fb_MoveVISCO_01.r_VISCOSIDAD_03 ;
+

@@ -1,0 +1,494 @@
+#combinatory
+(* Rutina: f06a_Prueba_Historico *)
+(* Tipo:   Funcion *)
+
+f06a_Pru := 0 ;
+
+
+
+(* Rung 0 *)
+if b_Prueba_en_Progreso or b_Parada_en_Progreso then
+  x_Pba_Act_r_Vol_Liquido_Tot  := r_Vol_Liquido_Total ;
+  x_Pba_Act_r_Vol_Cdo_Tot      := r_Vol_Crudo_Total ;
+  x_Pba_Act_r_Vol_Cdo_Neto_Tot := r_Vol_Crudo_Total_neto ;
+  x_Pba_Act_r_Vol_Dil_Tot      := r_Vol_Dil_Total ;
+  x_Pba_Act_r_Vol_W_Tot        := r_Vol_W_Total ;
+  x_Pba_Act_r_Vol_gat_Tot      := r_Vol_gat_Total ;
+  x_Pba_Act_r_Vol_gas_Tot      := r_Vol_gas_Total ;
+  x_Pba_Act_r_Q_Liquido_Est    := r_Qb_Liquido_Estimado ;
+  x_Pba_Act_r_Q_Cdo_Est        := r_Q_Crudo_Estimado ;
+  x_Pba_Act_r_Q_Cdo_Neto_Est   := r_Q_Crudo_Neto_Estimado ;
+  x_Pba_Act_r_Q_Dil_linea_Est  := r_Qb_Dil_Estimado ;
+  x_Pba_Act_r_Q_W_Est          := r_Q_W_Estimado ;
+  x_Pba_Act_r_Q_gat_Est        := r_Q_gat_Estimado ;
+  x_Pba_Act_r_Q_gas_Est        := r_Q_gas_Estimado ;
+end_if ;
+
+
+
+(* Rung 1 *)
+if b_Prueba_en_Progreso or b_Parada_en_Progreso then
+  ad_TIEMPO_final_prueba[0] := ad_CLOCK[0] ;
+  ad_TIEMPO_final_prueba[1] := ad_CLOCK[1] ;
+  ad_TIEMPO_final_prueba[2] := ad_CLOCK[2] ;
+  ad_TIEMPO_final_prueba[3] := ad_CLOCK[3] ;
+  ad_TIEMPO_final_prueba[4] := ad_CLOCK[4] ;
+  ad_TIEMPO_final_prueba[5] := ad_CLOCK[5] ;
+  ad_TIEMPO_final_prueba[6] := ad_CLOCK[6] ;
+  as_Codigo_pozo_21         := msg(ad_TIEMPO_final_prueba[2]) ;
+  as_Codigo_pozo_22         := msg(ad_TIEMPO_final_prueba[1]) ;
+  as_Codigo_pozo_23         := msg(ad_TIEMPO_final_prueba[0]) ;
+  as_Fecha_Fin_Prueba_4     := as_Codigo_pozo_21 + as_Fecha_Fin_Prueba_0 ;
+  as_Fecha_Fin_Prueba_4     := as_Fecha_Fin_Prueba_4 + as_Codigo_pozo_22 ;
+  as_Fecha_Fin_Prueba_4     := as_Fecha_Fin_Prueba_4 + as_Fecha_Fin_Prueba_0 ;
+  as_Fecha_Fin_Prueba_4     := as_Fecha_Fin_Prueba_4 + as_Codigo_pozo_23 ;
+
+  x_Pba_Act_s_Pozo          := as_Codigo_pozo_03 ;
+  x_Pba_Act_s_Metodo        := as_Codigo_pozo_06 ;
+  x_Pba_Act_s_RPM           := as_Codigo_pozo_08 ;
+  x_Pba_Act_s_Inyeccion_Dil := as_Codigo_pozo_18 ;
+  x_Pba_Act_s_Codigo        := as_Codigo_pozo_16 ;
+  x_Pba_Act_i_Pba           := i_Numero_Prueba ;
+  x_Pba_Act_s_Fecha_Inicio  := as_Fecha_Inicio_Prueba_4 ;
+  x_Pba_Act_s_Fecha_Fin     := as_Fecha_Fin_Prueba_4 ;
+  x_Pba_Act_s_Hora_Inicio   := as_Hora_Inicio_Prueba_4 ;
+(*x_Pba_Act_s_Tiempo_Pba    := msg(ar_TIEMPO_prueba_TOTAL[3]) ; *) (* Esta es la linea de programacion original*)
+  x_Pba_Act_s_Tiempo_Pba    := msg(ar_TIEMPO_prueba_TOTAL[3]) + ':' + msg(ar_TIEMPO_prueba_TOTAL[5]) + ':' + msg(ar_TIEMPO_prueba_TOTAL[6]) ;
+  x_Pba_Act_r_GVF           := r_GVF ;
+  x_Pba_Act_r_BSW           := r_WC_neto ;
+  x_Pba_Act_r_Presion       := r_P_Gas_promedio ;
+  x_Pba_Act_r_Temp_Gas      := r_T_Gas_promedio ;
+  x_Pba_Act_r_Tem_Mezcla    := r_T_Oil_C_promedio ;
+  x_Pba_Act_r_Viscosidad    := r_miu_Oil_promedio ;
+  x_Pba_Act_r_RGP           := r_GOR ;
+  x_Pba_Act_r_RPG_Neto      := r_GOR_Neto ;
+  x_Pba_Act_r_API           := r_API_2 ;
+end_if ;
+
+
+
+(* Rung 2 *)
+if (r_TIPO_EQUIPO = 1.0 and b_Prueba_en_Progreso) or b_Parada_en_Progreso then
+  x_Pba_Act_r_Vol_Liquido_Tot_sc  := r_Vol_Liquido_Total_sc ;
+  x_Pba_Act_r_Vol_Cdo_Tot_sc      := r_Vol_Crudo_Total_sc ;
+  x_Pba_Act_r_Vol_Cdo_Neto_Tot_sc := r_Vol_Crudo_Total_neto_sc ;
+  x_Pba_Act_r_Vol_Dil_Tot_sc      := r_Vol_Dil_Total_sc ;
+  x_Pba_Act_r_Vol_W_Tot_sc        := r_Vol_W_Total_sc ;
+  x_Pba_Act_r_Vol_gat_Tot_sc      := r_Vol_gat_Total_sc ;
+  x_Pba_Act_r_Vol_gas_Tot_sc      := r_Vol_gas_Total_sc ;
+  x_Pba_Act_r_Q_Liquido_Est_sc    := r_Q_Crudo_sc_Estimado+r_Q_W_sc_Estimado ;
+  x_Pba_Act_r_Q_Cdo_Est_sc        := r_Q_Crudo_sc_Estimado ;
+  x_Pba_Act_r_Q_Cdo_Neto_Est_sc   := r_Q_Crudo_Neto_Estimado_sc ;
+  x_Pba_Act_r_Q_Dil_linea_Est_sc  := r_Qb_Dil_Estimado_sc ;
+  x_Pba_Act_r_Q_W_Est_sc          := r_Q_W_sc_Estimado ;
+  x_Pba_Act_r_Q_gat_Est_sc        := r_Q_gat_sc_Estimado ;
+  x_Pba_Act_r_Q_gas_Est_sc        := r_Q_gas_sc_Estimado ;
+
+  x_Pba_Act_i_Caudal_Dil          := ANA(r_caudal_dil_BM) ; (* Esta asignacion no existe en el MFM-OR *)
+  x_Pba_Act_r_Presion_Cab         := 1.1 ;                  (* Esta asignacion no existe en el MFM-OR, Falta Asignar Variable *)
+end_if ;
+
+
+
+(* Rung 3 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso and not b_Bit_7 then
+  x_Pba_Act_i_Pba                 := 0 ;
+  x_Pba_Act_s_Codigo              := '' ;
+  x_Pba_Act_s_Pozo                := '' ;
+  x_Pba_Act_s_Metodo              := '' ;
+  x_Pba_Act_s_RPM                 := '' ;
+  x_Pba_Act_s_Inyeccion_Dil       := '' ;
+  x_Pba_Act_i_Caudal_Dil          := 0 ;   (* Falta Asignacion en los Rung 0 al 2 *)
+  x_Pba_Act_s_Fecha_Inicio        := '' ;
+  x_Pba_Act_s_Fecha_Fin           := '' ;
+  x_Pba_Act_s_Hora_Inicio         := '' ;
+  x_Pba_Act_r_BSW                 := 0.0 ;
+  x_Pba_Act_r_GVF                 := 0.0 ;
+  x_Pba_Act_r_Presion_Cab         := 0.0 ; (* Falta Asignacion en los Rung 0 al 2 *)
+  x_Pba_Act_r_Presion             := 0.0 ;
+  x_Pba_Act_r_Temp_Gas            := 0.0 ;
+  x_Pba_Act_r_Tem_Mezcla          := 0.0 ;
+  x_Pba_Act_r_Viscosidad          := 0.0 ;
+  x_Pba_Act_r_RPG_Neto            := 0.0 ;
+  x_Pba_Act_r_RGP                 := 0.0 ;
+  x_Pba_Act_r_API                 := 0.0 ;
+  x_Pba_Act_s_Tiempo_Pba          := '' ;
+  x_Pba_Act_r_Vol_Cdo_Tot         := 0.0 ;
+  x_Pba_Act_r_Vol_Cdo_Neto_Tot    := 0.0 ;
+  x_Pba_Act_r_Vol_Dil_Tot         := 0.0 ;
+  x_Pba_Act_r_Vol_W_Tot           := 0.0 ;
+  x_Pba_Act_r_Vol_Liquido_Tot     := 0.0 ;
+  x_Pba_Act_r_Vol_gat_Tot         := 0.0 ;
+  x_Pba_Act_r_Vol_gas_Tot         := 0.0 ;
+  x_Pba_Act_r_Q_Cdo_Est           := 0.0 ;
+  x_Pba_Act_r_Q_Cdo_Neto_Est      := 0.0 ;
+  x_Pba_Act_r_Q_Dil_linea_Est     := 0.0 ;
+  x_Pba_Act_r_Q_W_Est             := 0.0 ;
+  x_Pba_Act_r_Q_gat_Est           := 0.0 ;
+  x_Pba_Act_r_Q_gas_Est           := 0.0 ;
+  x_Pba_Act_r_Q_Liquido_Est       := 0.0 ;
+  x_Pba_Act_r_Vol_Cdo_Tot_sc      := 0.0 ;
+  x_Pba_Act_r_Vol_Cdo_Neto_Tot_sc := 0.0 ;
+  x_Pba_Act_r_Vol_Dil_Tot_sc      := 0.0 ;
+  x_Pba_Act_r_Vol_W_Tot_sc        := 0.0 ;
+  x_Pba_Act_r_Vol_Liquido_Tot_sc  := 0.0 ;
+  x_Pba_Act_r_Vol_gat_Tot_sc      := 0.0 ;
+  x_Pba_Act_r_Vol_gas_Tot_sc      := 0.0 ;
+  x_Pba_Act_r_Q_Cdo_Est_sc        := 0.0 ;
+  x_Pba_Act_r_Q_Cdo_Neto_Est_sc   := 0.0 ;
+  x_Pba_Act_r_Q_Dil_linea_Est_sc  := 0.0 ;
+  x_Pba_Act_r_Q_W_Est_sc          := 0.0 ;
+  x_Pba_Act_r_Q_Liquido_Est_sc    := 0.0 ;
+  x_Pba_Act_r_Q_gat_Est_sc        := 0.0 ;
+  x_Pba_Act_r_Q_gas_Est_sc        := 0.0 ;
+end_if ;
+b_Bit_7 := not b_Prueba_en_Progreso and not b_Parada_en_Progreso ; (* ONS *)
+
+
+
+(* Rung 4 *)
+if b_Parada_en_Progreso and b_TIMER_Parada_de_Prueba and (ton_TIMER_Parada_de_Prueba.et < t#500ms) and not b_ons_rung_4 then
+
+  (* ax_Reg_Pba[i_Numero_Prueba] := x_Pba_Act ; *) (* Esta es la linea de programacion original*)
+
+  i_arch_i := F_Ab_E_i(i_Numero_Prueba) ;
+  i_arch_r := F_Ab_E_r(i_Numero_Prueba) ;
+  i_arch_s := F_Ab_E_s(i_Numero_Prueba) ;
+
+  d_vacio  := F_Escr_i(i_arch_i, x_Pba_Act_i_Pba) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Codigo) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Pozo) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Metodo) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_RPM) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Inyeccion_Dil) ;
+  d_vacio  := F_Escr_i(i_arch_i, x_Pba_Act_i_Caudal_Dil) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Fecha_Inicio) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Fecha_Fin) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Hora_Inicio) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_BSW) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_GVF) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Presion_Cab) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Presion) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Temp_Gas) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Tem_Mezcla) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Viscosidad) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_RPG_Neto) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_RGP) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_API) ;
+  d_vacio  := F_Escr_s(i_arch_s, x_Pba_Act_s_Tiempo_Pba) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Cdo_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Cdo_Neto_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Dil_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_W_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Liquido_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_gat_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_gas_Tot) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Cdo_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Cdo_Neto_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Dil_linea_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_W_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_gat_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_gas_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Liquido_Est) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Cdo_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Cdo_Neto_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Dil_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_W_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_Liquido_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_gat_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Vol_gas_Tot_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Cdo_Est_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Cdo_Neto_Est_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Dil_linea_Est_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_W_Est_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_Liquido_Est_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_gat_Est_sc) ;
+  d_vacio  := F_Escr_r(i_arch_r, x_Pba_Act_r_Q_gas_Est_sc) ;
+
+  d_vacio  := F_Cerrar(i_arch_i) ;
+  d_vacio  := F_Cerrar(i_arch_r) ;
+  d_vacio  := F_Cerrar(i_arch_s) ;
+
+end_if ;
+
+b_ons_rung_4 := b_Parada_en_Progreso and b_TIMER_Parada_de_Prueba and (ton_TIMER_Parada_de_Prueba.et < t#500ms) ;
+
+
+(* Rung 5 *)
+if b_ENTER_PRUEBA_DESEADA then
+
+  (* x_Hist_Pba := ax_Reg_Pba[i_Prueba_Deseada] ; *) (* Esta es la linea de programacion original*)
+
+  i_arch_i := F_Ab_L_i(i_Prueba_Deseada) ;
+  i_arch_r := F_Ab_L_r(i_Prueba_Deseada) ;
+  i_arch_s := F_Ab_L_s(i_Prueba_Deseada) ;
+
+  x_Hist_Pba_i_Pba                 := F_Leer_i(i_arch_i) ;
+  x_Hist_Pba_s_Codigo              := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_s_Pozo                := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_s_Metodo              := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_s_RPM                 := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_s_Inyeccion_Dil       := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_i_Caudal_Dil          := F_Leer_i(i_arch_i) ;
+  x_Hist_Pba_s_Fecha_Inicio        := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_s_Fecha_Fin           := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_s_Hora_Inicio         := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_r_BSW                 := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_GVF                 := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Presion_Cab         := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Presion             := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Temp_Gas            := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Tem_Mezcla          := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Viscosidad          := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_RPG_Neto            := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_RGP                 := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_API                 := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_s_Tiempo_Pba          := F_Leer_s(i_arch_s) ;
+  x_Hist_Pba_r_Vol_Cdo_Tot         := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Cdo_Neto_Tot    := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Dil_Tot         := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_W_Tot           := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Liquido_Tot     := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_gat_Tot         := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_gas_Tot         := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Cdo_Est           := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Cdo_Neto_Est      := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Dil_linea_Est     := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_W_Est             := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_gat_Est           := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_gas_Est           := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Liquido_Est       := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Cdo_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Cdo_Neto_Tot_sc := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Dil_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_W_Tot_sc        := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_Liquido_Tot_sc  := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_gat_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Vol_gas_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Cdo_Est_sc        := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Cdo_Neto_Est_sc   := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Dil_linea_Est_sc  := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_W_Est_sc          := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_Liquido_Est_sc    := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_gat_Est_sc        := F_Leer_r(i_arch_r) ;
+  x_Hist_Pba_r_Q_gas_Est_sc        := F_Leer_r(i_arch_r) ;
+
+  d_vacio  := F_Cerrar(i_arch_i) ;
+  d_vacio  := F_Cerrar(i_arch_r) ;
+  d_vacio  := F_Cerrar(i_arch_s) ;
+
+  b_ENTER_PRUEBA_DESEADA := false ;
+
+end_if ;
+
+
+
+(* Rung 6 *)
+(* x_Pba_Pre := ax_Reg_Pba[i_Ultima_Prueba] ; *) (* Esta es la linea de programacion original*)
+
+if i_Ultima_Prueba <> i_Ultima_Prueba_ant then
+
+  i_arch_i := F_Ab_L_i(i_Ultima_Prueba) ;
+  i_arch_r := F_Ab_L_r(i_Ultima_Prueba) ;
+  i_arch_s := F_Ab_L_s(i_Ultima_Prueba) ;
+
+  x_Pba_Pre_i_Pba                 := F_Leer_i(i_arch_i) ;
+  x_Pba_Pre_s_Codigo              := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_s_Pozo                := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_s_Metodo              := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_s_RPM                 := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_s_Inyeccion_Dil       := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_i_Caudal_Dil          := F_Leer_i(i_arch_i) ;
+  x_Pba_Pre_s_Fecha_Inicio        := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_s_Fecha_Fin           := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_s_Hora_Inicio         := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_r_BSW                 := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_GVF                 := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Presion_Cab         := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Presion             := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Temp_Gas            := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Tem_Mezcla          := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Viscosidad          := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_RPG_Neto            := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_RGP                 := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_API                 := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_s_Tiempo_Pba          := F_Leer_s(i_arch_s) ;
+  x_Pba_Pre_r_Vol_Cdo_Tot         := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Cdo_Neto_Tot    := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Dil_Tot         := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_W_Tot           := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Liquido_Tot     := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_gat_Tot         := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_gas_Tot         := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Cdo_Est           := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Cdo_Neto_Est      := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Dil_linea_Est     := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_W_Est             := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_gat_Est           := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_gas_Est           := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Liquido_Est       := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Cdo_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Cdo_Neto_Tot_sc := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Dil_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_W_Tot_sc        := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_Liquido_Tot_sc  := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_gat_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Vol_gas_Tot_sc      := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Cdo_Est_sc        := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Cdo_Neto_Est_sc   := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Dil_linea_Est_sc  := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_W_Est_sc          := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_Liquido_Est_sc    := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_gat_Est_sc        := F_Leer_r(i_arch_r) ;
+  x_Pba_Pre_r_Q_gas_Est_sc        := F_Leer_r(i_arch_r) ;
+
+  d_vacio  := F_Cerrar(i_arch_i) ;
+  d_vacio  := F_Cerrar(i_arch_r) ;
+  d_vacio  := F_Cerrar(i_arch_s) ;
+
+  i_Ultima_Prueba_ant := i_Ultima_Prueba ;
+
+end_if ;
+
+
+
+(* Rung 7 *)
+if b_Borra_todos_Registros then
+
+  if b_Borra_todos_Registros and not b_Borra_todos_Registros_ant then
+    i_reg_prueba_borrado := 0 ;
+  end_if ;
+
+  i_reg_prueba_borrado := i_reg_prueba_borrado + 1 ;
+
+  i_arch_i := F_Ab_E_i(i_reg_prueba_borrado) ;
+  i_arch_r := F_Ab_E_r(i_reg_prueba_borrado) ;
+  i_arch_s := F_Ab_E_s(i_reg_prueba_borrado) ;
+
+  d_vacio  := F_Escr_i(i_arch_i, 0)   ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_i(i_arch_i, 0)   ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_s(i_arch_s, '')  ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Escr_r(i_arch_r, 0.0) ;
+  d_vacio  := F_Cerrar(i_arch_i) ;
+  d_vacio  := F_Cerrar(i_arch_r) ;
+  d_vacio  := F_Cerrar(i_arch_s) ;
+
+  if i_reg_prueba_borrado >= 500 then
+
+    i_Numero_Prueba                 := 1 ;
+
+    x_Pba_Pre_i_Pba                 := 0 ;
+    x_Pba_Pre_s_Codigo              := '' ;
+    x_Pba_Pre_s_Pozo                := '' ;
+    x_Pba_Pre_s_Metodo              := '' ;
+    x_Pba_Pre_s_RPM                 := '' ;
+    x_Pba_Pre_s_Inyeccion_Dil       := '' ;
+    x_Pba_Pre_i_Caudal_Dil          := 0 ;
+    x_Pba_Pre_s_Fecha_Inicio        := '' ;
+    x_Pba_Pre_s_Fecha_Fin           := '' ;
+    x_Pba_Pre_s_Hora_Inicio         := '' ;
+    x_Pba_Pre_r_BSW                 := 0.0 ;
+    x_Pba_Pre_r_GVF                 := 0.0 ;
+    x_Pba_Pre_r_Presion_Cab         := 0.0 ;
+    x_Pba_Pre_r_Presion             := 0.0 ;
+    x_Pba_Pre_r_Temp_Gas            := 0.0 ;
+    x_Pba_Pre_r_Tem_Mezcla          := 0.0 ;
+    x_Pba_Pre_r_Viscosidad          := 0.0 ;
+    x_Pba_Pre_r_RPG_Neto            := 0.0 ;
+    x_Pba_Pre_r_RGP                 := 0.0 ;
+    x_Pba_Pre_r_API                 := 0.0 ;
+    x_Pba_Pre_s_Tiempo_Pba          := '' ;
+    x_Pba_Pre_r_Vol_Cdo_Tot         := 0.0 ;
+    x_Pba_Pre_r_Vol_Cdo_Neto_Tot    := 0.0 ;
+    x_Pba_Pre_r_Vol_Dil_Tot         := 0.0 ;
+    x_Pba_Pre_r_Vol_W_Tot           := 0.0 ;
+    x_Pba_Pre_r_Vol_Liquido_Tot     := 0.0 ;
+    x_Pba_Pre_r_Vol_gat_Tot         := 0.0 ;
+    x_Pba_Pre_r_Vol_gas_Tot         := 0.0 ;
+    x_Pba_Pre_r_Q_Cdo_Est           := 0.0 ;
+    x_Pba_Pre_r_Q_Cdo_Neto_Est      := 0.0 ;
+    x_Pba_Pre_r_Q_Dil_linea_Est     := 0.0 ;
+    x_Pba_Pre_r_Q_W_Est             := 0.0 ;
+    x_Pba_Pre_r_Q_gat_Est           := 0.0 ;
+    x_Pba_Pre_r_Q_gas_Est           := 0.0 ;
+    x_Pba_Pre_r_Q_Liquido_Est       := 0.0 ;
+    x_Pba_Pre_r_Vol_Cdo_Tot_sc      := 0.0 ;
+    x_Pba_Pre_r_Vol_Cdo_Neto_Tot_sc := 0.0 ;
+    x_Pba_Pre_r_Vol_Dil_Tot_sc      := 0.0 ;
+    x_Pba_Pre_r_Vol_W_Tot_sc        := 0.0 ;
+    x_Pba_Pre_r_Vol_Liquido_Tot_sc  := 0.0 ;
+    x_Pba_Pre_r_Vol_gat_Tot_sc      := 0.0 ;
+    x_Pba_Pre_r_Vol_gas_Tot_sc      := 0.0 ;
+    x_Pba_Pre_r_Q_Cdo_Est_sc        := 0.0 ;
+    x_Pba_Pre_r_Q_Cdo_Neto_Est_sc   := 0.0 ;
+    x_Pba_Pre_r_Q_Dil_linea_Est_sc  := 0.0 ;
+    x_Pba_Pre_r_Q_W_Est_sc          := 0.0 ;
+    x_Pba_Pre_r_Q_Liquido_Est_sc    := 0.0 ;
+    x_Pba_Pre_r_Q_gat_Est_sc        := 0.0 ;
+    x_Pba_Pre_r_Q_gas_Est_sc        := 0.0 ;
+
+    b_Borra_todos_Registros := false ;
+
+  end_if ;
+
+  b_Borra_todos_Registros_ant := b_Borra_todos_Registros ;
+
+end_if ;
+
+
+
+(* Rung 8 *)
+if not b_Borra_todos_Registros then
+  i_Borra_Data := 0 ;
+end_if ;
+
+
+
+(* Rung 9 *)
+(* Tiene RET *)
+

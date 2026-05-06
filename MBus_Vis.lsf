@@ -1,0 +1,63 @@
+#combinatory
+(* Rutina: MBus_Vis ---> ModBus_Viscosimetro *)
+(* Tipo:   Funcion *)
+
+MBus_Vis := 0 ;
+
+(* Lectura ModBus Viscosimetro *)
+
+(* Parametros de FB mbus_r1 *)
+(* Parametro A = XYYY = Puerto X y Esclavo YYY *)
+(* Parametro B = Direccion Inicial en la Tabla ModBus del Esclavo *)
+(* Parametro C = Funcion ModBus *)
+(* Parametro D = Cantidad de Datos *)
+(* Parametro E = Periodo de Tiempo en Segundos *)
+
+(* Viscosimetro Frances Sofraser - Sofuel *)
+
+(* fb_mbus_r1_5(2017, 1546, 3, 2, 1) ; *)
+(* b_mbus_r1_5_Q   := fb_mbus_r1_5.Q ; *)
+(* i_mbus_r1_5_N01 := fb_mbus_r1_5.N1_ ; *)
+(* i_mbus_r1_5_N02 := fb_mbus_r1_5.N2_ ; *)
+
+(* fb_mbus_r1_6(2017, 1566, 3, 2, 1) ; *)
+(* b_mbus_r1_6_Q   := fb_mbus_r1_6.Q ; *)
+(* i_mbus_r1_6_N01 := fb_mbus_r1_6.N1_ ; *)
+(* i_mbus_r1_6_N02 := fb_mbus_r1_6.N2_ ; *)
+
+(* Viscosimetro Galvanic - Viscoliner Serie 600 *)
+
+fb_mbus24r1(2001, 0, 3, 16, 1) ;
+b_mbus_r1_5_Q   := fb_mbus24r1.Q ;
+b_mbus_r1_6_Q   := fb_mbus24r1.Q ;
+
+(* Viscosimetro, Viscosidad *)
+
+if b_mbus_r1_5_Q then
+  (* Viscosimetro Frances Sofraser - Sofuel *)
+  (* r_visco_dato_01 := real(wd_long(i_mbus_r1_5_N02,i_mbus_r1_5_N01))/1000.0 ; *)
+
+  (* Viscosimetro Galvanic - Viscoliner Serie 600 *)
+  r_visco_dato_01 := real(fb_mbus24r1.N4_) ;
+else
+  (* r_visco_dato_01 := -1.0 ; *)
+end_if ;
+
+(* Viscosimetro, Temperatura *)
+
+if b_mbus_r1_6_Q then
+  (* Viscosimetro Frances Sofraser - Sofuel *)
+  (* r_visco_dato_02 := real(i_mbus_r1_6_N01) / 10.0 ; *)
+
+  (* Viscosimetro Galvanic - Viscoliner Serie 600 *)
+  r_visco_dato_02 := real(fb_mbus24r1.N6_) / 10.0 ;
+else
+  (* r_visco_dato_02 := -1.0 ; *)
+end_if ;
+
+(* Asignacion *)
+
+r_MBS_ORINOCO_I1_Data_4  := r_visco_dato_01 ;
+r_MBS_ORINOCO_I1_Data_6  := r_visco_dato_02 ;
+r_MBS_ORINOCO_I1_Data_8  := 0.0 ;
+

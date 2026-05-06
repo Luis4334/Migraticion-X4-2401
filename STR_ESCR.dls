@@ -1,0 +1,18 @@
+@WSLV1EDT
+Variables String Escr InduSoft
+.
+Lugar de la Prueba (16 Caracteres)
+as_Codigo_pozo_17
+.
+Numero de Pozo (6 Caracteres)
+as_Codigo_pozo_03
+.
+Metodo de Produccion (6 Caracteres)
+as_Codigo_pozo_06
+.
+RPM Bomba / Diametro Disco (4 Caracteres)
+as_Codigo_pozo_08
+.
+Inyeccion de Diluente (4 Caracteres)
+as_Codigo_pozo_18
+@END_WSLV1EDT

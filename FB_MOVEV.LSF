@@ -1,0 +1,13 @@
+#combinatory
+(* Rutina: fb_MoveVISCO *)
+(* Tipo:   Bloque de Funcion *)
+
+if r_dens_m_2 <> 0.0 then
+  r_VISCOSIDAD_03   := r_INPUT0 / r_dens_m_2 ;
+else
+  r_VISCOSIDAD_03   := 0.0 ;
+end_if ;
+
+r_TEMP_05           := r_INPUT1 ;
+r_INST_COIL_TEMP_09 := r_INPUT2 ;
+

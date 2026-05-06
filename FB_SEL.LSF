@@ -1,0 +1,10 @@
+#combinatory
+(* Rutina: fb_SEL *)
+(* Tipo:   Bloque de Funcion *)
+
+if b_SelectorIn = false then
+  r_Out := r_In1 ;
+else
+  r_Out := r_In2 ;
+end_if ;
+

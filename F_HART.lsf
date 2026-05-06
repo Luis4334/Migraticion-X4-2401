@@ -1,0 +1,353 @@
+#combinatory
+(* Rutina: F_HART ---> Funcion_HART *)
+(* Tipo:   Funcion *)
+
+F_HART := 0 ;
+
+
+
+(* 1. Asignacion Inicial HART *)
+
+ab_HART_Hab_Comunic[1] := b_HART_1_Hab_Comunic ;
+ai_HART_direccion[1]   := i_HART_1_direccion ;      (* MV Liquido, Direccion para Trama Corta *)
+ai_HART_Canal[1]       := i_HART_1_Canal + 10100 ;  (* MV Liquido, Canal Modulo HART *)
+
+ab_HART_Hab_Comunic[2] := b_HART_2_Hab_Comunic ;
+ai_HART_direccion[2]   := i_HART_2_direccion ;      (* MV Gas, Direccion para Trama Corta *)
+ai_HART_Canal[2]       := i_HART_2_Canal + 10100;   (* MV Gas, Canal Modulo HART *)
+
+
+
+(* 2. Temporizador HART *)
+
+b_HART_ton :=not(ton_HART.q) ;
+t_HART_ton := tmr(r_HART_ciclo_seg * 1000.0) ;
+ton_HART(b_HART_ton,t_HART_ton) ;
+r_HART_ton_seg :=real(ton_HART.et) / 1000.0 ;
+
+if ton_HART.q then
+  if i_HART_Disp = 0 or not ab_HART_Hab_Comunic[i_HART_Disp] then
+    i_HART_Disp_a := 0 ;
+    for i_HART_Disp_x := 1 to i_HART_Disp_n do
+      i_HART_Disp_b := i_HART_Disp + i_HART_Disp_x ;
+      if i_HART_Disp_b > i_HART_Disp_n then
+        i_HART_Disp_b := i_HART_Disp_b - i_HART_Disp_n ;
+      end_if ;
+      if ab_HART_Hab_Comunic[i_HART_Disp_b] and i_HART_Disp_a = 0 then
+        i_HART_Disp_a := i_HART_Disp_b ;
+      end_if ;
+    end_for ;
+    i_HART_Disp := i_HART_Disp_a ;
+  end_if ;
+  if ab_HART_Hab_Comunic[i_HART_Disp] then
+    b_HART_Enviar_Comando := true ;
+    if (ai_HART_Comando_Actual[i_HART_Disp] = 1 and ai_HART_Respuesta_Status[i_HART_Disp] = 0)
+    or ai_HART_Comando_Actual[i_HART_Disp] < 1 or ai_HART_Comando_Actual[i_HART_Disp] > 2 then
+      ai_HART_Comando_Config[i_HART_Disp]   := 1 ;
+      ai_HART_Respuesta_Status[i_HART_Disp] := 0 ;
+    end_if ;
+    if ai_HART_Comando_Actual[i_HART_Disp] = 1 and ai_HART_Respuesta_Status[i_HART_Disp] > 0 then
+      ai_HART_Comando_Config[i_HART_Disp]   := 2 ;
+      ai_HART_Respuesta_Status[i_HART_Disp] := 0 ;
+    end_if ;
+    if (ai_HART_Comando_Actual[i_HART_Disp] = 1 and ai_HART_Respuesta_Status[i_HART_Disp] < 0)
+    or ai_HART_Comando_Actual[i_HART_Disp] = 2 then
+      i_HART_Disp_a := 0 ;
+      for i_HART_Disp_x := 1 to i_HART_Disp_n do
+        i_HART_Disp_b := i_HART_Disp + i_HART_Disp_x ;
+        if i_HART_Disp_b > i_HART_Disp_n then
+          i_HART_Disp_b := i_HART_Disp_b - i_HART_Disp_n ;
+        end_if ;
+        if ab_HART_Hab_Comunic[i_HART_Disp_b] and i_HART_Disp_a = 0 then
+          i_HART_Disp_a := i_HART_Disp_b ;
+        end_if ;
+      end_for ;
+      i_HART_Disp := i_HART_Disp_a ;
+      ai_HART_Comando_Config[i_HART_Disp]   := 1 ;
+      ai_HART_Respuesta_Status[i_HART_Disp] := 0 ;
+    end_if ;
+  end_if ;
+end_if ;
+
+
+
+(* 3. Configuracion del Comando HART #1 "TRAMA CORTA" *)
+
+if ton_HART.q then
+  if ab_HART_Hab_Comunic[i_HART_Disp] then
+
+if ai_HART_Comando_Config[i_HART_Disp] = 1 then
+  ai_HART_Comando_Actual[i_HART_Disp] := ai_HART_Comando_Config[i_HART_Disp] ;
+  ai_HART_Comando_Config[i_HART_Disp] := 0 ;
+  i_HART_Comd_Byte_001 := 16#FF ;                                  (* Preambulo *)
+  i_HART_Comd_Byte_002 := 16#FF ;                                  (* Preambulo *)
+  i_HART_Comd_Byte_003 := 16#FF ;                                  (* Preambulo *)
+  i_HART_Comd_Byte_004 := 16#FF ;                                  (* Preambulo *)
+  i_HART_Comd_Byte_005 := 16#FF ;                                  (* Preambulo *)
+  i_HART_Comd_Byte_006 := 16#02 ;                                  (* Delimitador *)
+  i_HART_Comd_Byte_007 := 16#80 + ai_HART_direccion[i_HART_Disp] ; (* Direccion *)
+  i_HART_Comd_Byte_008 := 16#00 ;                                  (* Comando *)
+  i_HART_Comd_Byte_009 := 0 ;                                      (* Cantidad Baytes de Datos *)
+  i_HART_Comd_Byte_010 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_011 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_012 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_013 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_014 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_015 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_016 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_017 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_018 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_019 := 0 ;                                      (* No Usado *)
+  i_HART_Comd_Byte_020 := 0 ;                                      (* No Usado *)
+  ai_HART_Bytes_Enviados[i_HART_Disp] := 9 ;
+end_if ;
+
+  end_if ;
+end_if ;
+
+
+
+(* 4. Configuracion del Comando HART #2 "TRAMA LARGA" *)
+
+if ton_HART.q then
+  if ab_HART_Hab_Comunic[i_HART_Disp] then
+
+if ai_HART_Comando_Config[i_HART_Disp] = 2 then
+  ai_HART_Comando_Actual[i_HART_Disp] := ai_HART_Comando_Config[i_HART_Disp] ;
+  ai_HART_Comando_Config[i_HART_Disp] := 0 ;
+  i_HART_Comd_Byte_001 := 16#FF ;                        (* Preambulo *)
+  i_HART_Comd_Byte_002 := 16#FF ;                        (* Preambulo *)
+  i_HART_Comd_Byte_003 := 16#FF ;                        (* Preambulo *)
+  i_HART_Comd_Byte_004 := 16#FF ;                        (* Preambulo *)
+  i_HART_Comd_Byte_005 := 16#FF ;                        (* Preambulo *)
+  i_HART_Comd_Byte_006 := 16#82 ;                        (* Delimitador *)
+  i_HART_Comd_Byte_007 := 16#80 + i_HART_Resp_Byte_013 ; (* Direccion *)
+  i_HART_Comd_Byte_008 := i_HART_Resp_Byte_014 ;         (* Direccion *)
+  i_HART_Comd_Byte_009 := i_HART_Resp_Byte_021 ;         (* Direccion *)
+  i_HART_Comd_Byte_010 := i_HART_Resp_Byte_022 ;         (* Direccion *)
+  i_HART_Comd_Byte_011 := i_HART_Resp_Byte_023 ;         (* Direccion *)
+  i_HART_Comd_Byte_012 := 16#03 ;                        (* Comando *)
+  i_HART_Comd_Byte_013 := 0 ;                            (* Cantidad Baytes de Datos *)
+  i_HART_Comd_Byte_014 := 0 ;                            (* No Usado *)
+  i_HART_Comd_Byte_015 := 0 ;                            (* No Usado *)
+  i_HART_Comd_Byte_016 := 0 ;                            (* No Usado *)
+  i_HART_Comd_Byte_017 := 0 ;                            (* No Usado *)
+  i_HART_Comd_Byte_018 := 0 ;                            (* No Usado *)
+  i_HART_Comd_Byte_019 := 0 ;                            (* No Usado *)
+  i_HART_Comd_Byte_020 := 0 ;                            (* No Usado *)
+  ai_HART_Bytes_Enviados[i_HART_Disp] := 13 ;
+end_if ;
+
+  end_if ;
+end_if ;
+
+
+
+(* 5. Procesamiento del Comando HART *)
+
+if i_HART_Modo = 0 then
+  (* Solicitud de Envio de Comando HART *)
+  if b_HART_Enviar_Comando then
+    b_HART_Enviar_Comando := False ;
+    s_HART_Mensaje_Status := '' ;
+    if COMREADY(ai_HART_canal[i_HART_Disp]) = True then
+      (* El I-87H17W esta listo para enviar y recibir datos Hart *)
+      (* Envio del Comando HART *)
+      ab_HART_Comando_Status[i_HART_Disp] := COMARY_W(ai_HART_canal[i_HART_Disp], 3001, ai_HART_Bytes_Enviados[i_HART_Disp]) ;  
+      if ab_HART_Comando_Status[i_HART_Disp] then
+        ai_HART_Comandos_Enviados[i_HART_Disp] := ai_HART_Comandos_Enviados[i_HART_Disp] + 1 ;
+        i_HART_Modo := 1 ;
+      else
+        s_HART_Mensaje_Status := 'Error: something wrong when calling COMARY( ) to send HART frame.' ; 
+      end_if ;
+    else
+      (* El I-87H17W esta ocupado *)
+      s_HART_Mensaje_Status := 'Error: The I-87H17W is not ready for sending HART frame. Please wait a while (1 to 2 seconds).' ;      
+    end_if ;
+  end_if ;
+end_if ;
+
+
+
+(* 6. Procesamiento de la Respuesta HART *)
+
+if i_HART_Modo = 1 then
+  if COMREADY(ai_HART_canal[i_HART_Disp]) = True then
+    (* El I-87H17W esta listo para enviar y recibir datos Hart *)
+    ar_HART_Respuesta_Seg[i_HART_Disp] := r_HART_ton_seg ;
+    (* Lectura de la Respuesta HART *)
+    ai_HART_Respuesta_Status[i_HART_Disp] := COMARY_R(ai_HART_canal[i_HART_Disp], 3301) ;
+    if ai_HART_Respuesta_Status[i_HART_Disp] > 0 then
+      ab_HART_Respuesta_Status[i_HART_Disp] := true ;
+      ai_HART_Respuesta_Error[i_HART_Disp] := 0 ;
+      ai_HART_Respuestas_Recibidas[i_HART_Disp] := ai_HART_Respuestas_Recibidas[i_HART_Disp] + 1 ;
+      ai_HART_Bytes_Recibidos[i_HART_Disp] := ai_HART_Respuesta_Status[i_HART_Disp] ;
+      s_HART_Mensaje_Status := 'OK: Got one HART answer frame.' ; 
+      if ai_HART_Comando_Actual[i_HART_Disp] = 2 then
+        ab_HART_Respuesta_Status[i_HART_Disp] := false ;
+      end_if ;
+    else
+      ab_HART_Respuesta_Status[i_HART_Disp] := false ;
+      ai_HART_Respuesta_Error[i_HART_Disp] := ai_HART_Respuesta_Status[i_HART_Disp] ;
+      ai_HART_Respuestas_Errores[i_HART_Disp] := ai_HART_Respuestas_Errores[i_HART_Disp] + 1 ;
+      ai_HART_Bytes_Recibidos[i_HART_Disp] := 0 ;
+      case  ai_HART_Respuesta_Status[i_HART_Disp]  of
+        0   : s_HART_Mensaje_Status := 'Error: I-87H17W is still busy or no-commnad sent or parameter in the COMARY_R( ) is not correct' ;
+        -1  : s_HART_Mensaje_Status := 'Error: Timeout' ;
+        -2  : s_HART_Mensaje_Status := 'Error: Read_data_too_short error' ;
+        -3  : s_HART_Mensaje_Status := 'Error: Delimiter error' ;
+        -4  : s_HART_Mensaje_Status := 'Error: addr_master error' ;
+        -5  : s_HART_Mensaje_Status := 'Error: addr_burst error' ;
+        -6  : s_HART_Mensaje_Status := 'Error: recv_command error' ;
+        -7  : s_HART_Mensaje_Status := 'Error: checksum error' ;
+        -8  : s_HART_Mensaje_Status := 'Error: response error' ;
+        -98 : s_HART_Mensaje_Status := 'Error: para_mismatch error' ;
+        -99 : s_HART_Mensaje_Status := 'Error: impossible error' ;
+        -102: s_HART_Mensaje_Status := 'Error: I-87H17W timeout' ;
+        -104: s_HART_Mensaje_Status := 'Error: invalid frame to send' ;
+        -105: s_HART_Mensaje_Status := 'Error: invalid frame to send' ;
+        -117: s_HART_Mensaje_Status := 'Error: can not communicate with the I-87H17W card' ;
+        -118: s_HART_Mensaje_Status := 'Error: the "i_87h17w" is not connectted in the ISaGRAF IO connection window' ;
+        -198: s_HART_Mensaje_Status := 'Error: answer frame size larger than 283 bytes' ;
+        -199: s_HART_Mensaje_Status := 'Error: i_HART_Resp_Byte_xxx are not internal integers or not assigned with correct network address' ;
+      else
+        s_HART_Mensaje_Status := 'Error: other error' ;
+      end_case ;
+    end_if ;
+    i_HART_Modo := 0 ;
+  end_if ;
+end_if ;
+
+
+
+(* 7. Procesamiento de los Datos HART *)
+
+if ai_HART_Comando_Actual[i_HART_Disp] = 2 and ai_HART_Respuesta_Status[i_HART_Disp] > 0 and not ab_HART_Respuesta_Status[i_HART_Disp] then
+  ab_HART_Respuesta_Status[i_HART_Disp] := true ;
+
+  (* mA *)
+  ar_HART_mA[i_HART_Disp] :=
+    int_real(wd_long(i_HART_Resp_Byte_018 * 256 + i_HART_Resp_Byte_019, i_HART_Resp_Byte_016 * 256 + i_HART_Resp_Byte_017 )) ;
+
+  (* PV: Flujo *)
+  ar_HART_PV[i_HART_Disp] :=
+    int_real(wd_long(i_HART_Resp_Byte_023 * 256 + i_HART_Resp_Byte_024, i_HART_Resp_Byte_021 * 256 + i_HART_Resp_Byte_022 )) ;
+
+  (* SV: Presion Diferencial *)
+  ar_HART_SV[i_HART_Disp] :=
+    int_real(wd_long(i_HART_Resp_Byte_028 * 256 + i_HART_Resp_Byte_029, i_HART_Resp_Byte_026 * 256 + i_HART_Resp_Byte_027 )) ;
+
+  (* TV: Presion *)
+  ar_HART_TV[i_HART_Disp] :=
+    int_real(wd_long(i_HART_Resp_Byte_033 * 256 + i_HART_Resp_Byte_034, i_HART_Resp_Byte_031 * 256 + i_HART_Resp_Byte_032 )) ;
+
+  (* FV: Temperatura *)
+  ar_HART_FV[i_HART_Disp] :=
+    int_real(wd_long(i_HART_Resp_Byte_038 * 256 + i_HART_Resp_Byte_039, i_HART_Resp_Byte_036 * 256 + i_HART_Resp_Byte_037 )) ;
+end_if ;
+
+
+
+(* 8. Reset Automatico de Contadores HART *)
+
+if ai_HART_Comandos_Enviados[i_HART_Disp]    > 1000000 or
+   ai_HART_Respuestas_Recibidas[i_HART_Disp] > 1000000 or
+   ai_HART_Respuestas_Errores[i_HART_Disp]   > 1000000 then
+     ai_HART_Comandos_Enviados[i_HART_Disp]    := 0 ;
+     ai_HART_Respuestas_Recibidas[i_HART_Disp] := 0 ;
+     ai_HART_Respuestas_Errores[i_HART_Disp]   := 0 ;
+end_if ;
+
+
+
+(* 9. Reset Manual de Contadores HART *)
+
+if b_HART_Reset then
+  ai_HART_Comandos_Enviados[1]    := 0 ;
+  ai_HART_Respuestas_Recibidas[1] := 0 ;
+  ai_HART_Respuestas_Errores[1]   := 0 ;
+  ai_HART_Comandos_Enviados[2]    := 0 ;
+  ai_HART_Respuestas_Recibidas[2] := 0 ;
+  ai_HART_Respuestas_Errores[2]   := 0 ;
+  b_HART_Reset := false ;
+end_if ;
+
+
+
+(* 10. Deshabilitacion del Canal HART *)
+
+if not ab_HART_Hab_Comunic[1] then
+  ab_HART_Comando_Status[1]       := false ;
+  ab_HART_Respuesta_Status[1]     := false ;
+  ai_HART_Comando_Config[1]       := 0 ;
+  ai_HART_Comando_Actual[1]       := 0 ;
+  ai_HART_Comandos_Enviados[1]    := 0 ;
+  ai_HART_Bytes_Enviados[1]       := 0 ;
+  ai_HART_Respuesta_Error[1]      := 0 ;
+  ai_HART_Respuestas_Recibidas[1] := 0 ;
+  ai_HART_Respuestas_Errores[1]   := 0 ;
+  ai_HART_Bytes_Recibidos[1]      := 0 ;
+  ar_HART_Respuesta_Seg[1]        := 0.0 ;
+  ar_HART_mA[1]                   := 0.0 ;
+  ar_HART_PV[1]                   := 0.0 ;
+  ar_HART_SV[1]                   := 0.0 ;
+  ar_HART_TV[1]                   := 0.0 ;
+  ar_HART_FV[1]                   := 0.0 ;
+end_if ;
+
+if not ab_HART_Hab_Comunic[2] then
+  ab_HART_Comando_Status[2]       := false ;
+  ab_HART_Respuesta_Status[2]     := false ;
+  ai_HART_Comando_Config[2]       := 0 ;
+  ai_HART_Comando_Actual[2]       := 0 ;
+  ai_HART_Comandos_Enviados[2]    := 0 ;
+  ai_HART_Bytes_Enviados[2]       := 0 ;
+  ai_HART_Respuesta_Error[2]      := 0 ;
+  ai_HART_Respuestas_Recibidas[2] := 0 ;
+  ai_HART_Respuestas_Errores[2]   := 0 ;
+  ai_HART_Bytes_Recibidos[2]      := 0 ;
+  ar_HART_Respuesta_Seg[2]        := 0.0 ;
+  ar_HART_mA[2]                   := 0.0 ;
+  ar_HART_PV[2]                   := 0.0 ;
+  ar_HART_SV[2]                   := 0.0 ;
+  ar_HART_TV[2]                   := 0.0 ;
+  ar_HART_FV[2]                   := 0.0 ;
+end_if ;
+
+
+
+(* 11. Asignacion Final HART *)
+
+b_HART_1_Comando_Status       := ab_HART_Comando_Status[1] ;
+b_HART_1_Respuesta_Status     := ab_HART_Respuesta_Status[1] ;
+i_HART_1_Comando_Actual       := ai_HART_Comando_Actual[1] ;
+i_HART_1_Comandos_Enviados    := ai_HART_Comandos_Enviados[1] ;
+i_HART_1_Bytes_Enviados       := ai_HART_Bytes_Enviados[1] ;
+i_HART_1_Respuesta_Error      := ai_HART_Respuesta_Error[1] ;
+i_HART_1_Respuestas_Recibidas := ai_HART_Respuestas_Recibidas[1] ;
+i_HART_1_Respuestas_Errores   := ai_HART_Respuestas_Errores[1] ;
+i_HART_1_Bytes_Recibidos      := ai_HART_Bytes_Recibidos[1] ;
+r_HART_1_Respuesta_Seg        := ar_HART_Respuesta_Seg[1] ;
+r_HART_1_mA                   := ar_HART_mA[1] ;
+r_HART_1_PV                   := ar_HART_PV[1] ;
+r_HART_1_SV                   := ar_HART_SV[1] ;
+r_HART_1_TV                   := ar_HART_TV[1] ;
+r_HART_1_FV                   := ar_HART_FV[1] ;
+
+b_HART_2_Comando_Status       := ab_HART_Comando_Status[2] ;
+b_HART_2_Respuesta_Status     := ab_HART_Respuesta_Status[2] ;
+i_HART_2_Comando_Actual       := ai_HART_Comando_Actual[2] ;
+i_HART_2_Comandos_Enviados    := ai_HART_Comandos_Enviados[2] ;
+i_HART_2_Bytes_Enviados       := ai_HART_Bytes_Enviados[2] ;
+i_HART_2_Respuesta_Error      := ai_HART_Respuesta_Error[2] ;
+i_HART_2_Respuestas_Recibidas := ai_HART_Respuestas_Recibidas[2] ;
+i_HART_2_Respuestas_Errores   := ai_HART_Respuestas_Errores[2] ;
+i_HART_2_Bytes_Recibidos      := ai_HART_Bytes_Recibidos[2] ;
+r_HART_2_Respuesta_Seg        := ar_HART_Respuesta_Seg[2] ;
+r_HART_2_mA                   := ar_HART_mA[2] ;
+r_HART_2_PV                   := ar_HART_PV[2] ;
+r_HART_2_SV                   := ar_HART_SV[2] ;
+r_HART_2_TV                   := ar_HART_TV[2] ;
+r_HART_2_FV                   := ar_HART_FV[2] ;
+
+

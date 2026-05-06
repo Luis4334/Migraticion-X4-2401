@@ -1,0 +1,28 @@
+#combinatory
+(* Rutina: f03a_Densidad_Gas *)
+(* Tipo:   Funcion *)
+
+f03a_Den := 0 ;
+
+(* Rung 0 *)
+(* r_Z_Gas_P := r_A_ds*(((r_P_Gas+r_PA)/r_Pc_Gas)^4)+(r_B*(((r_P_Gas+r_PA)/r_Pc_Gas)^3))+(r_C*(((r_P_Gas+r_PA)/r_Pc_Gas)^2))+(r_D*((r_P_Gas+r_PA)/r_Pc_Gas))+r_E ; *)
+if r_Pc_Gas <> 0.0 then
+  r_Z_Gas_P := r_A_ds*pow(((r_P_Gas+r_PA)/r_Pc_Gas),4.0)+(r_B*pow(((r_P_Gas+r_PA)/r_Pc_Gas),3.0))+(r_C*pow(((r_P_Gas+r_PA)/r_Pc_Gas),2.0))+(r_D*((r_P_Gas+r_PA)/r_Pc_Gas))+r_E ;
+end_if ;
+
+(* Rung 1 *)
+if ((r_T_Gas+273.0)*r_Z_Gas_P) <> 0.0 then
+  r_Ee_PT := 19.6523*(r_P_Gas+r_PA)/((r_T_Gas+273.0)*r_Z_Gas_P) ;
+end_if ;
+
+(* Rung 2 *)
+if (r_Z_Gas_P*r_R*(r_T_Gas+273.2)) <> 0.0 then
+  r_d_Gas_TP := (r_P_Gas+r_PA)*6.897/(r_Z_Gas_P*r_R*(r_T_Gas+273.2)) ;
+end_if ;
+
+(* Rung 3 *)
+r_d_Gas_W := 1.223*r_Ee_PT*r_SG_Gas ;
+
+(* Rung 4 *)
+(* Tiene RET *)
+

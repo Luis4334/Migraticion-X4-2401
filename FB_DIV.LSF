@@ -1,0 +1,10 @@
+#combinatory
+(* Rutina: fb_DIV *)
+(* Tipo:   Bloque de Funcion *)
+
+if r_SourceB <> 0.0 then
+  r_Dest := r_SourceA / r_SourceB ;
+else
+  r_Dest := 0.0 ;
+end_if ;
+

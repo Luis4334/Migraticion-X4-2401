@@ -1,0 +1,192 @@
+#combinatory
+(* Rutina: MBus_Son ---> ModBus_Sonar *)
+(* Tipo:   Funcion *)
+
+MBus_Son := 0 ;
+
+(* Lectura ModBus Sonar *)
+
+(* Parametros de FB mbus_r1 *)
+(* Parametro A = XYYY = Puerto X y Esclavo YYY *)
+(* Parametro B = Direccion Inicial en la Tabla ModBus del Esclavo *)
+(* Parametro C = Funcion ModBus *)
+(* Parametro D = Cantidad de Datos *)
+(* Parametro E = Periodo de Tiempo en Segundos *)
+
+fb_mbus_r1_1(2003, 0, 4, 10, 1); 
+b_mbus_r1_1_Q   := fb_mbus_r1_1.Q ;
+i_mbus_r1_1_N01 := fb_mbus_r1_1.N1_ ;
+i_mbus_r1_1_N02 := fb_mbus_r1_1.N2_ ;
+i_mbus_r1_1_N03 := fb_mbus_r1_1.N3_ ;
+i_mbus_r1_1_N04 := fb_mbus_r1_1.N4_ ;
+i_mbus_r1_1_N05 := fb_mbus_r1_1.N5_ ;
+i_mbus_r1_1_N06 := fb_mbus_r1_1.N6_ ;
+i_mbus_r1_1_N07 := fb_mbus_r1_1.N7_ ;
+i_mbus_r1_1_N08 := fb_mbus_r1_1.N8_ ;
+i_mbus_r1_1_N09 := fb_mbus_r1_1.N9_ ;
+i_mbus_r1_1_N10 := fb_mbus_r1_1.N10_ ;
+
+fb_mbus_r1_2(2003, 10, 4, 10, 1); 
+b_mbus_r1_2_Q   := fb_mbus_r1_2.Q ;
+i_mbus_r1_2_N01 := fb_mbus_r1_2.N1_ ;
+i_mbus_r1_2_N02 := fb_mbus_r1_2.N2_ ;
+i_mbus_r1_2_N03 := fb_mbus_r1_2.N3_ ;
+i_mbus_r1_2_N04 := fb_mbus_r1_2.N4_ ;
+i_mbus_r1_2_N05 := fb_mbus_r1_2.N5_ ;
+i_mbus_r1_2_N06 := fb_mbus_r1_2.N6_ ;
+i_mbus_r1_2_N07 := fb_mbus_r1_2.N7_ ;
+i_mbus_r1_2_N08 := fb_mbus_r1_2.N8_ ;
+i_mbus_r1_2_N09 := fb_mbus_r1_2.N9_ ;
+i_mbus_r1_2_N10 := fb_mbus_r1_2.N10_ ;
+
+fb_mbus_r1_3(2003, 20, 4, 10, 1); 
+b_mbus_r1_3_Q   := fb_mbus_r1_3.Q ;
+i_mbus_r1_3_N01 := fb_mbus_r1_3.N1_ ;
+i_mbus_r1_3_N02 := fb_mbus_r1_3.N2_ ;
+i_mbus_r1_3_N03 := fb_mbus_r1_3.N3_ ;
+i_mbus_r1_3_N04 := fb_mbus_r1_3.N4_ ;
+i_mbus_r1_3_N05 := fb_mbus_r1_3.N5_ ;
+i_mbus_r1_3_N06 := fb_mbus_r1_3.N6_ ;
+i_mbus_r1_3_N07 := fb_mbus_r1_3.N7_ ;
+i_mbus_r1_3_N08 := fb_mbus_r1_3.N8_ ;
+i_mbus_r1_3_N09 := fb_mbus_r1_3.N9_ ;
+i_mbus_r1_3_N10 := fb_mbus_r1_3.N10_ ;
+
+fb_mbus_r1_4(2003, 30, 4, 10, 1); 
+b_mbus_r1_4_Q   := fb_mbus_r1_4.Q ;
+i_mbus_r1_4_N01 := fb_mbus_r1_4.N1_ ;
+i_mbus_r1_4_N02 := fb_mbus_r1_4.N2_ ;
+i_mbus_r1_4_N03 := fb_mbus_r1_4.N3_ ;
+i_mbus_r1_4_N04 := fb_mbus_r1_4.N4_ ;
+i_mbus_r1_4_N05 := fb_mbus_r1_4.N5_ ;
+i_mbus_r1_4_N06 := fb_mbus_r1_4.N6_ ;
+i_mbus_r1_4_N07 := fb_mbus_r1_4.N7_ ;
+i_mbus_r1_4_N08 := fb_mbus_r1_4.N8_ ;
+i_mbus_r1_4_N09 := fb_mbus_r1_4.N9_ ;
+i_mbus_r1_4_N10 := fb_mbus_r1_4.N10_ ;
+
+if b_mbus_r1_1_Q then
+  r_sonar_dato_01 := int_real(wd_long(i_mbus_r1_1_N01,i_mbus_r1_1_N02)) ;
+  r_sonar_dato_02 := int_real(wd_long(i_mbus_r1_1_N03,i_mbus_r1_1_N04)) ;
+  r_sonar_dato_03 := int_real(wd_long(i_mbus_r1_1_N05,i_mbus_r1_1_N06)) ;
+  r_sonar_dato_04 := int_real(wd_long(i_mbus_r1_1_N07,i_mbus_r1_1_N08)) ;
+  r_sonar_dato_05 := int_real(wd_long(i_mbus_r1_1_N09,i_mbus_r1_1_N10)) ;
+else
+  r_sonar_dato_01 := -1.0 ;
+  r_sonar_dato_02 := -1.0 ;
+  r_sonar_dato_03 := -1.0 ;
+  r_sonar_dato_04 := -1.0 ;
+  r_sonar_dato_05 := -1.0 ;
+end_if ;
+
+if b_mbus_r1_2_Q then
+  r_sonar_dato_06 := int_real(wd_long(i_mbus_r1_2_N01,i_mbus_r1_2_N02)) ;
+  r_sonar_dato_07 := int_real(wd_long(i_mbus_r1_2_N03,i_mbus_r1_2_N04)) ;
+  r_sonar_dato_08 := int_real(wd_long(i_mbus_r1_2_N05,i_mbus_r1_2_N06)) ;
+  r_sonar_dato_09 := int_real(wd_long(i_mbus_r1_2_N07,i_mbus_r1_2_N08)) ;
+  r_sonar_dato_10 := int_real(wd_long(i_mbus_r1_2_N09,i_mbus_r1_2_N10)) ;
+else
+  r_sonar_dato_06 := -1.0 ;
+  r_sonar_dato_07 := -1.0 ;
+  r_sonar_dato_08 := -1.0 ;
+  r_sonar_dato_09 := -1.0 ;
+  r_sonar_dato_10 := -1.0 ;
+end_if ;
+
+if b_mbus_r1_3_Q then
+  r_sonar_dato_11 := int_real(wd_long(i_mbus_r1_3_N01,i_mbus_r1_3_N02)) ;
+  r_sonar_dato_12 := int_real(wd_long(i_mbus_r1_3_N03,i_mbus_r1_3_N04)) ;
+  r_sonar_dato_13 := int_real(wd_long(i_mbus_r1_3_N05,i_mbus_r1_3_N06)) ;
+  r_sonar_dato_14 := int_real(wd_long(i_mbus_r1_3_N07,i_mbus_r1_3_N08)) ;
+  r_sonar_dato_15 := int_real(wd_long(i_mbus_r1_3_N09,i_mbus_r1_3_N10)) ;
+else
+  r_sonar_dato_11 := -1.0 ;
+  r_sonar_dato_12 := -1.0 ;
+  r_sonar_dato_13 := -1.0 ;
+  r_sonar_dato_14 := -1.0 ;
+  r_sonar_dato_15 := -1.0 ;
+end_if ;
+
+if b_mbus_r1_4_Q then
+  r_sonar_dato_16 := int_real(wd_long(i_mbus_r1_4_N01,i_mbus_r1_4_N02)) ;
+  r_sonar_dato_17 := int_real(wd_long(i_mbus_r1_4_N03,i_mbus_r1_4_N04)) ;
+  r_sonar_dato_18 := int_real(wd_long(i_mbus_r1_4_N05,i_mbus_r1_4_N06)) ;
+  r_sonar_dato_19 := int_real(wd_long(i_mbus_r1_4_N07,i_mbus_r1_4_N08)) ;
+  r_sonar_dato_20 := int_real(wd_long(i_mbus_r1_4_N09,i_mbus_r1_4_N10)) ;
+else
+  r_sonar_dato_16 := -1.0 ;
+  r_sonar_dato_17 := -1.0 ;
+  r_sonar_dato_18 := -1.0 ;
+  r_sonar_dato_19 := -1.0 ;
+  r_sonar_dato_20 := -1.0 ;
+end_if ;
+
+r_MBS_ORINOCO_I1_Data_20 := r_sonar_dato_01 ;
+r_MBS_ORINOCO_I1_Data_21 := r_sonar_dato_02 ;
+r_MBS_ORINOCO_I1_Data_22 := r_sonar_dato_03 ;
+r_MBS_ORINOCO_I1_Data_23 := r_sonar_dato_04 ;
+r_MBS_ORINOCO_I1_Data_24 := r_sonar_dato_05 ;
+r_MBS_ORINOCO_I1_Data_25 := r_sonar_dato_06 ;
+r_MBS_ORINOCO_I1_Data_26 := r_sonar_dato_07 ;
+r_MBS_ORINOCO_I1_Data_27 := r_sonar_dato_08 ;
+r_MBS_ORINOCO_I1_Data_28 := r_sonar_dato_09 ;
+r_MBS_ORINOCO_I1_Data_29 := r_sonar_dato_10 ;
+r_MBS_ORINOCO_I1_Data_30 := r_sonar_dato_11 ;
+r_MBS_ORINOCO_I1_Data_31 := r_sonar_dato_12 ;
+r_MBS_ORINOCO_I1_Data_32 := r_sonar_dato_13 ;
+r_MBS_ORINOCO_I1_Data_33 := r_sonar_dato_14 ;
+r_MBS_ORINOCO_I1_Data_34 := r_sonar_dato_15 ;
+r_MBS_ORINOCO_I1_Data_35 := r_sonar_dato_16 ;
+r_MBS_ORINOCO_I1_Data_36 := r_sonar_dato_17 ;
+r_MBS_ORINOCO_I1_Data_37 := r_sonar_dato_18 ;
+r_MBS_ORINOCO_I1_Data_38 := r_sonar_dato_19 ;
+r_MBS_ORINOCO_I1_Data_39 := r_sonar_dato_20 ;
+r_MBS_ORINOCO_I1_Data_40 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_41 := 0.0 ;
+
+(* Escritura ModBus Sonar *)
+
+b_mbus_n_w_1_ton := not(ton_mbus_n_w_1.q) ;
+ton_mbus_n_w_1(b_mbus_n_w_1_ton,t#5s) ;
+r_mbus_n_w_1_ton := real(ton_mbus_n_w_1.ET)/1000.0 ;
+(* b_mbus_n_w_1_act := ton_mbus_n_w_1.Q ; *)
+if ton_mbus_n_w_1.Q then b_mbus_n_w_1_act := true ; end_if ;
+
+r_sonar_dato_w_01 := r_MBS_ORINOCO_O1_Data_1 ;
+r_sonar_dato_w_02 := r_MBS_ORINOCO_O1_Data_3 ;
+
+long_wd_1(real_int(r_sonar_dato_w_01)) ;
+i_mbus_n_w_1_N01 := long_wd_1.Lo_ ;
+i_mbus_n_w_1_N02 := long_wd_1.Hi_ ;
+
+long_wd_2(real_int(r_sonar_dato_w_02)) ;
+i_mbus_n_w_1_N03 := long_wd_2.Lo_ ;
+i_mbus_n_w_1_N04 := long_wd_2.Hi_ ;
+
+(* Parametros de FB mbus_n_w *)
+(* Parametro A = XYYY = Puerto X y Esclavo YYY *)
+(* Parametro B = Direccion Inicial en la Tabla ModBus del Esclavo *)
+(* Parametro C = Cantidad de Datos *)
+(* Parametro D = Accion *)
+(* Parametro E = Dato N1 *)
+(* Parametro F = Dato N2 *)
+(* Parametro G = Dato N3 *)
+(* Parametro H = Dato N4 *)
+
+fb_mbus_n_w_1(2003, 5000, 4, b_mbus_n_w_1_act, i_mbus_n_w_1_N01, i_mbus_n_w_1_N02, i_mbus_n_w_1_N03, i_mbus_n_w_1_N04); 
+if b_mbus_n_w_1_Q then
+  b_mbus_n_w_1_Q_ton := true ;
+end_if ;
+if fb_mbus_n_w_1.Q then
+  (* fb_mbus_n_w_1.Q := false ; *)
+  b_mbus_n_w_1_Q_ton := false ;
+  b_mbus_n_w_1_Q := true ;
+  b_mbus_n_w_1_act := false ;
+end_if ;
+ton_mbus_n_w_1_Q(b_mbus_n_w_1_Q_ton,t#10s) ;
+i_mbus_n_w_1_Q_ton := ana(ton_mbus_n_w_1_Q.et) ;
+if ton_mbus_n_w_1_Q.q then
+  b_mbus_n_w_1_Q := false ;
+  b_mbus_n_w_1_Q_ton := false ;
+end_if ;
+

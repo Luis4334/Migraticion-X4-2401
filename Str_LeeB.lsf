@@ -1,0 +1,36 @@
+#combinatory
+(* Rutina: Str_LeeB ---> String Leer B *)
+(* Tipo:   Funcion *)
+
+Str_LeeB := '' ;
+
+case i_indice of
+  01: Str_LeeB := x_Pba_Act_s_Inyeccion_Dil ;
+  02: Str_LeeB := x_Pba_Act_s_Metodo ;
+  03: Str_LeeB := x_Pba_Act_s_Pozo ;
+  04: Str_LeeB := x_Pba_Act_s_RPM ;
+  05: Str_LeeB := x_Pba_Act_s_Tiempo_Pba ;
+  06: Str_LeeB := s_get_ver1_os ;
+  07: Str_LeeB := s_get_ver1_dr ;
+  08: Str_LeeB := s_combo_box_1_linea_01 ;
+  09: Str_LeeB := s_combo_box_2_linea_01 ;
+  10: Str_LeeB := s_combo_box_1_linea_02 ;
+  11: Str_LeeB := s_combo_box_2_linea_02 ;
+  12: Str_LeeB := s_combo_box_1_linea_03 ;
+  13: Str_LeeB := s_combo_box_2_linea_03 ;
+  14: Str_LeeB := s_combo_box_1_linea_04 ;
+  15: Str_LeeB := s_combo_box_2_linea_04 ;
+  16: Str_LeeB := s_combo_box_1_linea_05 ;
+  17: Str_LeeB := s_combo_box_2_linea_05 ;
+  18: Str_LeeB := s_combo_box_1_linea_06 ;
+  19: Str_LeeB := s_combo_box_2_linea_06 ;
+  20: Str_LeeB := s_combo_box_1_linea_07 ;
+  21: Str_LeeB := s_combo_box_2_linea_07 ;
+  22: Str_LeeB := s_combo_box_1_linea_08 ;
+  23: Str_LeeB := s_combo_box_2_linea_08 ;
+  24: Str_LeeB := s_combo_box_1_linea_09 ;
+  25: Str_LeeB := s_combo_box_2_linea_09 ;
+  26: Str_LeeB := s_combo_box_1_linea_10 ;
+  27: Str_LeeB := s_combo_box_2_linea_10 ;
+end_case ;
+

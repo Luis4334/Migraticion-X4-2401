@@ -1,0 +1,40 @@
+#combinatory
+(* Rutina: f04d_Caudal_Condiciones_Estandar *)
+(* Tipo:   Funcion *)
+
+f04d_Cau := 0 ;
+
+(* Rung 0 *)
+if ((r_T_Oil_C+273.0)*r_Z_Gas_P) <> 0.0 then
+  r_Ee_PT_Oil := 19.6523*(r_P_Gas+r_PA)/((r_T_Oil_C+273.0)*r_Z_Gas_P) ;
+end_if ;
+
+(* Rung 1 *)
+r_S_Oil_ref := 141.5/(131.5+r_API_2) ;
+
+(* Rung 2 *)
+r_Yg_T := 0.00091*r_T_Yac_F-(0.0125*r_API_2) ;
+
+(* Rung 3 *)
+(* r_Rso_PT1 := r_yg*(((r_P_Gas+r_PA)/(18*(10^r_Yg_T)))^1.204) ; *)
+r_Rso_PT1 := r_yg*pow(((r_P_Gas+r_PA)/(18.0*pow(10.0,r_Yg_T))),1.204) ;
+
+(* Rung 4 *)
+r_F_PT := r_Rso_PT*sqrt(r_yg/r_S_Oil_ref)+(1.25*r_T_Yac_F) ;
+
+(* Rung 5 *)
+(* r_Bo1 := 0.972+(0.000147*(r_F_PT^1.175)) ; *)
+r_Bo1 := 0.972+(0.000147*pow(r_F_PT,1.175)) ;
+
+(* Rung 6 *)
+if not b_PB_PVT then
+  r_Bo := r_Bo1 ;
+  r_Rso_PT := r_Rso_PT1 ;
+end_if ;
+
+(* Rung 7 *)
+if b_PB_PVT then
+  r_Bo := r_Bo2 ;
+  r_Rso_PT := r_Rso_PT2 ;
+end_if ;
+

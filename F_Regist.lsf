@@ -1,0 +1,106 @@
+#combinatory
+(* Rutina: F_Regist ---> Funcion_Registro *)
+(* Tipo:   Funcion *)
+
+F_Regist := 0 ;
+
+
+
+(* 1. Reinicio de Variables del Titulo y del Mensaje *)
+i_linea_titu_i  := 1 ;
+i_linea_titu_n  := 1 ;
+s_linea_titu_01 := '' ;
+
+i_linea_mens_i  := 1 ;
+i_linea_mens_n  := 1 ;
+s_linea_mens_01 := '' ;
+
+
+
+(* 2. Llenado del Titulo y del Mensaje *)
+s_campo_desc := 'Year' ;
+s_campo_dato := s_sysdat_r1_yy ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Month' ;
+s_campo_dato := s_sysdat_r1_mm ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Day' ;
+s_campo_dato := s_sysdat_r1_dd ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Hour' ;
+s_campo_dato := s_systim_r1_hh ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Minute' ;
+s_campo_dato := s_systim_r1_mm ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Second' ;
+s_campo_dato := s_systim_r1_ss ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Variable' ;
+s_campo_dato := s_campo_dato_1 ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+s_campo_desc := 'Value' ;
+s_campo_dato := s_campo_dato_2 ;
+s_linea_titu_01 := s_linea_titu_01 + s_campo_desc ;
+s_linea_mens_01 := s_linea_mens_01 + s_campo_dato ;
+
+if s_campo_dato_3 <> '' and s_campo_dato_4 <> '' then
+  s_linea_titu_01 := s_linea_titu_01 + ',' ;
+  s_linea_mens_01 := s_linea_mens_01 + ',' ;
+
+  s_campo_desc := 'Process' ;
+  s_campo_dato := s_campo_dato_3 ;
+  s_linea_titu_01 := s_linea_titu_01 + s_campo_desc + ',' ;
+  s_linea_mens_01 := s_linea_mens_01 + s_campo_dato + ',' ;
+
+  s_campo_desc := 'Reference' ;
+  s_campo_dato := s_campo_dato_4 ;
+  s_linea_titu_01 := s_linea_titu_01 + s_campo_desc ;
+  s_linea_mens_01 := s_linea_mens_01 + s_campo_dato ;
+end_if ;
+
+s_linea_titu_01 := s_linea_titu_01 + '$0D' + '$0A' ;
+s_linea_mens_01 := s_linea_mens_01 + '$0D' + '$0A' ;
+
+
+
+(* 3. Actualizacion del Logger *)
+
+b_actualizar_directorio := false ;
+d_vacio := f_logger() ;
+
+
+
+(* 4. Actualizacion del Directorio *)
+
+if b_actualizar_directorio then
+  s_archivo_nombre_temp := s_archivo_nombre ;
+  s_archivo_nombre := left(s_archivo_nombre, 6) + s_archivo_ext ;
+  s_linea_mens_temp := s_archivo_nombre_temp + '$0D' + '$0A' ;
+
+  i_linea_titu_i  := 1 ;
+  i_linea_titu_n  := 1 ;
+  s_linea_titu_01 := '' ;
+
+  i_linea_mens_i  := 1 ;
+  i_linea_mens_n  := 1 ;
+  s_linea_mens_01 := s_linea_mens_temp ;
+
+  d_vacio := f_logger() ;
+  s_archivo_nombre := s_archivo_nombre_temp ;
+end_if ;
+

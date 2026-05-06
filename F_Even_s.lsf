@@ -1,0 +1,30 @@
+#combinatory
+(* Rutina: F_Even_s ---> Funcion Evaluar Evento String *)
+(* Tipo:   Funcion *)
+
+F_Even_s := 0 ;
+
+case i_indice of
+  01: as_evento_xxx := as_evento_001 ;
+  02: as_evento_xxx := as_evento_002 ;
+  03: as_evento_xxx := as_evento_003 ;
+  04: as_evento_xxx := as_evento_004 ;
+  05: as_evento_xxx := as_evento_005 ;
+end_case ;
+
+if s_variable_valor <> as_evento_xxx then
+  s_campo_dato_1 := s_variable_nombre ;
+  s_campo_dato_2 := s_variable_valor  ;
+  s_campo_dato_3 := '' ;
+  s_campo_dato_4 := '' ;
+  d_vacio := F_Regist() ;
+  case i_indice of
+    01: as_evento_001 := s_variable_valor ;
+    02: as_evento_002 := s_variable_valor ;
+    03: as_evento_003 := s_variable_valor ;
+    04: as_evento_004 := s_variable_valor ;
+    05: as_evento_005 := s_variable_valor ;
+  end_case ;
+end_if ;
+
+

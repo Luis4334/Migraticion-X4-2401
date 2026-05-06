@@ -1,0 +1,12 @@
+#combinatory
+(* Rutina: VarRetFp ---> Variables_Retenidas_F, Procesamiento *)
+(* Tipo:   Funcion *)
+
+VarRetFp := 0 ;
+
+if not b_var_ret_f and i_var_ret_f_error = 0 then 
+  i_var_ret_f_error := i_var_ret_f ;
+end_if ;
+
+i_var_ret_f := i_var_ret_f + 1 ;
+

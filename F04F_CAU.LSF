@@ -1,0 +1,33 @@
+#combinatory
+(* Rutina: f04f_Caudal_Caudal_Wedge_Laminar_sc *)
+(* Tipo:   Funcion *)
+
+f04f_Cau := 0 ;
+
+(* Hoja 1 *)
+
+fb_HLL_11_cd(r_Qb_Liquido_sc_L,  r_HLL_11_cd_LowLimit, r_HLL_11_cd_HighLimit) ;
+fb_HLL_19_cd(r_Qb_Liquido_sc_W,  r_HLL_19_cd_LowLimit, r_HLL_19_cd_HighLimit) ;
+fb_SEL_06_cd(fb_HLL_11_cd.r_Out, fb_HLL_19_cd.r_Out,   b_Wedge) ;
+r_Qb_Liquido_sc := fb_SEL_06_cd.r_Out ;
+
+fb_HLL_20_cd(r_Q_W_sc_L,         r_HLL_20_cd_LowLimit, r_HLL_20_cd_HighLimit) ;
+fb_HLL_13_cd(r_Q_W_sc_W,         r_HLL_13_cd_LowLimit, r_HLL_13_cd_HighLimit) ;
+fb_SEL_07_cd(fb_HLL_20_cd.r_Out, fb_HLL_13_cd.r_Out,   b_Wedge) ;
+r_Q_W_sc := fb_SEL_07_cd.r_Out ;
+
+fb_HLL_17_cd(r_Q_gas_T_sc_L,     r_HLL_17_cd_LowLimit, r_HLL_17_cd_HighLimit) ;
+fb_HLL_18_cd(r_Q_gas_T_sc_W,     r_HLL_18_cd_LowLimit, r_HLL_18_cd_HighLimit) ;
+fb_SEL_08_cd(fb_HLL_17_cd.r_Out, fb_HLL_18_cd.r_Out,   b_Wedge) ;
+r_Q_gas_T_sc := fb_SEL_08_cd.r_Out ;
+
+fb_HLL_15_cd(r_Q_Crudo_sc_L,     r_HLL_15_cd_LowLimit, r_HLL_15_cd_HighLimit) ;
+fb_HLL_16_cd(r_Q_Crudo_sc_W,     r_HLL_16_cd_LowLimit, r_HLL_16_cd_HighLimit) ;
+fb_SEL_09_cd(fb_HLL_15_cd.r_Out, fb_HLL_16_cd.r_Out,   b_Wedge) ;
+r_Q_Crudo_sc := fb_SEL_09_cd.r_Out ;
+
+fb_HLL_14_cd(r_Q_gat_sc_L,       r_HLL_14_cd_LowLimit, r_HLL_14_cd_HighLimit) ;
+fb_HLL_12_cd(r_Q_gat_sc_W,       r_HLL_12_cd_LowLimit, r_HLL_12_cd_HighLimit) ;
+fb_SEL_10_cd(fb_HLL_14_cd.r_Out, fb_HLL_12_cd.r_Out,   b_Wedge) ;
+r_Q_gat_sc := fb_SEL_10_cd.r_Out ;
+

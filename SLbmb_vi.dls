@@ -1,0 +1,25 @@
+@WSLV1EDT
+Lectura Viscosidad
+b_mbus_r1_5_Q
+i_mbus_r1_5_N01
+i_mbus_r1_5_N02
+r_visco_dato_01
+.
+Lectura Temperatura
+b_mbus_r1_6_Q
+i_mbus_r1_6_N01
+i_mbus_r1_6_N02
+r_visco_dato_02
+.
+i_prueba_ae_01
+i_prueba_ae_02
+i_prueba_ae_03
+i_prueba_ae_04
+i_prueba_ae_05
+.
+i_prueba_ae_06
+i_prueba_ae_07
+i_prueba_ae_08
+i_prueba_ae_09
+i_prueba_ae_10
+@END_WSLV1EDT

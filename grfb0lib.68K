@@ -1,0 +1,31 @@
+#include <tasy0def.h>
+
+extern ABP fbldef_sysdat_r (char *name, IBP *init, RBP *read);
+extern ABP fbldef_systim_r (char *name, IBP *init, RBP *read);
+extern ABP fbldef_get_sn (char *name, IBP *init, RBP *read);
+extern ABP fbldef_get_ver (char *name, IBP *init, RBP *read);
+extern ABP fbldef_pid_al (char *name, IBP *init, RBP *read);
+extern ABP fbldef_wd_bit (char *name, IBP *init, RBP *read);
+extern ABP fbldef_mbus_r1 (char *name, IBP *init, RBP *read);
+extern ABP fbldef_long_wd (char *name, IBP *init, RBP *read);
+extern ABP fbldef_mbus_n_w (char *name, IBP *init, RBP *read);
+extern ABP fbldef_mbus_ar (char *name, IBP *init, RBP *read);
+extern ABP fbldef_mbus24r1 (char *name, IBP *init, RBP *read);
+extern ABP fbldef_mbus_xr1 (char *name, IBP *init, RBP *read);
+
+_asm ("
+FBLDEF:
+		dc.l	fbldef_sysdat_r
+		dc.l	fbldef_systim_r
+		dc.l	fbldef_get_sn
+		dc.l	fbldef_get_ver
+		dc.l	fbldef_pid_al
+		dc.l	fbldef_wd_bit
+		dc.l	fbldef_mbus_r1
+		dc.l	fbldef_long_wd
+		dc.l	fbldef_mbus_n_w
+		dc.l	fbldef_mbus_ar
+		dc.l	fbldef_mbus24r1
+		dc.l	fbldef_mbus_xr1
+		dc.l	0
+");

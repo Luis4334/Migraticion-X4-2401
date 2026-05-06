@@ -1,0 +1,271 @@
+#combinatory
+(* Rutina: F_Logger ---> Funcion_Logger *)
+(* Tipo:   Funcion *)
+
+F_Logger := 0 ;
+
+
+
+(* 1. Ruta y Nombre del Archivo CSV *)
+
+s_archivo_ruta_nombre := s_archivo_ruta + s_archivo_nombre ;
+
+
+
+(* 2. Abrir Archivo CSV *)
+
+i_archivo := F_WOPEN(s_archivo_ruta_nombre) ;
+s_archivo_status := 'Archivo Abierto Exitosamente' ;
+
+
+
+(* 3. Crear Archivo CSV *)
+
+if i_archivo = 0 then
+
+  i_archivo := F_CREAT(s_archivo_ruta_nombre) ;
+  s_archivo_status := 'Archivo Creado Exitosamente' ;
+
+  if i_archivo = 0 then
+    s_logger_status_mensaje := 'Error F_Logger: F_CREAT ' + s_archivo_ruta_nombre ;
+    i_logger_status_codigo  := 1 ;
+    i_logger_status_year    := i_sysdat_r1_yy ;
+    i_logger_status_mes     := i_sysdat_r1_mm ;
+    i_logger_status_dia     := i_sysdat_r1_dd ;
+    i_logger_status_hora    := i_systim_r1_hh ;
+    i_logger_status_min     := i_systim_r1_mm ;
+    i_logger_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if i_archivo > 0 and i_logger_status_codigo = 0 then
+    s_logger_status_mensaje := s_ok ;
+    i_logger_status_year    := i_sysdat_r1_yy ;
+    i_logger_status_mes     := i_sysdat_r1_mm ;
+    i_logger_status_dia     := i_sysdat_r1_dd ;
+    i_logger_status_hora    := i_systim_r1_hh ;
+    i_logger_status_min     := i_systim_r1_mm ;
+    i_logger_status_seg     := i_systim_r1_ss ;
+  end_if ;
+
+  if i_archivo = 0 then
+    s_archivo_status := 'No se Pudo Crear el Archivo. Logger Abortado' ;
+    return ; (* Abortar Logger *)
+  end_if ;
+
+
+
+  (* 4. Escribir Linea Titulo en Archivo CSV *)
+
+  if not b_actualizar_directorio then
+    b_actualizar_directorio := true ;
+  end_if ;
+
+  b_archivo := F_END(i_archivo) ;
+
+  if not b_archivo then
+    s_logger_status_mensaje := 'Error F_Logger: F_END ' + MSG(i_archivo) ;
+    i_logger_status_codigo  := 2 ;
+    i_logger_status_year    := i_sysdat_r1_yy ;
+    i_logger_status_mes     := i_sysdat_r1_mm ;
+    i_logger_status_dia     := i_sysdat_r1_dd ;
+    i_logger_status_hora    := i_systim_r1_hh ;
+    i_logger_status_min     := i_systim_r1_mm ;
+    i_logger_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if b_archivo and i_logger_status_codigo = 0 then
+    s_logger_status_mensaje := s_ok ;
+    i_logger_status_year    := i_sysdat_r1_yy ;
+    i_logger_status_mes     := i_sysdat_r1_mm ;
+    i_logger_status_dia     := i_sysdat_r1_dd ;
+    i_logger_status_hora    := i_systim_r1_hh ;
+    i_logger_status_min     := i_systim_r1_mm ;
+    i_logger_status_seg     := i_systim_r1_ss ;
+  end_if ;
+
+  if i_linea_titu_n < 11 then
+
+    for i_linea_titu_i := 1 to i_linea_titu_n do
+
+      case i_linea_titu_i of
+        01: s_linea_titulo := s_linea_titu_01 ;
+        02: s_linea_titulo := s_linea_titu_02 ;
+        03: s_linea_titulo := s_linea_titu_03 ;
+        04: s_linea_titulo := s_linea_titu_04 ;
+        05: s_linea_titulo := s_linea_titu_05 ;
+        06: s_linea_titulo := s_linea_titu_06 ;
+        07: s_linea_titulo := s_linea_titu_07 ;
+        08: s_linea_titulo := s_linea_titu_08 ;
+        09: s_linea_titulo := s_linea_titu_09 ;
+        10: s_linea_titulo := s_linea_titu_10 ;
+      end_case;
+
+      b_archivo := F_WRIT_S(i_archivo, s_linea_titulo) ;
+
+      if not b_archivo then
+        s_logger_status_mensaje := 'Error F_Logger: F_WRIT_S ' + s_linea_titulo ;
+        i_logger_status_codigo  := 3 ;
+        i_logger_status_year    := i_sysdat_r1_yy ;
+        i_logger_status_mes     := i_sysdat_r1_mm ;
+        i_logger_status_dia     := i_sysdat_r1_dd ;
+        i_logger_status_hora    := i_systim_r1_hh ;
+        i_logger_status_min     := i_systim_r1_mm ;
+        i_logger_status_seg     := i_systim_r1_ss ;
+      end_if ;
+      if b_archivo and i_logger_status_codigo = 0 then
+        s_logger_status_mensaje := s_ok ;
+        i_logger_status_year    := i_sysdat_r1_yy ;
+        i_logger_status_mes     := i_sysdat_r1_mm ;
+        i_logger_status_dia     := i_sysdat_r1_dd ;
+        i_logger_status_hora    := i_systim_r1_hh ;
+        i_logger_status_min     := i_systim_r1_mm ;
+        i_logger_status_seg     := i_systim_r1_ss ;
+      end_if ;
+
+    end_for ;
+
+  else
+
+    b_archivo := F_WRIT_S(i_archivo, 'Error de Cantidad de Caracteres Excedidos') ;
+
+    if not b_archivo then
+      s_logger_status_mensaje := 'Error F_Logger: F_WRIT_S ' + 'Error de Cantidad de Caracteres Excedidos' ;
+      i_logger_status_codigo  := 4 ;
+      i_logger_status_year    := i_sysdat_r1_yy ;
+      i_logger_status_mes     := i_sysdat_r1_mm ;
+      i_logger_status_dia     := i_sysdat_r1_dd ;
+      i_logger_status_hora    := i_systim_r1_hh ;
+      i_logger_status_min     := i_systim_r1_mm ;
+      i_logger_status_seg     := i_systim_r1_ss ;
+    end_if ;
+    if b_archivo and i_logger_status_codigo = 0 then
+      s_logger_status_mensaje := s_ok ;
+      i_logger_status_year    := i_sysdat_r1_yy ;
+      i_logger_status_mes     := i_sysdat_r1_mm ;
+      i_logger_status_dia     := i_sysdat_r1_dd ;
+      i_logger_status_hora    := i_systim_r1_hh ;
+      i_logger_status_min     := i_systim_r1_mm ;
+      i_logger_status_seg     := i_systim_r1_ss ;
+    end_if ;
+
+  end_if ;
+
+end_if ;
+
+
+
+(* 5. Escribir Linea Mensaje en Archivo CSV *)
+
+b_archivo := F_END(i_archivo) ;
+
+if not b_archivo then
+  s_logger_status_mensaje := 'Error F_Logger: F_END ' + MSG(i_archivo) ;
+  i_logger_status_codigo  := 5 ;
+  i_logger_status_year    := i_sysdat_r1_yy ;
+  i_logger_status_mes     := i_sysdat_r1_mm ;
+  i_logger_status_dia     := i_sysdat_r1_dd ;
+  i_logger_status_hora    := i_systim_r1_hh ;
+  i_logger_status_min     := i_systim_r1_mm ;
+  i_logger_status_seg     := i_systim_r1_ss ;
+end_if ;
+if b_archivo and i_logger_status_codigo = 0 then
+  s_logger_status_mensaje := s_ok ;
+  i_logger_status_year    := i_sysdat_r1_yy ;
+  i_logger_status_mes     := i_sysdat_r1_mm ;
+  i_logger_status_dia     := i_sysdat_r1_dd ;
+  i_logger_status_hora    := i_systim_r1_hh ;
+  i_logger_status_min     := i_systim_r1_mm ;
+  i_logger_status_seg     := i_systim_r1_ss ;
+end_if ;
+
+if i_linea_mens_n < 11 then
+
+  for i_linea_mens_i := 1 to i_linea_mens_n do
+
+    case i_linea_mens_i of
+      01: s_linea_mensaje := s_linea_mens_01 ;
+      02: s_linea_mensaje := s_linea_mens_02 ;
+      03: s_linea_mensaje := s_linea_mens_03 ;
+      04: s_linea_mensaje := s_linea_mens_04 ;
+      05: s_linea_mensaje := s_linea_mens_05 ;
+      06: s_linea_mensaje := s_linea_mens_06 ;
+      07: s_linea_mensaje := s_linea_mens_07 ;
+      08: s_linea_mensaje := s_linea_mens_08 ;
+      09: s_linea_mensaje := s_linea_mens_09 ;
+      10: s_linea_mensaje := s_linea_mens_10 ;
+    end_case;
+
+    b_archivo := F_WRIT_S(i_archivo, s_linea_mensaje) ;
+
+    if not b_archivo then
+      s_logger_status_mensaje := 'Error F_Logger: F_WRIT_S ' + s_linea_mensaje ;
+      i_logger_status_codigo  := 6 ;
+      i_logger_status_year    := i_sysdat_r1_yy ;
+      i_logger_status_mes     := i_sysdat_r1_mm ;
+      i_logger_status_dia     := i_sysdat_r1_dd ;
+      i_logger_status_hora    := i_systim_r1_hh ;
+      i_logger_status_min     := i_systim_r1_mm ;
+      i_logger_status_seg     := i_systim_r1_ss ;
+    end_if ;
+    if b_archivo and i_logger_status_codigo = 0 then
+      s_logger_status_mensaje := s_ok ;
+      i_logger_status_year    := i_sysdat_r1_yy ;
+      i_logger_status_mes     := i_sysdat_r1_mm ;
+      i_logger_status_dia     := i_sysdat_r1_dd ;
+      i_logger_status_hora    := i_systim_r1_hh ;
+      i_logger_status_min     := i_systim_r1_mm ;
+      i_logger_status_seg     := i_systim_r1_ss ;
+    end_if ;
+
+  end_for ;
+
+else
+
+  b_archivo := F_WRIT_S(i_archivo, 'Error de Cantidad de Caracteres Excedidos') ;
+
+  if not b_archivo then
+    s_logger_status_mensaje := 'Error F_Logger: F_WRIT_S ' + 'Error de Cantidad de Caracteres Excedidos' ;
+    i_logger_status_codigo  := 7 ;
+    i_logger_status_year    := i_sysdat_r1_yy ;
+    i_logger_status_mes     := i_sysdat_r1_mm ;
+    i_logger_status_dia     := i_sysdat_r1_dd ;
+    i_logger_status_hora    := i_systim_r1_hh ;
+    i_logger_status_min     := i_systim_r1_mm ;
+    i_logger_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if b_archivo and i_logger_status_codigo = 0 then
+    s_logger_status_mensaje := s_ok ;
+    i_logger_status_year    := i_sysdat_r1_yy ;
+    i_logger_status_mes     := i_sysdat_r1_mm ;
+    i_logger_status_dia     := i_sysdat_r1_dd ;
+    i_logger_status_hora    := i_systim_r1_hh ;
+    i_logger_status_min     := i_systim_r1_mm ;
+    i_logger_status_seg     := i_systim_r1_ss ;
+  end_if ;
+
+end_if ;
+
+
+
+(* 6. Cerrar Archivo CSV *)
+
+b_archivo := F_CLOSE(i_archivo) ;
+
+if not b_archivo then
+  s_logger_status_mensaje := 'Error F_Logger: F_CLOSE ' + MSG(i_archivo) ;
+  i_logger_status_codigo  := 8 ;
+  i_logger_status_year    := i_sysdat_r1_yy ;
+  i_logger_status_mes     := i_sysdat_r1_mm ;
+  i_logger_status_dia     := i_sysdat_r1_dd ;
+  i_logger_status_hora    := i_systim_r1_hh ;
+  i_logger_status_min     := i_systim_r1_mm ;
+  i_logger_status_seg     := i_systim_r1_ss ;
+end_if ;
+if b_archivo and i_logger_status_codigo = 0 then
+  s_logger_status_mensaje := s_ok ;
+  i_logger_status_year    := i_sysdat_r1_yy ;
+  i_logger_status_mes     := i_sysdat_r1_mm ;
+  i_logger_status_dia     := i_sysdat_r1_dd ;
+  i_logger_status_hora    := i_systim_r1_hh ;
+  i_logger_status_min     := i_systim_r1_mm ;
+  i_logger_status_seg     := i_systim_r1_ss ;
+end_if ;
+

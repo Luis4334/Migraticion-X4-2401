@@ -1,0 +1,150 @@
+#combinatory
+(* Rutina: f05d_MainProgram_Alarmas *)
+(* Tipo:   Funcion *)
+
+f05d_Mai := 0 ;
+
+(* Hoja 1 *)
+
+fb_ALARM_DP_01( r_DP_Simeflum,
+                r_ALARM_DP_01_LL_LIMIT, r_ALARM_DP_01_L_LIMIT,
+                r_ALARM_DP_01_H_LIMIT,  r_ALARM_DP_01_HH_LIMIT,
+                r_ALARM_DP_01_DB,       r_ALARM_DP_01_TIME) ;
+
+fb_ALARM_FT_01( r_PDT_01,
+                r_ALARM_FT_01_LL_LIMIT, r_ALARM_FT_01_L_LIMIT,
+                r_ALARM_FT_01_H_LIMIT,  r_ALARM_FT_01_HH_LIMIT,
+                r_ALARM_FT_01_DB,       r_ALARM_FT_01_TIME) ;
+
+fb_ALARM_FT_02( r_PDT_02,
+                r_ALARM_FT_02_LL_LIMIT, r_ALARM_FT_02_L_LIMIT,
+                r_ALARM_FT_02_H_LIMIT,  r_ALARM_FT_02_HH_LIMIT,
+                r_ALARM_FT_02_DB,       r_ALARM_FT_02_TIME) ;
+
+fb_ALARM_FT_03( r_Q_gas,
+                r_ALARM_FT_03_LL_LIMIT, r_ALARM_FT_03_L_LIMIT,
+                r_ALARM_FT_03_H_LIMIT,  r_ALARM_FT_03_HH_LIMIT,
+                r_ALARM_FT_03_DB,       r_ALARM_FT_03_TIME) ;
+
+fb_ALARM_FT_04( r_PDT_03,
+                r_ALARM_FT_04_LL_LIMIT, r_ALARM_FT_04_L_LIMIT,
+                r_ALARM_FT_04_H_LIMIT,  r_ALARM_FT_04_HH_LIMIT,
+                r_ALARM_FT_04_DB,       r_ALARM_FT_04_TIME) ;
+
+fb_ALARM_FT_05( r_caudal_dil_BM,
+                r_ALARM_FT_05_LL_LIMIT, r_ALARM_FT_05_L_LIMIT,
+                r_ALARM_FT_05_H_LIMIT,  r_ALARM_FT_05_HH_LIMIT,
+                r_ALARM_FT_05_DB,       r_ALARM_FT_05_TIME) ;
+
+fb_ALARM_GVF(   r_GVoidF,
+                r_ALARM_GVF_LL_LIMIT, r_ALARM_GVF_L_LIMIT,
+                r_ALARM_GVF_H_LIMIT,  r_ALARM_GVF_HH_LIMIT,
+                r_ALARM_GVF_DB,       r_ALARM_GVF_TIME) ;
+
+fb_ALARM_LIT(   r_LIT_001,
+                r_ALARM_LIT_LL_LIMIT, r_ALARM_LIT_L_LIMIT,
+                r_ALARM_LIT_H_LIMIT,  r_ALARM_LIT_HH_LIMIT,
+                r_ALARM_LIT_DB,       r_ALARM_LIT_TIME) ;
+
+fb_ALARM_PT_01( r_P_Gas,
+                r_ALARM_PT_01_LL_LIMIT, r_ALARM_PT_01_L_LIMIT,
+                r_ALARM_PT_01_H_LIMIT,  r_ALARM_PT_01_HH_LIMIT,
+                r_ALARM_PT_01_DB,       r_ALARM_PT_01_TIME) ;
+
+fb_ALARM_PT_02( r_P_Oil,
+                r_ALARM_PT_02_LL_LIMIT, r_ALARM_PT_02_L_LIMIT,
+                r_ALARM_PT_02_H_LIMIT,  r_ALARM_PT_02_HH_LIMIT,
+                r_ALARM_PT_02_DB,       r_ALARM_PT_02_TIME) ;
+
+fb_ALARM_TIT_01(r_T_Oil_C,
+                r_ALARM_TIT_01_LL_LIMIT, r_ALARM_TIT_01_L_LIMIT,
+                r_ALARM_TIT_01_H_LIMIT,  r_ALARM_TIT_01_HH_LIMIT,
+                r_ALARM_TIT_01_DB,       r_ALARM_TIT_01_TIME) ;
+
+fb_ALARM_TIT_02(r_T_Gas,
+                r_ALARM_TIT_02_LL_LIMIT, r_ALARM_TIT_02_L_LIMIT,
+                r_ALARM_TIT_02_H_LIMIT,  r_ALARM_TIT_02_HH_LIMIT,
+                r_ALARM_TIT_02_DB,       r_ALARM_TIT_02_TIME) ;
+
+fb_ALARM_VIT(   r_v_oil_medida,
+                r_ALARM_VIT_LL_LIMIT, r_ALARM_VIT_L_LIMIT,
+                r_ALARM_VIT_H_LIMIT,  r_ALARM_VIT_HH_LIMIT,
+                r_ALARM_VIT_DB,       r_ALARM_VIT_TIME) ;
+
+fb_ALARM_WC(    r_WC,
+                r_ALARM_WC_LL_LIMIT, r_ALARM_WC_L_LIMIT,
+                r_ALARM_WC_H_LIMIT,  r_ALARM_WC_HH_LIMIT,
+                r_ALARM_WC_DB,       r_ALARM_WC_TIME) ;
+
+(* Asignacion a Variable Final *)
+
+fb_ALARM_LIT_b_AHH := fb_ALARM_LIT.b_AHH ;
+fb_ALARM_LIT_b_AH  := fb_ALARM_LIT.b_AH ;
+fb_ALARM_LIT_b_AL  := fb_ALARM_LIT.b_AL ;
+fb_ALARM_LIT_b_ALL := fb_ALARM_LIT.b_ALL ;
+
+fb_ALARM_FT_01_b_AHH := fb_ALARM_FT_01.b_AHH ;
+fb_ALARM_FT_01_b_AH  := fb_ALARM_FT_01.b_AH ;
+fb_ALARM_FT_01_b_AL  := fb_ALARM_FT_01.b_AL ;
+fb_ALARM_FT_01_b_ALL := fb_ALARM_FT_01.b_ALL ;
+
+fb_ALARM_FT_02_b_AHH := fb_ALARM_FT_02.b_AHH ;
+fb_ALARM_FT_02_b_AH  := fb_ALARM_FT_02.b_AH ;
+fb_ALARM_FT_02_b_AL  := fb_ALARM_FT_02.b_AL ;
+fb_ALARM_FT_02_b_ALL := fb_ALARM_FT_02.b_ALL ;
+
+fb_ALARM_FT_03_b_AHH := fb_ALARM_FT_03.b_AHH ;
+fb_ALARM_FT_03_b_AH  := fb_ALARM_FT_03.b_AH ;
+fb_ALARM_FT_03_b_AL  := fb_ALARM_FT_03.b_AL ;
+fb_ALARM_FT_03_b_ALL := fb_ALARM_FT_03.b_ALL ;
+
+fb_ALARM_FT_04_b_AHH := fb_ALARM_FT_04.b_AHH ;
+fb_ALARM_FT_04_b_AH  := fb_ALARM_FT_04.b_AH ;
+fb_ALARM_FT_04_b_AL  := fb_ALARM_FT_04.b_AL ;
+fb_ALARM_FT_04_b_ALL := fb_ALARM_FT_04.b_ALL ;
+
+fb_ALARM_GVF_b_AHH := fb_ALARM_GVF.b_AHH ;
+fb_ALARM_GVF_b_AH  := fb_ALARM_GVF.b_AH ;
+fb_ALARM_GVF_b_AL  := fb_ALARM_GVF.b_AL ;
+fb_ALARM_GVF_b_ALL := fb_ALARM_GVF.b_ALL ;
+
+fb_ALARM_PT_01_b_AHH := fb_ALARM_PT_01.b_AHH ;
+fb_ALARM_PT_01_b_AH  := fb_ALARM_PT_01.b_AH ;
+fb_ALARM_PT_01_b_AL  := fb_ALARM_PT_01.b_AL ;
+fb_ALARM_PT_01_b_ALL := fb_ALARM_PT_01.b_ALL ;
+
+fb_ALARM_PT_02_b_AHH := fb_ALARM_PT_02.b_AHH ;
+fb_ALARM_PT_02_b_AH  := fb_ALARM_PT_02.b_AH ;
+fb_ALARM_PT_02_b_AL  := fb_ALARM_PT_02.b_AL ;
+fb_ALARM_PT_02_b_ALL := fb_ALARM_PT_02.b_ALL ;
+
+fb_ALARM_TIT_01_b_AHH := fb_ALARM_TIT_01.b_AHH ;
+fb_ALARM_TIT_01_b_AH  := fb_ALARM_TIT_01.b_AH ;
+fb_ALARM_TIT_01_b_AL  := fb_ALARM_TIT_01.b_AL ;
+fb_ALARM_TIT_01_b_ALL := fb_ALARM_TIT_01.b_ALL ;
+
+fb_ALARM_TIT_02_b_AHH := fb_ALARM_TIT_02.b_AHH ;
+fb_ALARM_TIT_02_b_AH  := fb_ALARM_TIT_02.b_AH ;
+fb_ALARM_TIT_02_b_AL  := fb_ALARM_TIT_02.b_AL ;
+fb_ALARM_TIT_02_b_ALL := fb_ALARM_TIT_02.b_ALL ;
+
+fb_ALARM_VIT_b_AHH := fb_ALARM_VIT.b_AHH ;
+fb_ALARM_VIT_b_AH  := fb_ALARM_VIT.b_AH ;
+fb_ALARM_VIT_b_AL  := fb_ALARM_VIT.b_AL ;
+fb_ALARM_VIT_b_ALL := fb_ALARM_VIT.b_ALL ;
+
+fb_ALARM_WC_b_AHH := fb_ALARM_WC.b_AHH ;
+fb_ALARM_WC_b_AH  := fb_ALARM_WC.b_AH ;
+fb_ALARM_WC_b_AL  := fb_ALARM_WC.b_AL ;
+fb_ALARM_WC_b_ALL := fb_ALARM_WC.b_ALL ;
+
+fb_ALARM_DP_01_b_AHH := fb_ALARM_DP_01.b_AHH ;
+fb_ALARM_DP_01_b_AH  := fb_ALARM_DP_01.b_AH ;
+fb_ALARM_DP_01_b_AL  := fb_ALARM_DP_01.b_AL ;
+fb_ALARM_DP_01_b_ALL := fb_ALARM_DP_01.b_ALL ;
+
+fb_ALARM_FT_05_b_AHH := fb_ALARM_FT_05.b_AHH ;
+fb_ALARM_FT_05_b_AH  := fb_ALARM_FT_05.b_AH ;
+fb_ALARM_FT_05_b_AL  := fb_ALARM_FT_05.b_AL ;
+fb_ALARM_FT_05_b_ALL := fb_ALARM_FT_05.b_ALL ;
+

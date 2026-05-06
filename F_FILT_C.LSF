@@ -1,0 +1,17 @@
+#combinatory
+(* Rutina: F_Filt_C ---> Funcion Filtrar Caracteres *)
+(* Tipo:   Funcion *)
+
+s_cadena_filtrada := '' ;
+i_largo := mlen(s_cadena) ;
+
+for i_posicion := 1 to i_largo do
+  s_caracter := mid(s_cadena, 1, i_posicion) ;
+  i_ascii := ascii(s_caracter, 1) ;
+  if i_ascii >= i_ascii_min and i_ascii <= i_ascii_max then
+    s_cadena_filtrada := s_cadena_filtrada + s_caracter ;
+  end_if ;
+end_for ;
+
+F_Filt_C := s_cadena_filtrada ;
+

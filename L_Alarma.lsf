@@ -1,0 +1,90 @@
+#combinatory
+(* Rutina: L_Alarma ---> Logger_Alarmas *)
+(* Tipo:   Funcion *)
+
+L_Alarma := 0 ;
+
+
+
+(* 1. Asignacion del Nombre del Archivo Logger *)
+s_archivo_nombre :=
+  'Alarma_' +
+  s_sysdat_r1_yy + '_' +
+  s_sysdat_r1_mm + '_' +
+  s_sysdat_r1_dd +
+  s_archivo_ext ;
+
+
+
+(* 2. Evaluacion de las Variables Binarias *)
+
+d_vacio := F_Alar_b ( fb_ALARM_LIT_b_AH              , 'fb_ALARM_LIT_b_AH'              , r_LIT_001      , r_ALARM_LIT_H_LIMIT    , 001) ; 
+d_vacio := F_Alar_b ( fb_ALARM_LIT_b_AHH             , 'fb_ALARM_LIT_b_AHH'             , r_LIT_001      , r_ALARM_LIT_HH_LIMIT   , 002) ; 
+d_vacio := F_Alar_b ( fb_ALARM_LIT_b_AL              , 'fb_ALARM_LIT_b_AL'              , r_LIT_001      , r_ALARM_LIT_L_LIMIT    , 003) ; 
+d_vacio := F_Alar_b ( fb_ALARM_LIT_b_ALL             , 'fb_ALARM_LIT_b_ALL'             , r_LIT_001      , r_ALARM_LIT_LL_LIMIT   , 004) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_FT_01_b_AH            , 'fb_ALARM_FT_01_b_AH'            , r_PDT_01       , r_ALARM_FT_01_H_LIMIT  , 005) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_01_b_AHH           , 'fb_ALARM_FT_01_b_AHH'           , r_PDT_01       , r_ALARM_FT_01_HH_LIMIT , 006) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_01_b_AL            , 'fb_ALARM_FT_01_b_AL'            , r_PDT_01       , r_ALARM_FT_01_L_LIMIT  , 007) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_01_b_ALL           , 'fb_ALARM_FT_01_b_ALL'           , r_PDT_01       , r_ALARM_FT_01_LL_LIMIT , 008) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_FT_02_b_AH            , 'fb_ALARM_FT_02_b_AH'            , r_PDT_02       , r_ALARM_FT_02_H_LIMIT  , 009) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_02_b_AHH           , 'fb_ALARM_FT_02_b_AHH'           , r_PDT_02       , r_ALARM_FT_02_HH_LIMIT , 010) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_02_b_AL            , 'fb_ALARM_FT_02_b_AL'            , r_PDT_02       , r_ALARM_FT_02_L_LIMIT  , 011) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_02_b_ALL           , 'fb_ALARM_FT_02_b_ALL'           , r_PDT_02       , r_ALARM_FT_02_LL_LIMIT , 012) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_FT_03_b_AH            , 'fb_ALARM_FT_03_b_AH'            , r_Q_gas        , r_ALARM_FT_03_H_LIMIT  , 013) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_03_b_AHH           , 'fb_ALARM_FT_03_b_AHH'           , r_Q_gas        , r_ALARM_FT_03_HH_LIMIT , 014) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_03_b_AL            , 'fb_ALARM_FT_03_b_AL'            , r_Q_gas        , r_ALARM_FT_03_L_LIMIT  , 015) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_03_b_ALL           , 'fb_ALARM_FT_03_b_ALL'           , r_Q_gas        , r_ALARM_FT_03_LL_LIMIT , 016) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_FT_04_b_AH            , 'fb_ALARM_FT_04_b_AH'            , r_PDT_03       , r_ALARM_FT_04_H_LIMIT  , 017) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_04_b_AHH           , 'fb_ALARM_FT_04_b_AHH'           , r_PDT_03       , r_ALARM_FT_04_HH_LIMIT , 018) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_04_b_AL            , 'fb_ALARM_FT_04_b_AL'            , r_PDT_03       , r_ALARM_FT_04_L_LIMIT  , 019) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_04_b_ALL           , 'fb_ALARM_FT_04_b_ALL'           , r_PDT_03       , r_ALARM_FT_04_LL_LIMIT , 020) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_GVF_b_AH              , 'fb_ALARM_GVF_b_AH'              , r_GVoidF       , r_ALARM_GVF_H_LIMIT    , 021) ; 
+d_vacio := F_Alar_b ( fb_ALARM_GVF_b_AHH             , 'fb_ALARM_GVF_b_AHH'             , r_GVoidF       , r_ALARM_GVF_HH_LIMIT   , 022) ; 
+d_vacio := F_Alar_b ( fb_ALARM_GVF_b_AL              , 'fb_ALARM_GVF_b_AL'              , r_GVoidF       , r_ALARM_GVF_L_LIMIT    , 023) ; 
+d_vacio := F_Alar_b ( fb_ALARM_GVF_b_ALL             , 'fb_ALARM_GVF_b_ALL'             , r_GVoidF       , r_ALARM_GVF_LL_LIMIT   , 024) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_PT_01_b_AH            , 'fb_ALARM_PT_01_b_AH'            , r_P_Gas        , r_ALARM_PT_01_H_LIMIT  , 025) ; 
+d_vacio := F_Alar_b ( fb_ALARM_PT_01_b_AHH           , 'fb_ALARM_PT_01_b_AHH'           , r_P_Gas        , r_ALARM_PT_01_HH_LIMIT , 026) ; 
+d_vacio := F_Alar_b ( fb_ALARM_PT_01_b_AL            , 'fb_ALARM_PT_01_b_AL'            , r_P_Gas        , r_ALARM_PT_01_L_LIMIT  , 027) ; 
+d_vacio := F_Alar_b ( fb_ALARM_PT_01_b_ALL           , 'fb_ALARM_PT_01_b_ALL'           , r_P_Gas        , r_ALARM_PT_01_LL_LIMIT , 028) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_PT_02_b_AH            , 'fb_ALARM_PT_02_b_AH'            , r_P_Oil        , r_ALARM_PT_02_H_LIMIT  , 029) ; 
+d_vacio := F_Alar_b ( fb_ALARM_PT_02_b_AHH           , 'fb_ALARM_PT_02_b_AHH'           , r_P_Oil        , r_ALARM_PT_02_HH_LIMIT , 030) ; 
+d_vacio := F_Alar_b ( fb_ALARM_PT_02_b_AL            , 'fb_ALARM_PT_02_b_AL'            , r_P_Oil        , r_ALARM_PT_02_L_LIMIT  , 031) ; 
+d_vacio := F_Alar_b ( fb_ALARM_PT_02_b_ALL           , 'fb_ALARM_PT_02_b_ALL'           , r_P_Oil        , r_ALARM_PT_02_LL_LIMIT , 032) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_TIT_01_b_AH           , 'fb_ALARM_TIT_01_b_AH'           , r_T_Oil_C      , r_ALARM_TIT_01_H_LIMIT , 033) ; 
+d_vacio := F_Alar_b ( fb_ALARM_TIT_01_b_AHH          , 'fb_ALARM_TIT_01_b_AHH'          , r_T_Oil_C      , r_ALARM_TIT_01_HH_LIMIT, 034) ; 
+d_vacio := F_Alar_b ( fb_ALARM_TIT_01_b_AL           , 'fb_ALARM_TIT_01_b_AL'           , r_T_Oil_C      , r_ALARM_TIT_01_L_LIMIT , 035) ; 
+d_vacio := F_Alar_b ( fb_ALARM_TIT_01_b_ALL          , 'fb_ALARM_TIT_01_b_ALL'          , r_T_Oil_C      , r_ALARM_TIT_01_LL_LIMIT, 036) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_TIT_02_b_AH           , 'fb_ALARM_TIT_02_b_AH'           , r_T_Gas        , r_ALARM_TIT_02_H_LIMIT , 037) ; 
+d_vacio := F_Alar_b ( fb_ALARM_TIT_02_b_AHH          , 'fb_ALARM_TIT_02_b_AHH'          , r_T_Gas        , r_ALARM_TIT_02_HH_LIMIT, 038) ; 
+d_vacio := F_Alar_b ( fb_ALARM_TIT_02_b_AL           , 'fb_ALARM_TIT_02_b_AL'           , r_T_Gas        , r_ALARM_TIT_02_L_LIMIT , 039) ; 
+d_vacio := F_Alar_b ( fb_ALARM_TIT_02_b_ALL          , 'fb_ALARM_TIT_02_b_ALL'          , r_T_Gas        , r_ALARM_TIT_02_LL_LIMIT, 040) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_VIT_b_AH              , 'fb_ALARM_VIT_b_AH'              , r_v_oil_medida , r_ALARM_VIT_H_LIMIT    , 041) ; 
+d_vacio := F_Alar_b ( fb_ALARM_VIT_b_AHH             , 'fb_ALARM_VIT_b_AHH'             , r_v_oil_medida , r_ALARM_VIT_HH_LIMIT   , 042) ; 
+d_vacio := F_Alar_b ( fb_ALARM_VIT_b_AL              , 'fb_ALARM_VIT_b_AL'              , r_v_oil_medida , r_ALARM_VIT_L_LIMIT    , 043) ; 
+d_vacio := F_Alar_b ( fb_ALARM_VIT_b_ALL             , 'fb_ALARM_VIT_b_ALL'             , r_v_oil_medida , r_ALARM_VIT_LL_LIMIT   , 044) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_WC_b_AH               , 'fb_ALARM_WC_b_AH'               , r_WC           , r_ALARM_WC_H_LIMIT     , 045) ; 
+d_vacio := F_Alar_b ( fb_ALARM_WC_b_AHH              , 'fb_ALARM_WC_b_AHH'              , r_WC           , r_ALARM_WC_HH_LIMIT    , 046) ; 
+d_vacio := F_Alar_b ( fb_ALARM_WC_b_AL               , 'fb_ALARM_WC_b_AL'               , r_WC           , r_ALARM_WC_L_LIMIT     , 047) ; 
+d_vacio := F_Alar_b ( fb_ALARM_WC_b_ALL              , 'fb_ALARM_WC_b_ALL'              , r_WC           , r_ALARM_WC_LL_LIMIT    , 048) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_FT_05_b_AH            , 'fb_ALARM_FT_05_b_AH'            , r_caudal_dil_BM, r_ALARM_FT_05_H_LIMIT  , 049) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_05_b_AHH           , 'fb_ALARM_FT_05_b_AHH'           , r_caudal_dil_BM, r_ALARM_FT_05_HH_LIMIT , 050) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_05_b_AL            , 'fb_ALARM_FT_05_b_AL'            , r_caudal_dil_BM, r_ALARM_FT_05_L_LIMIT  , 051) ; 
+d_vacio := F_Alar_b ( fb_ALARM_FT_05_b_ALL           , 'fb_ALARM_FT_05_b_ALL'           , r_caudal_dil_BM, r_ALARM_FT_05_LL_LIMIT , 052) ; 
+
+d_vacio := F_Alar_b ( fb_ALARM_DP_01_b_AH            , 'fb_ALARM_DP_01_b_AH'            , r_nivel_aux    , r_ALARM_DP_01_H_LIMIT  , 053) ; 
+d_vacio := F_Alar_b ( fb_ALARM_DP_01_b_AHH           , 'fb_ALARM_DP_01_b_AHH'           , r_nivel_aux    , r_ALARM_DP_01_HH_LIMIT , 054) ; 
+d_vacio := F_Alar_b ( fb_ALARM_DP_01_b_AL            , 'fb_ALARM_DP_01_b_AL'            , r_nivel_aux    , r_ALARM_DP_01_L_LIMIT  , 055) ; 
+d_vacio := F_Alar_b ( fb_ALARM_DP_01_b_ALL           , 'fb_ALARM_DP_01_b_ALL'           , r_nivel_aux    , r_ALARM_DP_01_LL_LIMIT , 056) ; 
+

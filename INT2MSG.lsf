@@ -1,0 +1,19 @@
+#combinatory
+(* Rutina: INT2MSG *)
+(* Tipo:   Funcion *)
+
+(* Ya que la funcion MSG no permite dar formato a una cantidad de caracteres predefinidos,  *)
+(* fue necesario crear la funcion INT2MSG, la cual convierte valores tipo enteros a valores *)
+(* tipo mensaje (string) al mismo tiempo que le da un formato numerico *)
+
+s_dato := MSG(i_dato) ;
+i_long_dato := MLEN(s_dato) ;
+
+if i_caracteres > i_long_dato then
+  for i_x := 1 to (i_caracteres - i_long_dato) do
+    s_dato := '0' + s_dato ;
+  end_for ;
+end_if ;
+
+INT2MSG := s_dato ;
+

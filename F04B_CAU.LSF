@@ -1,0 +1,93 @@
+#combinatory
+(* Rutina: f04b_Caudal_Laminar *)
+(* Tipo:   Funcion *)
+
+f04b_Cau := 0 ;
+
+(* Rung 0 *)
+(* r_x := r_DP_L/(r_d_Oil_PT*1000*(r_v_oil_medida^2))*(10^7) ; *)
+if (r_d_Oil_PT*1000.0*pow(r_v_oil_medida,2.0))*pow(10.0,7.0) <> 0.0 then
+  r_x := r_DP_L/(r_d_Oil_PT*1000.0*pow(r_v_oil_medida,2.0))*pow(10.0,7.0) ;
+end_if ;
+
+(* Rung 1 *)
+(* r_k_cd := r_AK_L*(r_x^2)+(r_BK_L*r_x)+r_CK_L ; *)
+r_k_cd := r_AK_L*pow(r_x,2.0)+(r_BK_L*r_x)+r_CK_L ;
+
+(* Rung 2 *)
+(* r_Q_Mezcla_L := 3.1415925*r_k_cd/128*(r_d_L^4*r_N_Tubos*1000)/(r_miu_Oil*r_L)*(r_DP_L*248.84) ; *)
+if 128.0*(pow(r_d_L,4.0)*r_N_Tubos*1000.0) <> 0.0 then
+  if (r_miu_Oil*r_L)*(r_DP_L*248.84) <> 0.0 then
+    r_Q_Mezcla_L := 3.1415925*r_k_cd/128.0*(pow(r_d_L,4.0)*r_N_Tubos*1000.0)/(r_miu_Oil*r_L)*(r_DP_L*248.84) ;
+  end_if ;
+end_if ;
+
+(* Rung 3 *)
+d_Qb_Mezcla_L := ana(r_Q_Mezcla_L*3600.0*151.0) ;
+
+(* Rung 4 *)
+r_Q_Liquido_L := (1.0-(r_GVoidF/100.0))*r_Q_Mezcla_L ;
+
+(* Rung 5 *)
+r_Qb_Liquido_L := r_Q_Liquido_L*3600.0*151.0 ;
+
+(* Rung 6 *)
+r_Qb_Liquido_sc_L := r_Q_Crudo_sc_L+r_Q_W_sc_L ;
+
+(* Rung 7 *)
+r_Q_Crudo_L := (1.0-(r_WC/100.0))*r_Q_Liquido_L*3600.0*151.0 ;
+
+(* Rung 8 *)
+if r_Bo <> 0.0 then
+  r_Q_Crudo_sc_L := r_Coil*(1.0/r_Bo)*r_Q_Crudo_L ;
+end_if ;
+
+(* Rung 9 *)
+(* Tiene AFI *)
+(* r_Q_Dil_linea_L := r_C_Dil_T/r_C_Dil_T2*r_Q_Dil ; *)
+
+(* Rung 10 *)
+(* Tiene AFI *)
+(* r_Q_Dil_sc_L := r_C_Dil_T*r_Q_Dil ; *)
+
+(* Rung 11 *)
+(* Tiene AFI *)
+(* r_Q_Crudo_L_neto := r_Q_Crudo_L - r_Q_Dil_linea ; *)
+
+(* Rung 12 *)
+(* Tiene AFI *)
+(* r_Q_Crudo_sc_L_neto := r_Q_Crudo_sc_L - r_Q_Dil_sc_L ; *)
+
+(* Rung 13 *)
+r_Q_W_L := r_WC/100.0*r_Qb_Liquido_L ;
+
+(* Rung 14 *)
+r_Q_W_sc_L := r_Q_W_L*r_CW_TP ;
+
+(* Rung 15 *)
+r_Q_gat_L := r_GVoidF/100.0*r_Q_Mezcla_L*35.31467*3600.0*24.0 ;
+
+(* Rung 16 *)
+r_Q_gas_T_L := r_Q_gas+(r_Q_gat_L/1000.0) ;
+
+(* Rung 17 *)
+r_Q_gat_sc_L := r_Ee_PT_Oil * r_Q_gat_L ;
+
+(* Rung 18 *)
+r_Q_gas_T_L := r_Q_gas+(r_Q_gat_sc_L/1000.0) ;
+
+(* Rung 19 *)
+r_Qgsol_L := r_Rso_PT * r_Q_Crudo_sc_L ;
+
+(* Rung 20 *)
+r_Q_gas_T_sc_L := r_Q_gas_STD+((r_Q_gat_sc_L+r_Qgsol_L)/1000.0) ;
+
+(* Rung 21 *)
+(* Tiene AFI *)
+(* r_Q_gas_T_sc_L := r_Q_gas_STD+(r_Q_gat_sc_L/1000.0) ; *)
+
+(* Rung 22 *)
+if (3.1415925*(r_d_L/4.0)*(r_miu_Oil/1000.0*r_N_Tubos)) <> 0.0 then
+  r_RE_L := r_d_m_PT*1000.0*r_Q_Mezcla_L/(3.1415925*(r_d_L/4.0)*(r_miu_Oil/1000.0*r_N_Tubos)) ;
+end_if ;
+

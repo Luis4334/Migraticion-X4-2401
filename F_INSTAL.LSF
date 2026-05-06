@@ -1,0 +1,264 @@
+#combinatory
+(* Rutina: F_Instal ---> F_Instalacion *)
+(* Tipo:   Funcion *)
+
+F_Instal := 0 ;
+
+
+
+(* 01. Configuracion General *)
+
+  tstart(t_ciclo_1) ;
+  tstart(t_ciclo_2) ;
+  tstart(t_ciclo_3) ;
+  tstart(t_PrA_duracion) ;
+  tstart(t_PrB_duracion) ;
+  tstart(t_P01_duracion) ;
+  tstart(t_P02_duracion) ;
+  tstart(t_P03_duracion) ;
+  tstart(t_P04_duracion) ;
+  tstart(t_P05_duracion) ;
+  tstart(t_P06_duracion) ;
+  tstart(t_P07_duracion) ;
+  tstart(t_P08_duracion) ;
+  tstart(t_P09_duracion) ;
+  tstart(t_P10_duracion) ;
+  tstart(t_PrY_duracion) ;
+  tstart(t_PrZ_duracion) ;
+  tstart(t_PLC_scan) ;
+  tstart(t_evaluar_tiempo_resp) ;
+
+
+
+(* 02. Configuracion de Variables Retenidas Booleanas *)
+
+  d_vacio := VarRet_B() ;
+
+
+
+(* 03. Configuracion de Variables Retenidas Enteras *)
+
+  d_vacio := VarRetN1() ;
+  d_vacio := VarRetN2() ;
+  d_vacio := VarRetN3() ;
+
+
+
+(* 04. Configuracion de Variables Retenidas Reales *)
+
+  d_vacio := VarRet_F() ;
+
+
+
+(* 05. Configuracion del Modo de Ejecucion del PLC *)
+
+  i_PLC_mode_actual := i_PLC_mode_usuario ;
+  b_PLC_mode := PLC_mode(i_PLC_mode_actual) ;
+
+
+
+(* 06. Mapeo ModBus Arreglos de Variables String *)
+
+  (* La cantidad maxima permitida por ISaGRAF v3.55 para el arreglo es 255 (no admite 256) *)
+
+  (* ai_string_dato_a[0] -----> 1100 *)
+  (* ai_string_dato_a[254] ---> 1354 *)
+  b_S_MB_ADR_A := S_MB_ADR(1100, 255, 0) ;
+
+  (* ai_string_dato_b[0] -----> 1355 *)
+  (* ai_string_dato_b[254] ---> 1609 *)
+  b_S_MB_ADR_B := S_MB_ADR(1355, 255, 0) ;
+
+
+
+(* 07. Configuracion HART *)
+
+  s_HART_Mensaje_Status := 'Por favor envie un comando HART ...' ; 
+
+  i_HART_Canal_1_Config := 10101 ;
+  i_HART_Canal_2_Config := 10102 ;
+  i_HART_Canal_3_Config := 10103 ;
+  i_HART_Canal_4_Config := 10104 ;
+  i_HART_Canal_5_Config := 10105 ;
+  i_HART_Canal_6_Config := 10106 ;
+  i_HART_Canal_7_Config := 10107 ;
+  i_HART_Canal_8_Config := 10108 ;
+
+  i_HART_Disp_n := 2 ; (* Cantidad de Dispositivos HART a ser Interrogados *)
+
+
+
+(* 08. Leer Archivo 'Listado_Combo_Box_1, Metodos_de_Produccion.txt' *)
+
+  s_archivo_nombre := 'Listado_Combo_Box_1, Metodos_de_Produccion.txt' ;
+  s_archivo_ruta_nombre := s_list_combo_box_ruta + s_archivo_nombre ;
+  i_archivo := F_ROPEN(s_archivo_ruta_nombre);
+  if i_archivo = 0 then
+    s_list_combo_box_status_mensaje := 'Error F_Instal: F_ROPEN ' + s_archivo_ruta_nombre ;
+    i_list_combo_box_status_codigo  := 1 ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if i_archivo > 0 and i_list_combo_box_status_codigo = 0 then
+    s_list_combo_box_status_mensaje := s_ok ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  i_combo_box_1_lineas := 0;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_01 := FM_READ(i_archivo);
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_02 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_03 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_04 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_05 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_06 := FM_READ(i_archivo);
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_07 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_08 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_09 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_1_lineas := i_combo_box_1_lineas + 1 ;
+    s_combo_box_1_linea_10 := FM_READ(i_archivo); 
+  end_if ;
+  b_archivo := F_CLOSE(i_archivo);
+  if not b_archivo then
+    s_list_combo_box_status_mensaje := 'Error F_Instal: F_CLOSE ' + MSG(i_archivo) ;
+    i_list_combo_box_status_codigo  := 2 ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if b_archivo and i_list_combo_box_status_codigo = 0 then
+    s_list_combo_box_status_mensaje := s_ok ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+
+
+
+(* 09. Leer Archivo 'Listado_Combo_Box_2, Inyeccion_de_Diluente.txt' *)
+
+  s_archivo_nombre := 'Listado_Combo_Box_2, Inyeccion_de_Diluente.txt' ;
+  s_archivo_ruta_nombre := s_list_combo_box_ruta + s_archivo_nombre ;
+  i_archivo := F_ROPEN(s_archivo_ruta_nombre);
+  if i_archivo = 0 then
+    s_list_combo_box_status_mensaje := 'Error F_Instal: F_ROPEN ' + s_archivo_ruta_nombre ;
+    i_list_combo_box_status_codigo  := 3 ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if i_archivo > 0 and i_list_combo_box_status_codigo = 0 then
+    s_list_combo_box_status_mensaje := s_ok ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  i_combo_box_2_lineas := 0;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_01 := FM_READ(i_archivo);
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_02 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_03 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_04 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_05 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_06 := FM_READ(i_archivo);
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_07 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_08 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_09 := FM_READ(i_archivo); 
+  end_if ;
+  if i_archivo> 0 and not(F_EOF(i_archivo)) then 
+    i_combo_box_2_lineas := i_combo_box_2_lineas + 1 ;
+    s_combo_box_2_linea_10 := FM_READ(i_archivo); 
+  end_if ;
+  b_archivo := F_CLOSE(i_archivo);
+  if not b_archivo then
+    s_list_combo_box_status_mensaje := 'Error F_Instal: F_CLOSE ' + MSG(i_archivo) ;
+    i_list_combo_box_status_codigo  := 4 ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+  if b_archivo and i_list_combo_box_status_codigo = 0 then
+    s_list_combo_box_status_mensaje := s_ok ;
+    i_list_combo_box_status_year    := i_sysdat_r1_yy ;
+    i_list_combo_box_status_mes     := i_sysdat_r1_mm ;
+    i_list_combo_box_status_dia     := i_sysdat_r1_dd ;
+    i_list_combo_box_status_hora    := i_systim_r1_hh ;
+    i_list_combo_box_status_min     := i_systim_r1_mm ;
+    i_list_combo_box_status_seg     := i_systim_r1_ss ;
+  end_if ;
+

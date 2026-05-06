@@ -1,0 +1,15 @@
+#combinatory
+(* Rutina: F_Alar_b ---> Funcion Evaluar Alarma Binario *)
+(* Tipo:   Funcion *)
+
+F_Alar_b := 0 ;
+
+if b_variable_valor <> ab_alarma[i_indice] then
+  s_campo_dato_1 := s_variable_nombre ;
+  s_campo_dato_2 := MSG(b_variable_valor) ;
+  s_campo_dato_3 := REAL2MSG(r_Proceso) ;
+  s_campo_dato_4 := REAL2MSG(r_Referencia) ;
+  d_vacio := F_Regist() ;
+  ab_alarma[i_indice] := b_variable_valor ;
+end_if ;
+

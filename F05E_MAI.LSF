@@ -1,0 +1,68 @@
+#combinatory
+(* Rutina: f05e_MainProgram_Wedge_Gas *)
+(* Tipo:   Funcion *)
+
+f05e_Mai := 0 ;
+
+(* Rung 0 *)
+(* Tiene AFI *)
+(* r_P1_Gas := (r_P_Gas+r_PA)*6894.75 ; *)
+(* r_P2_Gas := r_P1_Gas-(248.84*r_DP_gas) ; *)
+(* r_DP_gas_PK := r_DP_gas * 0.24884 ; *)
+
+(* Rung 1 *)
+r_P2_Gas := (r_P_Gas+r_PA)*6894.75 ;
+r_P1_Gas := r_P2_Gas+(248.84*r_DP_gas) ;
+r_DP_gas_PK := r_DP_gas * 0.24884 ;
+
+(* Rung 2 *)
+r_A1 := 1.0-(2.0*r_h_wedge_gas/r_D_wedge_gas) ;
+
+(* Rung 3 *)
+r_fi_gas := 2.0*acos(r_A1) ;
+
+(* Rung 4 *)
+(* r_Beta_mp := SQR(r_fi_gas/(2*r_pi)-(2/r_pi*r_A1*SQR(r_h_wedge_gas/r_D_wedge_gas-(r_h_wedge_gas/(r_D_wedge_gas^2))))) ; *)
+r_Beta_mp := sqrt(r_fi_gas/(2.0*r_pi)-(2.0/r_pi*r_A1*sqrt(r_h_wedge_gas/r_D_wedge_gas-(r_h_wedge_gas/pow(r_D_wedge_gas,2.0))))) ;
+
+(* Rung 5 *)
+(* r_C_B := 0.5433+(0.2453*(1-(r_Beta^2))) ; *)
+r_C_B := 0.5433+(0.2453*(1.0-pow(r_Beta_mp,2.0))) ;
+
+(* Rung 6 *)
+(* r_A_mp := r_pi*(r_D_wedge_gas^2)/4 ; *)
+r_A_mp := r_pi*pow(r_D_wedge_gas,2.0)/4.0 ;
+
+(* Rung 7 *)
+(* r_Ao_mp := r_A_mp-(r_D_wedge_gas^2*(2*r_pi-r_fi_gas+(2*r_A1*SIN(r_fi_gas/2)))/8) ; *)
+r_Ao_mp := r_A_mp-(pow(r_D_wedge_gas,2.0)*(2.0*r_pi-r_fi_gas+(2.0*r_A1*SIN(r_fi_gas/2.0)))/8.0) ;
+
+(* Rung 8 *)
+r_P3_Gas := r_P2_Gas / r_P1_Gas ;
+
+(* Rung 9 *)
+(* r_Y1a := (1-(r_Beta_mp^4))*(r_k_mp/(r_k_mp-1))*(r_P3_Gas^(2/r_k_mp))*(1-(r_P3_Gas^((r_k_mp-1)/r_k_mp))) ; *)
+r_Y1a := (1.0-pow(r_Beta_mp,4.0))*(r_k_mp/(r_k_mp-1.0))*pow(r_P3_Gas,(2.0/r_k_mp))*(1.0-pow(r_P3_Gas,((r_k_mp-1.0)/r_k_mp))) ;
+
+(* Rung 10 *)
+(* r_Y1b := (1-(r_Beta_mp^4*(r_P3_Gas^(2/r_k_mp))))*(1-r_P3_Gas) ; *)
+r_Y1b := (1.0-(pow(r_Beta_mp,4.0)*pow(r_P3_Gas,(2.0/r_k_mp))))*(1.0-r_P3_Gas) ;
+
+(* Rung 11 *)
+(* r_Y1 := (r_Y1a/r_Y1b)^0.5 ; *)
+r_Y1 := pow((r_Y1a/r_Y1b),0.5) ;
+
+(* Rung 12 *)
+(* r_Q_gas_1 := 4.47214*(10^-5)*r_Y1*r_Ao_mp/SQR(1-(r_Beta_mp^4))*SQR(r_DP_gas_PK/r_d_Gas) ; *)
+r_d_Gas := r_d_Gas_TP ;
+r_Q_gas_1 := 4.47214*pow(10.0,-5.0)*r_Y1*r_Ao_mp/sqrt(1.0-pow(r_Beta_mp,4.0))*sqrt(r_DP_gas_PK/r_d_Gas) ;
+
+(* Rung 13 *)
+if 0.0 <> r_Y1b then
+  (* r_Q_gas := 3.05119*(10^3)*r_C_B*r_Q_gas_1 ; *)
+  r_Q_gas := 3.05119*pow(10.0,3.0)*r_C_B*r_Q_gas_1 ;
+end_if ;
+if 0.0 = r_Y1b then
+  r_Q_gas := 0.0 ;
+end_if ;
+

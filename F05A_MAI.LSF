@@ -1,0 +1,68 @@
+#combinatory
+(* Rutina: f05a_MainProgram_GET_CONTROLLER_STATUS *)
+(* Tipo:   Funcion *)
+
+f05a_Mai := 0 ;
+
+(* Rung 0 *)
+(* Tiene NOP *)
+
+(* Rung 1 *)
+(* FALTA GSV(WallClockTime,?,LocalDateTime,ad_CLOCK[0]) *)
+(* ad_CLOCK[0] := fb_TIME_GET.Year ;   Win-Graf *)
+(* ad_CLOCK[1] := fb_TIME_GET.Month ;  Win-Graf *)
+(* ad_CLOCK[2] := fb_TIME_GET.Day ;    Win-Graf *)
+(* ad_CLOCK[0] := fb_TIME_GET.wDay ;   Win-Graf *)
+(* ad_CLOCK[3] := fb_TIME_GET.Hour ;   Win-Graf *)
+(* ad_CLOCK[4] := fb_TIME_GET.Minute ; Win-Graf *)
+(* ad_CLOCK[5] := fb_TIME_GET.Second ; Win-Graf *)
+fb_sysdat_r1( ) ;                   (* Lee la Fecha del PLC *)
+ad_CLOCK[0] := fb_sysdat_r1.yy_ ;   (* Year de la Fecha del PLC *)
+ad_CLOCK[1] := fb_sysdat_r1.mm_ ;   (* Mes de la Fecha del PLC *)
+ad_CLOCK[2] := fb_sysdat_r1.dd_ ;   (* Dia de la Fecha del PLC *)
+fb_systim_r1( ) ;                   (* Lee el Reloj del PLC *)
+ad_CLOCK[3] := fb_systim_r1.hh_ ;   (* Hora del Reloj del PLC *)
+ad_CLOCK[4] := fb_systim_r1.mm_ ;   (* Minutos del Reloj del PLC *)
+ad_CLOCK[5] := fb_systim_r1.ss_ ;   (* Segundos del Reloj del PLC *)
+
+ad_CLOCK_0 := ad_CLOCK[0] ;
+ad_CLOCK_1 := ad_CLOCK[1] ;
+ad_CLOCK_2 := ad_CLOCK[2] ;
+ad_CLOCK_3 := ad_CLOCK[3] ;
+ad_CLOCK_4 := ad_CLOCK[4] ;
+ad_CLOCK_5 := ad_CLOCK[5] ;
+
+(* Rung 2 *)
+(* FALTA GSV(ControllerDevice,?,Status,d_CONTROLLER_STATUS) *)
+if and_mask(d_CONTROLLER_STATUS, 12288)=4096 then
+  b_KEY_SWITCH_RUN := true ;
+else
+  b_KEY_SWITCH_RUN := false ;
+end_if ;
+if and_mask(d_CONTROLLER_STATUS, 12400)=12384 then
+  b_KEY_SWITCH_REM_RUN := true ;
+else
+  b_KEY_SWITCH_REM_RUN := false ;
+end_if ;
+
+(* Rung 3 *)
+if b_primer_scan or b_PB_DESHABILITA_PID then
+  b_DESHABILITA_PID := true ;
+  if b_DESHABILITA_PID then
+    b_PB_DESHABILITA_PID := false ;
+  end_if ;
+end_if ;
+if b_DESHABILITA_PID and b_PB_HABILITA_PID then
+  b_DESHABILITA_PID := false ;
+  b_PB_HABILITA_PID := false ;
+end_if ;
+
+(* Rung 4 *)
+(* FALTA GSV(FaultLog,?,MinorFaultBits,d_MINOR_FAULTS) *)
+
+(* Rung 5 *)
+(* FALTA GSV(Module,?,ForceStatus,d_FORCE_STATUS) *)
+
+(* Rung 6 *)
+(* Tiene RET *)
+

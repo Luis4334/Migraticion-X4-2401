@@ -1,0 +1,43 @@
+#combinatory
+(* Rutina: p09_Salidas *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+if b_P09_ejec_prog and not b_P09_ejec_prog_ant then
+(* t_P09_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+(* Salidas Discretas *)
+
+QX0_0 := b_Local_1_O_Data_0 ; (* NOT b_VLV_01 *)
+
+b_Local_1_O_Data_1 := false ; (*     b_VLV_02 *)
+b_Local_1_O_Data_2 := false ; (*     b_VLV_03 *)
+b_Local_1_O_Data_3 := false ; (* NOT b_VLV_02 *)
+b_Local_1_O_Data_4 := false ; (* NOT b_VLV_03 *)
+
+QX0_1 := b_Local_1_O_Data_5 ; (*     b_AUX_RELE *)
+
+(* Salidas Analogicas *)
+
+QD0_0 := ana(r_Local_2_O_Ch0Data) ; (* Valvula de Control de Nivel (Linea de Liquido) *)
+QD0_1 := ana(r_Local_2_O_Ch1Data) ; (* Valvula de Control de Nivel (Linea de Gas) *)
+
+(* Salidas ModBus *)
+(*
+r_MBS_ORINOCO_O1_Data_1 := 0.0 ;
+r_MBS_ORINOCO_O1_Data_3 := 0.0 ;
+*)
+
+
+
+(* C. Fin del Programa *)
+i_P09_duracion_mSeg := ANA(t_P09_duracion) ;
+t_P09_duracion := t#0s ;
+end_if ;
+

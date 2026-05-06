@@ -1,0 +1,32 @@
+#combinatory
+(* Rutina: f05c_MainProgram_Wedge_Laminar *)
+(* Tipo:   Funcion *)
+
+f05c_Mai := 0 ;
+
+(* Hoja 1 *)
+
+fb_SCL_FT_01(r_Local_2_I_Ch1Data,   r_SCL_FT_01_InRawMin, r_SCL_FT_01_InRawMax, r_SCL_FT_01_InEUMin, r_SCL_FT_01_InEUMax) ;
+fb_HLL_05_mp(fb_SCL_FT_01.r_Out,    r_HLL_05_mp_LowLimit, r_HLL_05_mp_HighLimit) ;
+r_PDT_01 := fb_HLL_05_mp.r_Out ;
+
+fb_SCL_FT_04(r_Local_2_I_Ch3Data,   r_SCL_FT_04_InRawMin, r_SCL_FT_04_InRawMax, r_SCL_FT_04_InEUMin, r_SCL_FT_04_InEUMax) ;
+fb_HLL_13_mp(fb_SCL_FT_04.r_Out,    r_HLL_13_mp_LowLimit, r_HLL_13_mp_HighLimit) ;
+r_PDT_03 := fb_HLL_13_mp.r_Out ;
+
+fb_SCL_FT_02(r_Local_4_I_Ch0Data,   r_SCL_FT_02_InRawMin, r_SCL_FT_02_InRawMax, r_SCL_FT_02_InEUMin, r_SCL_FT_02_InEUMax) ;
+fb_HLL_06_mp(fb_SCL_FT_02.r_Out,    r_HLL_06_mp_LowLimit, r_HLL_06_mp_HighLimit) ;
+r_PDT_02 := fb_HLL_06_mp.r_Out ;
+
+fb_SCL_PT(r_aaaaa,                  r_SCL_PT_InRawMin,    r_SCL_PT_InRawMax,    r_SCL_PT_InEUMin,    r_SCL_PT_InEUMax) ;
+fb_HLL_11_mp(fb_SCL_PT.r_Out,       r_HLL_11_mp_LowLimit, r_HLL_11_mp_HighLimit) ;
+
+fb_SCL_DP_01(r_Local_4_I_Ch1Data,   r_SCL_DP_01_InRawMin, r_SCL_DP_01_InRawMax, r_SCL_DP_01_InEUMin, r_SCL_DP_01_InEUMax) ;
+fb_HLL_12_mp(fb_SCL_DP_01.r_Out,    r_HLL_12_mp_LowLimit, r_HLL_12_mp_HighLimit) ;
+r_P_Oil  := fb_HLL_12_mp.r_Out ;
+
+fb_SCL_nivel_aux(r_nivel_aux_4_20mA,       r_SCL_nivel_aux_InRawMin,  r_SCL_nivel_aux_InRawMax,  r_SCL_nivel_aux_InEUMin,  r_SCL_nivel_aux_InEUMax) ;
+fb_HLL_nivel_aux(fb_SCL_nivel_aux.r_Out,   r_HLL_12_mp_LowLimit,      r_HLL_12_mp_HighLimit) ;
+r_DP_Simeflum  := fb_HLL_nivel_aux.r_Out ;
+r_nivel_aux    := r_DP_Simeflum ;
+

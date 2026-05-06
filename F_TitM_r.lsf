@@ -1,0 +1,10 @@
+#combinatory
+(* Rutina: F_TitM_r ---> Funcion_Titulo_Mensaje Entero *)
+(* Tipo:   Funcion *)
+
+F_TitM_r := 0 ;
+
+s_campo_desc := s_campo_desc_aux ;
+s_campo_dato := REAL2MSG(r_campo_dato_aux) ;
+d_vacio := F_TitMen (b_campo_final_aux) ;
+

@@ -1,0 +1,17 @@
+@WSLV1EDT
+ID2_4
+.
+r_nivel_aux_4_20mA
+r_nivel_aux
+.
+r_SCL_PT_InRawMin
+r_SCL_PT_InRawMax
+r_SCL_PT_InEUMin
+r_SCL_PT_InEUMax
+.
+fb_SCL_PT.r_Out
+.
+r_HLL_11_mp_LowLimit
+r_HLL_11_mp_HighLimit
+fb_HLL_11_mp.r_Out
+@END_WSLV1EDT

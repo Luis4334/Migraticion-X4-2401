@@ -1,0 +1,45 @@
+#combinatory
+(* Rutina: f03d_Densidad_Mezcla *)
+(* Tipo:   Funcion *)
+
+f03d_Den := 0 ;
+
+(* Rung 0 *)
+(* Tiene AFI *)
+(* r_d_m_PT := r_OC/100.0*r_d_Oil_PT+(r_WC/100.0*r_d_W_TP)+(r_GVoidF/100.0*(r_d_Gas_TP/1000.0)) ; *)
+
+(* Rung 1 *)
+r_d_m_PT := (100.0-r_WC)/100.0*r_d_Oil_PT+(r_WC/100.0*r_d_W_TP)+(r_GVoidF/100.0*(r_d_Gas_TP/1000.0)) ;
+
+(* Rung 2 *)
+r_d_m_PT_2 := r_d_m_PT * r_d_m_PT ;
+
+(* Rung 3 *)
+if not b_externa then
+  (* r_miu_W := 4.33-(0.07*r_T_Oil_F)+(4.73*(10^-4)*(r_T_Oil_F^2))-(1.415*(10^-6)*(r_T_Oil_F^3))+(1.56*(10^-9)*(r_T_Oil_F^4)) ; *)
+  r_miu_W := 4.33-(0.07*r_T_Oil_F)+(4.73*pow(10.0,-4.0)*pow(r_T_Oil_F,2.0))-(1.415*pow(10.0,-6.0)*pow(r_T_Oil_F,3.0))+(1.56*pow(10.0,-9.0)*pow(r_T_Oil_F,4.0)) ;
+end_if ;
+
+(* Rung 4 *)
+if b_externa then
+  (* r_miu_W := 0.0168*r_d_W_TP*1000*(r_T_W_C^-0.88) ; *)
+  r_miu_W := 0.0168*r_d_W_TP*1000.0*pow(r_T_W_C,-0.88) ;
+end_if ;
+
+(* Rung 5 *)
+(* r_K3_PTOI := r_K1_PTOI*r_miu_Oil/r_miu_W*(2.718282^(r_K2_PTOI*r_PTOI_ds)) ; *)
+r_K3_PTOI := r_K1_PTOI*r_miu_Oil/r_miu_W*pow(2.718282,(r_K2_PTOI*r_PTOI_ds)) ;
+
+(* Rung 6 *)
+if r_WC <= r_PTOI_ds then
+  (* r_miu_Mezcla := r_miu_Oil*r_K1_PTOI*(2.718282^(r_K2_PTOI*r_WC)) ; *)
+  r_miu_Mezcla := r_miu_Oil*r_K1_PTOI*pow(2.718282,(r_K2_PTOI*r_WC)) ;
+end_if ;
+
+(* Rung 7 *)
+if r_WC > r_PTOI_ds then
+  (* r_miu_Mezcla := r_miu_W*r_K3_PTOI*(2.718282^(r_K4_PTOI*(r_PTOI_ds-r_WC))) ; *)
+  r_miu_Mezcla := r_miu_W*r_K3_PTOI*pow(2.718282,(r_K4_PTOI*(r_PTOI_ds-r_WC))) ;
+end_if ;
+
+

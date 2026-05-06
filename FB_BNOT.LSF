@@ -1,0 +1,6 @@
+#combinatory
+(* Rutina: fb_BNOT *)
+(* Tipo:   Bloque de Funcion *)
+
+b_Out := not b_In ;
+

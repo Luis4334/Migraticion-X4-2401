@@ -1,0 +1,36 @@
+#combinatory
+(* Rutina: Str_EscB ---> String Escribir B *)
+(* Tipo:   Funcion *)
+
+Str_EscB := 0 ;
+
+case i_indice of
+  01: x_Pba_Act_s_Inyeccion_Dil := s_valor ;
+  02: x_Pba_Act_s_Metodo        := s_valor ;
+  03: x_Pba_Act_s_Pozo          := s_valor ;
+  04: x_Pba_Act_s_RPM           := s_valor ;
+  05: x_Pba_Act_s_Tiempo_Pba    := s_valor ;
+  06: s_get_ver1_os             := s_valor ;
+  07: s_get_ver1_dr             := s_valor ;
+  08: s_combo_box_1_linea_01    := s_valor ;
+  09: s_combo_box_2_linea_01    := s_valor ;
+  10: s_combo_box_1_linea_02    := s_valor ;
+  11: s_combo_box_2_linea_02    := s_valor ;
+  12: s_combo_box_1_linea_03    := s_valor ;
+  13: s_combo_box_2_linea_03    := s_valor ;
+  14: s_combo_box_1_linea_04    := s_valor ;
+  15: s_combo_box_2_linea_04    := s_valor ;
+  16: s_combo_box_1_linea_05    := s_valor ;
+  17: s_combo_box_2_linea_05    := s_valor ;
+  18: s_combo_box_1_linea_06    := s_valor ;
+  19: s_combo_box_2_linea_06    := s_valor ;
+  20: s_combo_box_1_linea_07    := s_valor ;
+  21: s_combo_box_2_linea_07    := s_valor ;
+  22: s_combo_box_1_linea_08    := s_valor ;
+  23: s_combo_box_2_linea_08    := s_valor ;
+  24: s_combo_box_1_linea_09    := s_valor ;
+  25: s_combo_box_2_linea_09    := s_valor ;
+  26: s_combo_box_1_linea_10    := s_valor ;
+  27: s_combo_box_2_linea_10    := s_valor ;
+end_case ;
+

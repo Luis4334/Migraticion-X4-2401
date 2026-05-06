@@ -1,0 +1,6 @@
+#combinatory
+(* Rutina: fb_SCL *)
+(* Tipo:   Bloque de Funcion *)
+
+r_Out := (r_InEUMax - r_InEUMin) * (r_In - r_InRawMin) / (r_InRawMax - r_InRawMin) + r_InEUMin ;
+

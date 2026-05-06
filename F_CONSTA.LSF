@@ -1,0 +1,243 @@
+#combinatory
+(* Rutina: F_Consta ---> Constantes *)
+(* Tipo:   Funcion *)
+
+F_Consta := 0 ;
+
+
+
+(* 01. Constantes Generales *)
+
+  d_CONTROLLER_STATUS            := 12640 ;
+  d_LSI_PROTECCION               := -1071649436 ;
+  d_VOX_ANALIZER                 := -1071649436 ;
+
+  r_AK_W                         := 0.0 ;
+  r_d_W_ref                      := 0.9990121 ;
+  r_DP_Simeflum                  := 0.0 ;
+  r_K1_PTOI                      := 1.0 ;
+  r_K2_PTOI                      := 0.02 ;
+  r_K4_PTOI                      := 0.08 ;
+  r_MAX_MIN_TRANSBAJA            := 10.0 ;
+  r_pi                           := 3.141592654 ;
+  r_PTOI_ds                      := 30.0 ;
+  r_SG_Gas                       := 0.86 ;
+  r_T_Dil_C                      := 32.0 ;
+  r_t1                           := 30.0 ;
+  r_t2                           := 40.0 ;
+  r_v1                           := 100.0 ;
+  r_v2                           := 70.0 ;
+  r_Vol_Crudo_neto               := 0.007308367 ;
+  r_Vol_Dil                      := 0.00620857 ;
+  r_Vol_m_Total                  := 0.0 ;
+
+  as_Codigo_pozo_01              := '-' ;
+  as_Fecha_Fin_Prueba_0          := '/' ;
+  as_Fecha_Inicio_Prueba_0       := '/' ;
+  as_Hora_Inicio_Prueba_0        := ':' ;
+
+  s_ok                           := 'OK' ;
+
+  s_archivo_ruta                 := '\Micro_SD\Logger\' ;
+  s_archivo_ext                  := '.csv' ;
+
+  s_pba_pozo_ruta                := '\Micro_SD\Pba_Pozo\' ;
+  s_pba_pozo_ext                 := '.txt' ;
+
+  s_list_combo_box_ruta          := '\Micro_SD\List_C_B\' ;
+
+  b_habilitar_Loggers_Individual := true ;
+
+
+
+(* 02. Constantes de Tiempo de Retardo de Alarmas *)
+
+  r_ALARM_DP_01_TIME      := 2.0 ;
+  r_ALARM_FT_01_TIME      := 2.0 ;
+  r_ALARM_FT_02_TIME      := 2.0 ;
+  r_ALARM_FT_03_TIME      := 2.0 ;
+  r_ALARM_FT_04_TIME      := 2.0 ;
+  r_ALARM_FT_05_TIME      := 2.0 ;
+  r_ALARM_GVF_TIME        := 2.0 ;
+  r_ALARM_LIT_TIME        := 2.0 ;
+  r_ALARM_PT_01_TIME      := 2.0 ;
+  r_ALARM_PT_02_TIME      := 2.0 ;
+  r_ALARM_TIT_01_TIME     := 2.0 ;
+  r_ALARM_TIT_02_TIME     := 2.0 ;
+  r_ALARM_VIT_TIME        := 2.0 ;
+  r_ALARM_WC_TIME         := 2.0 ;
+
+
+
+(* 03. Constantes de Escalamientos *)
+
+  (* Slot 0 *)
+
+  (* LCV *)
+  (* Slot 0, AO-00, QD0_0, b_Local_2_O_Ch0Data *)
+  r_SCL_LCV_03_InRawMin := 0.0 ;
+  r_SCL_LCV_03_InRawMax := 100.0 ;
+  r_SCL_LCV_03_InEUMin  := 32767.0 ;
+  r_SCL_LCV_03_InEUMax  := 6553.0 ;
+
+  (* PCV *)
+  (* Slot 0, AO-01, QD0_1, b_Local_2_O_Ch1Data *)
+  r_SCL_PCV_03_InRawMin := 0.0 ;
+  r_SCL_PCV_03_InRawMax := 100.0 ;
+  r_SCL_PCV_03_InEUMin  := 6553.0 ;
+  r_SCL_PCV_03_InEUMax  := 32767.0 ;
+
+  (* Varios *)
+
+(*r_SCL_PIT_B_InRawMin := 0.0 ;   Es una Variable Interna *)
+(*r_SCL_PIT_B_InRawMax := 360.0 ; Es una Variable Interna *)
+  r_SCL_PIT_B_InEUMin  := 6553.0 ;
+  r_SCL_PIT_B_InEUMax  := 32767.0 ;
+
+(*r_SCL_TIT_B_InRawMin := 0.0 ;   Es una Variable Interna *)
+(*r_SCL_TIT_B_InRawMax := 100.0 ; Es una Variable Interna *)
+  r_SCL_TIT_B_InEUMin  := 6553.0 ;
+  r_SCL_TIT_B_InEUMax  := 32767.0 ;
+
+  r_SCL_GVF_InRawMin := 6553.0 ;
+  r_SCL_GVF_InRawMax := 32767.0 ;
+  r_SCL_GVF_InEUMin  := 0.0 ;
+  r_SCL_GVF_InEUMax  := 100.0 ;
+
+  r_SCL_PIT_B_01_InRawMin := 0.0 ;
+  r_SCL_PIT_B_01_InRawMax := 360.0 ;
+  r_SCL_PIT_B_01_InEUMin  := 6553.0 ;
+  r_SCL_PIT_B_01_InEUMax  := 32767.0 ;
+
+  r_SCL_VIT_InRawMin := 6553.0 ;
+  r_SCL_VIT_InRawMax := 32767.0 ;
+  r_SCL_VIT_InEUMin  := 50.0 ;
+  r_SCL_VIT_InEUMax  := 25000.0 ;
+
+  r_SCL_VORTEX_P_InRawMin := 6553.0 ;
+  r_SCL_VORTEX_P_InRawMax := 32767.0 ;
+  r_SCL_VORTEX_P_InEUMin  := 0.0 ;
+  r_SCL_VORTEX_P_InEUMax  := 360.0 ;
+
+
+
+(* 04. Constantes de Limitadores HLL *)
+
+  r_HLL_01_cd_LowLimit  := 0.0 ;
+  r_HLL_01_cd_HighLimit := 32767.0 ;
+
+  r_HLL_02_cd_LowLimit  := 0.0 ;
+  r_HLL_02_cd_HighLimit := 32767.0 ;
+
+  r_HLL_03_cd_LowLimit  := 0.0 ;
+  r_HLL_03_cd_HighLimit := 32767.0 ;
+
+  r_HLL_06_cd_LowLimit  := 0.0 ;
+  r_HLL_06_cd_HighLimit := 32767.0 ;
+
+  r_HLL_07_cd_LowLimit  := 0.0 ;
+  r_HLL_07_cd_HighLimit := 32767.0 ;
+
+  r_HLL_08_cd_LowLimit  := 0.0 ;
+  r_HLL_08_cd_HighLimit := 32767.0 ;
+
+  r_HLL_11_cd_LowLimit  := 0.0 ;
+  r_HLL_11_cd_HighLimit := 32767.0 ;
+
+  r_HLL_12_cd_LowLimit  := 0.0 ;
+  r_HLL_12_cd_HighLimit := 10000000.0 ;
+
+  r_HLL_13_cd_LowLimit  := 0.0 ;
+  r_HLL_13_cd_HighLimit := 32767.0 ;
+
+  r_HLL_14_cd_LowLimit  := 0.0 ;
+  r_HLL_14_cd_HighLimit := 10000000.0 ;
+
+  r_HLL_15_cd_LowLimit  := 0.0 ;
+  r_HLL_15_cd_HighLimit := 32767.0 ;
+
+  r_HLL_16_cd_LowLimit  := 0.0 ;
+  r_HLL_16_cd_HighLimit := 32767.0 ;
+
+  r_HLL_17_cd_LowLimit  := 0.0 ;
+  r_HLL_17_cd_HighLimit := 10000000.0 ;
+
+  r_HLL_18_cd_LowLimit  := 0.0 ;
+  r_HLL_18_cd_HighLimit := 10000000.0 ;
+
+  r_HLL_19_cd_LowLimit  := 0.0 ;
+  r_HLL_19_cd_HighLimit := 32767.0 ;
+
+  r_HLL_20_cd_LowLimit  := 0.0 ;
+  r_HLL_20_cd_HighLimit := 32767.0 ;
+
+  r_HLL_25_cd_LowLimit  := 0.0 ;
+  r_HLL_25_cd_HighLimit := 10000000.0 ;
+
+  r_HLL_26_cd_LowLimit  := 0.0 ;
+  r_HLL_26_cd_HighLimit := 50.0 ;
+
+  r_HLL_27_cd_LowLimit  := 0.0 ;
+  r_HLL_27_cd_HighLimit := 10000000.0 ;
+
+  r_HLL_28_cd_LowLimit  := 0.0 ;
+  r_HLL_28_cd_HighLimit := 500.0 ;
+
+  r_HLL_01_mp_LowLimit  := 0.1 ;
+(*r_HLL_01_mp_HighLimit := 25000.0 ;   Es una Variable Interna *)
+
+  r_HLL_02_mp_LowLimit  := 0.0 ;
+(*r_HLL_02_mp_HighLimit := 100.0 ;     Es una Variable Interna *)
+
+  r_HLL_03_mp_LowLimit  := 0.0 ;
+(*r_HLL_03_mp_HighLimit := 100.0 ;     Es una Variable Interna *)
+
+(*r_HLL_04_mp_LowLimit  := 0.0 ;       Es una Variable Interna *)
+(*r_HLL_04_mp_HighLimit := 100.0 ;     Es una Variable Interna *)
+
+  r_HLL_05_mp_LowLimit  := 0.0 ;
+(*r_HLL_05_mp_HighLimit := 1000.0 ;    Es una Variable Interna *)
+
+  r_HLL_06_mp_LowLimit  := 0.0 ;
+(*r_HLL_06_mp_HighLimit := 250.0 ;     Es una Variable Interna *)
+
+  r_HLL_07_mp_LowLimit  := 0.0 ;
+(*r_HLL_07_mp_HighLimit := 100.0 ;     Es una Variable Interna *)
+
+  r_HLL_09_mp_LowLimit  := 0.0 ;
+(*r_HLL_09_mp_HighLimit := 360.0 ;     Es una Variable Interna *)
+
+  r_HLL_10_mp_LowLimit  := 0.0 ;
+(*r_HLL_10_mp_HighLimit := 100.0 ;     Es una Variable Interna *)
+
+  r_HLL_11_mp_LowLimit  := 0.0 ;
+(*r_HLL_11_mp_HighLimit := 600.0 ;     Es una Variable Interna *)
+
+  r_HLL_12_mp_LowLimit  := 0.0 ;
+(*r_HLL_12_mp_HighLimit := 600.0 ;     Es una Variable Interna *)
+
+  r_HLL_13_mp_LowLimit  := 0.0 ;
+(*r_HLL_13_mp_HighLimit := 20.0 ;      Es una Variable Interna *)
+
+  r_HLL_15_mp_LowLimit  := 0.0 ;
+  r_HLL_15_mp_HighLimit := 10000.0 ;
+
+  r_HLL_16_mp_LowLimit  := 0.0 ;
+(*r_HLL_16_mp_HighLimit := 250.0 ;     Es una Variable Interna *)
+
+  r_HLL_17_mp_LowLimit  := 0.0 ;
+(*r_HLL_17_mp_HighLimit := 100.0 ;     Es una Variable Interna *)
+
+  r_HLL_18_mp_LowLimit  := 0.0 ;
+  r_HLL_18_mp_HighLimit := 1000.0 ;
+
+
+
+(* 05. Constantes de Lazos de Control PID *)
+
+  r_LEVEL_PID_03_CVOverride := 50.0 ;
+  t_LEVEL_PID_03_TS         := t#1s ; (* Reservado para una version siguiente *)
+
+  r_PRESS_PID_03_CVOverride := 50.0 ;
+  t_PRESS_PID_03_TS         := t#1s ; (* Reservado para una version siguiente *)
+

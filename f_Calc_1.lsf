@@ -1,0 +1,45 @@
+#combinatory
+(* Rutina: f_Calc_1 ---> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_Calc_1 := 0 ;
+
+(* Calculo 1 *)
+
+(* 1. Datos que pueden Variar *)
+
+if b_probar_mejoras then
+
+end_if ;
+
+(* 2. Constantes *)
+
+r_Calculo1_F18 := 463.0 ;
+
+r_Calculo1_G20 := 499.0 ;
+
+r_Calculo1_F19 := 463.0*2781.0/30000.0 ;
+
+(* 3. Formulas*)
+
+r_Calculo1_C8  := (((((((0.0-r_Calculo1_C12)/(0.0-r_Data1_C42))*(r_Data1_C38-r_Data1_C40))))-r_Data1_C38)*-1.0)*(r_Data1_C28/100.0) ;
+
+r_Calculo1_C9  := r_Data1_C23*r_Calculo1_C14/30000.0 ;
+
+r_Calculo1_C10 := (r_Calculo1_C11-((r_Data1_C32)/(r_Data1_C36*0.0897)))+r_Data1_C23+15.3 ;
+
+r_Calculo1_C11 := r_Data1_C22+(r_Data1_C10*r_Data1_F23)+r_Data1_C25 ;
+
+r_Calculo1_C12 := r_Calculo1_C11-r_Calculo1_C10 ;
+
+r_Calculo1_C13 := (r_Calculo1_C10-r_Data1_C23-15.3)/r_Data1_F23 ;
+
+r_Calculo1_C14 := r_Data1_C9-r_Calculo1_C13 ;
+
+r_Calculo1_E9  := r_Calculo1_C8+r_Calculo1_C9 ;
+
+r_Calculo1_F9  := r_Calculo1_C13*0.433 ;
+
+r_Calculo1_F10 := r_Calculo1_F9+r_Calculo1_E9 ;
+
+r_Calculo1_F20 := r_Calculo1_F19+r_Calculo1_F18 ;

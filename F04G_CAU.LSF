@@ -1,0 +1,212 @@
+#combinatory
+(* Rutina: f04g_Caudal_Volumen *)
+(* Tipo:   Funcion *)
+
+f04g_Cau := 0 ;
+
+(* Rung 0 *)
+r_Q_Dil_linea := 0.0 ;
+r_Q_Crudo_neto := 0.0 ;
+
+(* Rung 1 *)
+if b_Prueba_en_Progreso and (b_condicion_wedge or b_condicion_laminar) then
+  r_Vol_Liquido := r_Q_Liquido / 86400.0 ;
+  r_Vol_Liquido_Total := r_Vol_Liquido + r_Vol_Liquido_Total ;
+  r_Vol_Crudo := r_Q_Crudo / 86400.0 ;
+  r_Vol_Crudo_Total := r_Vol_Crudo + r_Vol_Crudo_Total ;
+  r_Vol_W := r_Q_W / 86400.0 ;
+  r_Vol_W_Total := r_Vol_W + r_Vol_W_Total ;
+  r_Vol_gat := r_Q_gat / 86400.0 ;
+  r_Vol_gat_Total := r_Vol_gat + r_Vol_gat_Total ;
+  r_Vol_gas := r_Q_gas_T / 86400.0 ;
+  r_Vol_gas_Total := r_Vol_gas + r_Vol_gas_Total ;
+  (* Tiene AFI *)
+  (* r_Vol_Crudo_neto := r_Q_Crudo_neto / 86400.0 ; *)
+  (* r_Vol_Crudo_Total_neto := r_Vol_Crudo_neto + r_Vol_Crudo_Total_neto ; *)
+  (* r_Vol_Dil := r_Q_Dil_linea / 86400.0 ; *)
+  (* r_Vol_Dil_Total := r_Vol_Dil + r_Vol_Dil_Total ; *)
+end_if ;
+
+(* Rung 2 *)
+if b_Prueba_en_Progreso and not b_condicion_wedge and not b_condicion_laminar then
+  r_Vol_Liquido_Total := r_VOL_LIQUIDO_AUX + r_Vol_Liquido_Total ;
+  r_Vol_Crudo_Total := r_VOL_CRUDO_AUX + r_Vol_Crudo_Total ;
+  r_Vol_W_Total := r_VOL_W_AUX + r_Vol_W_Total ;
+  r_Vol_gat_Total := r_VOL_GAT_AUX + r_Vol_gat_Total ;
+  r_Vol_gas_Total := r_VOL_GAS_AUX + r_Vol_gas_Total ;
+  (* Tiene AFI *)
+  (* r_Vol_Crudo_Total_neto := r_VOL_CRUDO_NETO_AUX + r_Vol_Crudo_Total_neto ; *)
+  (* r_Vol_Dil_Total := r_VOL_DIL_AUX + r_Vol_Dil_Total ; *)
+end_if ;
+
+(* Rung 3 *)
+if b_Prueba_en_Progreso and (b_condicion_laminar or b_condicion_wedge) then
+  r_VOL_LIQUIDO_AUX := r_Vol_Liquido ;
+  r_VOL_CRUDO_AUX := r_Vol_Crudo ;
+  r_VOL_W_AUX := r_Vol_W ;
+  r_VOL_GAT_AUX := r_Vol_gat ;
+  r_VOL_GAS_AUX := r_Vol_gas ;
+  r_VOL_CRUDO_NETO_AUX := r_Vol_Crudo_neto ;
+  r_VOL_DIL_AUX := r_Vol_Dil ;
+end_if ;
+
+(* Rung 4 *)
+if not b_Prueba_en_Progreso and not b_PULSO_2 then
+  r_VOL_LIQUIDO_AUX := 0.0 ;
+  r_VOL_CRUDO_AUX := 0.0 ;
+  r_VOL_W_AUX := 0.0 ;
+  r_VOL_GAT_AUX := 0.0 ;
+  r_VOL_GAS_AUX := 0.0 ;
+  r_VOL_CRUDO_NETO_AUX := 0.0 ;
+  r_VOL_DIL_AUX := 0.0 ;
+end_if ;
+b_PULSO_2 := not b_Prueba_en_Progreso ; (* ONS *)
+
+(* Rung 5 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso then
+  r_Vol_Liquido_Total := 0.0 ;
+  r_Vol_Crudo_Total := 0.0 ;
+  r_Vol_Crudo_Total_neto := 0.0 ;
+  r_Vol_W_Total := 0.0 ;
+  r_Vol_Dil_Total := 0.0 ;
+  r_Vol_gat_Total := 0.0 ;
+  r_Vol_gas_Total := 0.0 ;
+end_if ;
+
+(* Rung 6 *)
+if b_Prueba_en_Progreso and (ad_TIEMPO_prueba[7] > 0) then
+  r_Q_Crudo_Estimado := r_Vol_Crudo_Total/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Q_W_Estimado := r_Vol_W_Total/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Qb_Liquido_Estimado := r_Vol_Liquido_Total/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Q_gat_Estimado := r_Vol_gat_Total/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Q_gas_Estimado := r_Vol_gas_Total/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  (* Tiene AFI *)
+  (* r_Q_Crudo_Neto_Estimado := r_Vol_Crudo_Total_neto/real(ad_TIEMPO_prueba[7])*86400.0 ; *)
+  (* r_Qb_Dil_Estimado := r_Vol_Dil_Total/real(ad_TIEMPO_prueba[7])*86400.0 ; *)
+end_if ;
+
+(* Rung 7 *)
+if b_Prueba_en_Progreso and (b_condicion_laminar or b_condicion_wedge) then
+  r_Vol_Liquido_sc := r_Qb_Liquido_sc / 86400.0 ;
+  r_Vol_Liquido_Total_sc := r_Vol_Liquido_sc + r_Vol_Liquido_Total_sc ;
+  r_Vol_Crudo_sc := r_Q_Crudo_sc / 86400.0 ;
+  r_Vol_Crudo_Total_sc := r_Vol_Crudo_sc + r_Vol_Crudo_Total_sc ;
+  r_Vol_W_sc := r_Q_W_sc / 86400.0 ;
+  r_Vol_W_Total_sc := r_Vol_W_sc + r_Vol_W_Total_sc ;
+  r_Vol_m_sc := r_Qb_Liquido_sc / 86400.0 ;
+  r_Vol_m_Total_sc := r_Vol_m_sc + r_Vol_m_Total_sc ;
+  r_Vol_gat_sc := r_Q_gat_sc / 86400.0 ;
+  r_Vol_gat_Total_sc := r_Vol_gat_sc + r_Vol_gat_Total_sc ;
+  r_Vol_gas_sc := r_Q_gas_T_sc / 86400.0 ;
+  r_Vol_gas_Total_sc := r_Vol_gas_sc + r_Vol_gas_Total_sc ;
+  (* Tiene AFI *)
+  (* r_Vol_Crudo_neto_sc := r_Q_Crudo_sc_neto / 86400.0 ; *)
+  (* r_Vol_Crudo_Total_neto_sc := r_Vol_Crudo_neto_sc + r_Vol_Crudo_Total_neto_sc ; *)
+  (* r_Vol_Dil_sc := r_Q_Dil_sc / 86400.0 ; *)
+  (* r_Vol_Dil_Total_sc := r_Vol_Dil_sc + r_Vol_Dil_Total_sc ; *)
+end_if ;
+
+(* Rung 8 *)
+if b_Prueba_en_Progreso and (b_condicion_wedge or b_condicion_laminar) then
+  r_Vol_Liquido_sc_AUX := r_Vol_Liquido_sc ;
+  r_Vol_Crudo_sc_AUX := r_Vol_Crudo_sc ;
+  r_Vol_W_sc_AUX := r_Vol_W_sc ;
+  r_Vol_m_sc_AUX := r_Vol_m_sc ;
+  r_Vol_gat_sc_AUX := r_Vol_gat_sc ;
+  r_Vol_gas_sc_AUX := r_Vol_gas_sc ;
+end_if ;
+
+(* Rung 9 *)
+if b_Prueba_en_Progreso and not b_condicion_laminar and not b_condicion_wedge then
+  r_Vol_Liquido_Total_sc := r_Vol_Liquido_sc_AUX + r_Vol_Liquido_Total_sc ;
+  r_Vol_Crudo_Total_sc := r_Vol_Crudo_sc_AUX + r_Vol_Crudo_Total_sc ;
+  r_Vol_W_Total_sc := r_Vol_W_sc_AUX + r_Vol_W_Total_sc ;
+  r_Vol_m_Total_sc := r_Vol_m_sc_AUX + r_Vol_m_Total_sc ;
+  r_Vol_gat_Total_sc := r_Vol_gat_sc_AUX + r_Vol_gat_Total_sc ;
+  r_Vol_gas_Total_sc := r_Vol_gas_sc_AUX + r_Vol_gas_Total_sc ;
+end_if ;
+
+(* Rung 10 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso then
+  r_Vol_Crudo_Total_sc := 0.0 ;
+  r_Vol_Liquido_Total_sc := 0.0 ;
+  r_Vol_Crudo_Total_neto_sc := 0.0 ;
+  r_Vol_W_Total_sc := 0.0 ;
+  r_Vol_m_Total_sc := 0.0 ;
+  r_Vol_Dil_Total_sc := 0.0 ;
+  r_Vol_gat_Total_sc := 0.0 ;
+  r_Vol_gas_Total_sc := 0.0 ;
+end_if ;
+
+(* Rung 11 *)
+if not b_Prueba_en_Progreso and not b_Parada_en_Progreso then
+  r_Vol_Crudo_sc_AUX := 0.0 ;
+  r_Vol_Liquido_sc_AUX := 0.0 ;
+  r_Vol_W_sc_AUX := 0.0 ;
+  r_Vol_m_sc_AUX := 0.0 ;
+  r_Vol_gat_sc_AUX := 0.0 ;
+  r_Vol_gas_sc_AUX := 0.0 ;
+end_if ;
+
+(* Rung 12 *)
+if b_Prueba_en_Progreso and (ad_TIEMPO_prueba[7] > 0) then
+  r_Q_Crudo_sc_Estimado := r_Vol_Crudo_Total_sc/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Q_W_sc_Estimado := r_Vol_W_Total_sc/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Qb_Liquido_sc_Estimado := r_Vol_Liquido_Total_sc/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Q_gat_sc_Estimado := r_Vol_gat_Total_sc/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  r_Q_gas_sc_Estimado := r_Vol_gas_Total_sc/real(ad_TIEMPO_prueba[7])*86400.0 ;
+  (* Tiene AFI *)
+  (* r_Q_Crudo_Neto_Estimado_sc := r_Vol_Crudo_Total_neto_sc/real(ad_TIEMPO_prueba[7])*86400.0 ; *)
+  (* r_Qb_Dil_Estimado_sc := r_Vol_Dil_Total_sc/real(ad_TIEMPO_prueba[7])*86400.0 ; *)
+end_if ;
+
+(* Rung Nuevo 13/Oct/2023 *)
+if b_Prueba_en_Progreso then
+  r_Q_Crudo_Sumatoria       := r_Q_Crudo_sc_Estimado + r_Q_W_sc_Estimado ;
+  r_Q_gas_sc_Estimado_x_mil := r_Q_gas_sc_Estimado   * 1000.0 ;
+end_if ;
+
+(* Rung 13 *)
+if b_Prueba_en_Progreso then
+  if r_Q_Crudo_Sumatoria <> 0.0 then
+    r_GOR := r_Q_gas_sc_Estimado_x_mil / r_Q_Crudo_Sumatoria ;
+  end_if ;
+end_if ;
+
+(* Rung 14 *)
+if b_Prueba_en_Progreso then
+  if r_Q_Crudo_sc_Estimado <> 0.0 then
+    r_GOR_Neto := r_Q_gas_sc_Estimado_x_mil / (r_Q_Crudo_sc_Estimado - r_caudal_dil_BM) ;
+  end_if ;
+end_if ;
+
+(* Rung 15 *)
+if r_Bo <> 0.0 then
+  if ((r_WC*r_CW_TP+(100.0-r_WC-r_GVoidF))*(r_Coil/r_Bo)) <> 0.0 then
+    r_WC_sc := r_WC*r_CW_TP*100.0/((r_WC*r_CW_TP+(100.0-r_WC-r_GVoidF))*(r_Coil/r_Bo)) ;
+  end_if ;
+end_if ;
+
+(* Rung 16 *)
+if b_Prueba_en_Progreso and (r_Vol_Crudo > 0.0) then
+  r_WC_neto := r_Vol_W/r_Vol_Liquido*100.0 ;
+end_if ;
+
+(* Rung 17 *)
+if not b_Prueba_en_Progreso then
+  r_WC_neto := r_WC ;
+end_if ;
+
+(* Rung 18 *)
+if b_Prueba_en_Progreso then
+  r_V_mezcla := r_Q_gas_sc_Estimado_x_mil/5.614+r_Q_W_sc_Estimado+r_Q_Crudo_sc_Estimado ;
+end_if ;
+
+(* Rung 19 *)
+if b_Prueba_en_Progreso then
+  if r_V_mezcla <> 0.0 then
+    r_GVF := r_Q_gas_sc_Estimado_x_mil*100.0/5.614/r_V_mezcla ;
+  end_if ;
+end_if ;
+
+

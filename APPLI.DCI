@@ -1,0 +1,15 @@
+[DclTabs]
+TbDebugTmrATB=78
+TbDebugAnaNAM=345
+TbEditAnaNAM=225
+TbDebugFblNAM=231
+TbEditMsgVAL=392
+TbDebugMsgNAM=242
+TbDebugBooNAM=248
+TbEditMsgNAM=218
+TbEditBooNAM=252
+TbEditFblNAM=237
+TbDebugTmrNAM=179
+[LvTabs]
+Value=520
+Name=157

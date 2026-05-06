@@ -1,0 +1,59 @@
+#combinatory
+(* Rutina: f06b_Prueba_Data *)
+(* Tipo:   Funcion *)
+
+f06b_Pru := 0 ;
+
+(* Rung 0 *)
+if b_Prueba_en_Progreso then
+  x_Data_Cruda_r_Prueba_DP_SIME := r_DP_Simeflum ;
+  x_Data_Cruda_i_Actual_Prueba  := i_Numero_Prueba ;
+  x_Data_Cruda_r_Viscosidad     := r_v_oil_medida ;
+  x_Data_Cruda_r_Corte_Agua     := r_WC ;
+  x_Data_Cruda_r_Fraccion_Gas   := r_GVoidF ;
+  x_Data_Cruda_r_Nivel          := r_LIT_001 ;
+  x_Data_Cruda_r_Laminar        := r_DP_L ;
+  x_Data_Cruda_r_Wedge          := r_DP_W ;
+  x_Data_Cruda_i_Tipo_Medidor   := i_Tipo_medidor ;
+  x_Data_Cruda_r_Temp_Liquido   := r_T_Oil_C ;
+  x_Data_Cruda_r_Flujo_Gas      := r_Q_gas ;
+  x_Data_Cruda_r_Presion_Gas    := r_P_Gas ;
+  x_Data_Cruda_r_Temp_Gas       := r_T_Gas ;
+end_if ;
+
+(* Rung 1 *)
+if b_Prueba_en_Progreso then
+  x_Data_Cruda_r_Q_Liquido      := r_Q_Liquido ;
+  x_Data_Cruda_r_Q_Crudo        := r_Q_Crudo ;
+  x_Data_Cruda_r_Q_Crudo_neto   := r_Q_Crudo_neto ;
+  x_Data_Cruda_r_Q_Dil          := r_Q_Dil_linea ;
+  x_Data_Cruda_r_Q_Agua         := r_Q_W ;
+  x_Data_Cruda_r_Q_GAP          := r_Q_gat ;
+  x_Data_Cruda_r_Q_Gas          := r_Q_gas_STD ;
+end_if ;
+
+(* Rung 2 *)
+if not b_Prueba_en_Progreso then
+  x_Data_Cruda_r_Prueba_DP_SIME := 0.0 ;
+  x_Data_Cruda_r_Viscosidad     := 0.0 ;
+  x_Data_Cruda_r_Corte_Agua     := 0.0 ;
+  x_Data_Cruda_r_Fraccion_Gas   := 0.0 ;
+  x_Data_Cruda_r_Nivel          := 0.0 ;
+  x_Data_Cruda_r_Laminar        := 0.0 ;
+  x_Data_Cruda_r_Wedge          := 0.0 ;
+  x_Data_Cruda_i_Tipo_Medidor   := 0 ;
+  x_Data_Cruda_r_Temp_Liquido   := 0.0 ;
+  x_Data_Cruda_r_Flujo_Gas      := 0.0 ;
+  x_Data_Cruda_r_Presion_Gas    := 0.0 ;
+  x_Data_Cruda_r_Q_Liquido      := 0.0 ;
+  x_Data_Cruda_r_Q_Crudo        := 0.0 ;
+  x_Data_Cruda_r_Q_Crudo_neto   := 0.0 ;
+  x_Data_Cruda_r_Q_Dil          := 0.0 ;
+  x_Data_Cruda_r_Q_Agua         := 0.0 ;
+  x_Data_Cruda_r_Q_GAP          := 0.0 ;
+  x_Data_Cruda_r_Q_Gas          := 0.0 ;
+end_if ;
+
+(* Rung 3 *)
+(* Tiene RET *)
+

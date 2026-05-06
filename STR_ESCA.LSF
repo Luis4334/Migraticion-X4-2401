@@ -1,0 +1,30 @@
+#combinatory
+(* Rutina: Str_EscA ---> String Escribir A *)
+(* Tipo:   Funcion *)
+
+Str_EscA := 0 ;
+
+case i_indice of
+  01: s_aaaaa                    := s_valor ;
+  02: as_Codigo_pozo_03          := s_valor ;
+  03: as_Codigo_pozo_06          := s_valor ;
+  04: as_Codigo_pozo_08          := s_valor ;
+  05: as_Codigo_pozo_16          := s_valor ;
+  06: as_Codigo_pozo_17          := s_valor ;
+  07: as_Codigo_pozo_18          := s_valor ;
+  08: as_Codigo_pozo_19          := s_valor ;
+  09: x_Hist_Pba_s_Codigo        := s_valor ;
+  10: x_Hist_Pba_s_Fecha_Fin     := s_valor ;
+  11: x_Hist_Pba_s_Fecha_Inicio  := s_valor ;
+  12: x_Hist_Pba_s_Hora_Inicio   := s_valor ;
+  13: x_Hist_Pba_s_Inyeccion_Dil := s_valor ;
+  14: x_Hist_Pba_s_Metodo        := s_valor ;
+  15: x_Hist_Pba_s_Pozo          := s_valor ;
+  16: x_Hist_Pba_s_RPM           := s_valor ;
+  17: x_Hist_Pba_s_Tiempo_Pba    := s_valor ;
+  18: x_Pba_Act_s_Codigo         := s_valor ;
+  19: x_Pba_Act_s_Fecha_Fin      := s_valor ;
+  20: x_Pba_Act_s_Fecha_Inicio   := s_valor ;
+  21: x_Pba_Act_s_Hora_Inicio    := s_valor ;
+end_case ;
+

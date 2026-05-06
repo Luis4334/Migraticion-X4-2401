@@ -1,0 +1,13 @@
+#combinatory
+(* Rutina: f04a_Caudal_Gas *)
+(* Tipo:   Funcion *)
+
+f04a_Cau := 0 ;
+
+(* Rung 0 *)
+r_Q_gas_STD := r_Q_gas*r_Ee_PT ;
+
+(* Rung 1 *)
+(* Tiene AFI *)
+(* r_Q_gas_STD := r_Q_gas*1 ; *)
+

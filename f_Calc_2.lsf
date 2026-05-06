@@ -1,0 +1,31 @@
+#combinatory
+(* Rutina: f_Calc_2 ---> Mejoras (Correlaciones Nuevas) *)
+(* Tipo:   Funcion *)
+
+f_Calc_2 := 0 ;
+
+(* Calculo 2 *)
+
+(* 1. Datos que pueden Variar *)
+
+if b_probar_mejoras then
+
+end_if ;
+
+(* 2. Constantes *)
+
+(* 3. Formulas*)
+
+r_Calculo2_K10 := r_Calculo1_C8/(r_Data1_C36*r_Data1_C28) ;
+
+r_Calculo2_K13 := r_Calculo1_C8 ;
+
+r_Calculo2_K16 := r_Calculo1_C12 ;
+
+r_Calculo2_K19 := r_Calculo1_C11 ;
+
+r_Calculo2_K22 := r_Calculo1_C13 ;
+
+r_Calculo2_K25 := r_Calculo1_C10 ;
+
+r_Calculo2_K28 := r_Calculo1_C14 ;

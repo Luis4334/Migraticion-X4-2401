@@ -1,0 +1,103 @@
+#combinatory
+(* Rutina: fb_ALARM_A *)
+(* Tipo:   Bloque de Funcion *)
+
+(* Parametros: *)
+(* 00 r_IN ---------> Entrada ---> OK *)
+(* 01 r_LL_LIMIT ---> Entrada ---> OK *)
+(* 02 r_L_LIMIT ----> Entrada ---> OK *)
+(* 03 r_H_LIMIT ----> Entrada ---> OK *)
+(* 04 r_HH_LIMIT ---> Entrada ---> OK *)
+(* 05 r_DB ---------> Entrada ---> OK *)
+(* 06 r_TIME_seg ---> Entrada ---> OK *)
+(* 07 b_ALL --------> Salida ----> OK *)
+(* 08 b_AL ---------> Salida ----> OK *)
+(* 09 b_AH ---------> Salida ----> OK *)
+(* 10 b_AHH --------> Salida ----> OK *)
+
+(* Rung 0 *)
+i_TIME_HH := ana(r_TIME_seg) ;
+i_TIME_H  := ana(r_TIME_seg) ;
+i_TIME_L  := ana(r_TIME_seg) ;
+i_TIME_LL := ana(r_TIME_seg) ;
+
+(* Rung 1 *)
+b_TIME_HH := (r_IN >= r_HH_LIMIT) ;
+if b_TIME_HH then
+  i_TIME_HH_et := i_systim_r1_ss - i_TIME_HH_ref ;
+  if i_TIME_HH_et < 0 then
+    i_TIME_HH_et := i_TIME_HH_et + 60 ;
+  end_if ;
+  if i_TIME_HH_et >= i_TIME_HH then
+    b_AHH_temp := true ;
+  end_if ;
+else
+  i_TIME_HH_ref := i_systim_r1_ss ;
+end_if ;
+
+(* Rung 2 *)
+if b_AHH_temp and (r_IN < (r_HH_LIMIT - r_DB)) then
+  b_AHH_temp := false ;
+end_if ;
+b_AHH := b_AHH_temp ;
+
+(* Rung 3 *)
+b_TIME_H := (r_IN >= r_H_LIMIT) ;
+if b_TIME_H then
+  i_TIME_H_et := i_systim_r1_ss - i_TIME_H_ref ;
+  if i_TIME_H_et < 0 then
+    i_TIME_H_et := i_TIME_H_et + 60 ;
+  end_if ;
+  if i_TIME_H_et >= i_TIME_H then
+    b_AH_temp := true ;
+  end_if ;
+else
+  i_TIME_H_ref := i_systim_r1_ss ;
+end_if ;
+
+(* Rung 4 *)
+if b_AH_temp and (r_IN < (r_H_LIMIT - r_DB)) then
+  b_AH_temp := false ;
+end_if ;
+b_AH := b_AH_temp ;
+
+(* Rung 5 *)
+b_TIME_L := (r_IN <= r_L_LIMIT) ;
+if b_TIME_L then
+  i_TIME_L_et := i_systim_r1_ss - i_TIME_L_ref ;
+  if i_TIME_L_et < 0 then
+    i_TIME_L_et := i_TIME_L_et + 60 ;
+  end_if ;
+  if i_TIME_L_et >= i_TIME_L then
+    b_AL_temp := true ;
+  end_if ;
+else
+  i_TIME_L_ref := i_systim_r1_ss ;
+end_if ;
+
+(* Rung 6 *)
+if b_AL_temp and (r_IN > (r_L_LIMIT + r_DB)) then
+  b_AL_temp := false ;
+end_if ;
+b_AL := b_AL_temp ;
+
+(* Rung 7 *)
+b_TIME_LL := (r_IN <= r_LL_LIMIT) ;
+if b_TIME_LL then
+  i_TIME_LL_et := i_systim_r1_ss - i_TIME_LL_ref ;
+  if i_TIME_LL_et < 0 then
+    i_TIME_LL_et := i_TIME_LL_et + 60 ;
+  end_if ;
+  if i_TIME_LL_et >= i_TIME_LL then
+    b_ALL_temp := true ;
+  end_if ;
+else
+  i_TIME_LL_ref := i_systim_r1_ss ;
+end_if ;
+
+(* Rung 8 *)
+if b_ALL_temp and (r_IN > (r_LL_LIMIT + r_DB)) then
+  b_ALL_temp := false ;
+end_if ;
+b_ALL := b_ALL_temp ;
+

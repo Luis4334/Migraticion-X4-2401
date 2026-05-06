@@ -1,0 +1,19 @@
+#combinatory
+(* Rutina: REAL2MSG *)
+(* Tipo:   Funcion *)
+
+(* Ya que la funcion MSG trunca los decimales de los valores reales, *)
+(* fue necesario crear la funcion REAL2MSG, la cual convierte valores *)
+(* tipo reales a valores tipo mensaje (string) usando solo 3 decimales *)
+
+s_decimales := MSG(1000.0 * (r_dato - TRUNC(r_dato))) ;
+i_longitud  := MLEN(s_decimales) ;
+
+case  i_longitud of
+  1 : REAL2MSG := MSG(r_dato) + '.' + '00' + s_decimales ;
+  2 : REAL2MSG := MSG(r_dato) + '.' + '0' + s_decimales ;
+  3 : REAL2MSG := MSG(r_dato) + '.' + s_decimales ;
+else
+  REAL2MSG := 'error' ;
+end_case ;
+

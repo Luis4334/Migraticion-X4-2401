@@ -1,0 +1,36 @@
+#combinatory
+(* Rutina: F_Cerrar ---> Cierra un archivo de lectura o escritura *)
+(* Tipo:   Funcion *)
+
+if i_arch > 0 then
+  b_arch_temp := F_CLOSE(i_arch) ;
+else
+  b_arch_temp := true ;
+end_if ;
+
+if b_arch_temp then
+  F_Cerrar := 1 ;
+else
+  F_Cerrar := 0 ;
+end_if ;
+
+if not b_arch_temp then
+  s_pba_pozo_status_mensaje := 'Error F_Cerrar: F_CLOSE ' + msg(i_arch) ;
+  i_pba_pozo_status_codigo  := 13 ;
+  i_pba_pozo_status_year    := i_sysdat_r1_yy ;
+  i_pba_pozo_status_mes     := i_sysdat_r1_mm ;
+  i_pba_pozo_status_dia     := i_sysdat_r1_dd ;
+  i_pba_pozo_status_hora    := i_systim_r1_hh ;
+  i_pba_pozo_status_min     := i_systim_r1_mm ;
+  i_pba_pozo_status_seg     := i_systim_r1_ss ;
+end_if ;
+if b_arch_temp and i_pba_pozo_status_codigo = 0 then
+  s_pba_pozo_status_mensaje := s_ok ;
+  i_pba_pozo_status_year    := i_sysdat_r1_yy ;
+  i_pba_pozo_status_mes     := i_sysdat_r1_mm ;
+  i_pba_pozo_status_dia     := i_sysdat_r1_dd ;
+  i_pba_pozo_status_hora    := i_systim_r1_hh ;
+  i_pba_pozo_status_min     := i_systim_r1_mm ;
+  i_pba_pozo_status_seg     := i_systim_r1_ss ;
+end_if ;
+

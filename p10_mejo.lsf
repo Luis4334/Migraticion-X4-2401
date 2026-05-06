@@ -1,0 +1,29 @@
+#combinatory
+(* Rutina: p10_Mejoras *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+if b_P10_ejec_prog and not b_P10_ejec_prog_ant then
+(* t_P10_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+d_vacio := f_Comun() ;
+d_vacio := f_Data_1() ;
+d_vacio := f_Calc_1() ;
+d_vacio := f_Calc_2() ;
+d_vacio := f_Darcy() ;
+d_vacio := f_Vogel() ;
+d_vacio := f_Weller() ;
+d_vacio := f_PVT() ;
+
+
+
+(* C. Fin del Programa *)
+i_P10_duracion_mSeg := ANA(t_P10_duracion) ;
+t_P10_duracion := t#0s ;
+end_if ;
+

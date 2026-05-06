@@ -1,0 +1,15 @@
+#combinatory
+(* Rutina: F_Conf_i ---> Funcion Evaluar Config Entero *)
+(* Tipo:   Funcion *)
+
+F_Conf_i := 0 ;
+
+if i_variable_valor <> ai_config[i_indice] then
+  s_campo_dato_1 := s_variable_nombre ;
+  s_campo_dato_2 := MSG(i_variable_valor) ;
+  s_campo_dato_3 := '' ;
+  s_campo_dato_4 := '' ;
+  d_vacio := F_Regist() ;
+  ai_config[i_indice] := i_variable_valor ;
+end_if ;
+

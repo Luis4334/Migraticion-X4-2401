@@ -1,0 +1,38 @@
+#combinatory
+(* Rutina: f04j_Caudal_Promedio *)
+(* Tipo:   Funcion *)
+
+f04j_Cau := 0 ;
+
+(* Rung 0 *)
+if b_Prueba_en_Progreso and ad_TIEMPO_prueba[7] > 0 then
+  r_P_Gas_total := r_P_Gas + r_P_Gas_total ;
+  r_P_Gas_promedio := r_P_Gas_total / real(ad_TIEMPO_prueba[7]) ;
+  r_T_Oil_C_Total := r_T_Oil_C + r_T_Oil_C_Total ;
+  r_T_Oil_C_promedio := r_T_Oil_C_Total / real(ad_TIEMPO_prueba[7]) ;
+  r_miu_Oil_total := r_miu_Oil + r_miu_Oil_total ;
+  r_miu_Oil_promedio := r_miu_Oil_total / real(ad_TIEMPO_prueba[7]) ;
+end_if ;
+
+(* Rung 1 *)
+if not b_Prueba_en_Progreso then
+  r_P_Gas_promedio := r_P_Gas ;
+  r_T_Gas_promedio := r_T_Gas ;
+  r_T_Oil_C_promedio := r_T_Oil_C ;
+  r_miu_Oil_promedio := r_miu_Oil ;
+end_if ;
+
+(* Rung 2 *)
+if not b_Prueba_en_Progreso then
+  r_WC_total := 0.0 ;
+  r_P_Gas_total := 0.0 ;
+  r_T_Oil_C_Total := 0.0 ;
+  r_miu_Oil_total := 0.0 ;
+end_if ;
+
+(* Rung 3 *)
+r_T_Gas_total := 0.0 ;
+(* Tiene AFI *)
+(* r_T_Gas_total := r_T_Gas + r_T_Gas_total ; *)
+(* r_T_Gas_promedio := r_T_Gas_total / real(ad_TIEMPO_prueba[7]) ; *)
+

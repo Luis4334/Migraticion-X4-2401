@@ -1,0 +1,286 @@
+#combinatory
+(* Rutina: p02_Entradas *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Programa *)
+if b_P02_ejec_prog and not b_P02_ejec_prog_ant then
+(* t_P02_duracion := t#0s ; *)
+
+
+
+(* B. Contenido  del Programa *)
+
+
+
+(* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *)
+
+(* Entradas Discretas *)
+
+(* No hay Entradas Discretas *)
+
+
+
+(* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *)
+
+(* Entradas Analogicas - Slot 2 *)
+
+(* Nivel *)
+(* Slot 2,     AI-08, ID2_0, r_Local_2_I_Ch0Data *)
+(* fb_SCL_LIT, fb_HLL_04_mp *)
+(* r_LIT_001,  fb_ALARM_LIT *)
+if b_simular_ai then
+  r_Local_2_I_Ch0Data := (r_LIT_001_sim - r_SCL_LIT_InEUMin) * (r_SCL_LIT_InRawMax - r_SCL_LIT_InRawMin) / (r_SCL_LIT_InEUMax - r_SCL_LIT_InEUMin) + r_SCL_LIT_InRawMin ;
+else
+  r_Local_2_I_Ch0Data := (real(ID2_0) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ;
+end_if ;
+
+
+
+(* Flujo Liquido Lam Alta *)
+(* Slot 2,       AI-09, ID2_1, r_Local_2_I_Ch1Data *)
+(* fb_SCL_FT_01, fb_HLL_05_mp *)
+(* r_PDT_01,     fb_ALARM_FT_01 *)
+if b_simular_ai then
+  r_Local_2_I_Ch1Data := (r_PDT_01_sim - r_SCL_FT_01_InEUMin) * (r_SCL_FT_01_InRawMax - r_SCL_FT_01_InRawMin) / (r_SCL_FT_01_InEUMax - r_SCL_FT_01_InEUMin) + r_SCL_FT_01_InRawMin ;
+else
+  r_Local_2_I_Ch1Data := (real(ID2_1) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ;
+end_if ;
+
+
+
+(* Flujo Liquido Lam Baja *)
+(* Slot 2,       AI-10, ID2_2, r_Local_2_I_Ch3Data *)
+(* fb_SCL_FT_04, fb_HLL_13_mp *)
+(* r_PDT_03,     fb_ALARM_FT_04 *)
+if b_simular_ai then
+  r_Local_2_I_Ch3Data := (r_PDT_03_sim - r_SCL_FT_04_InEUMin) * (r_SCL_FT_04_InRawMax - r_SCL_FT_04_InRawMin) / (r_SCL_FT_04_InEUMax - r_SCL_FT_04_InEUMin) + r_SCL_FT_04_InRawMin ;
+else
+  r_Local_2_I_Ch3Data := (real(ID2_2) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ;
+end_if ;
+
+
+
+(* Flujo Gas Vortex *)
+(* Slot 2,                     AI-11, ID2_3, r_Local_2_I_Ch2Data *)
+(* fb_SCL_VORTEX_Q_01,         fb_HLL_16_mp *)
+(* r_Transmisor_Gas / r_Q_gas, fb_ALARM_FT_03 *)
+if b_simular_ai then
+  r_Local_2_I_Ch2Data := (r_Transmisor_Gas_sim - r_SCL_VORTEX_Q_01_InEUMin) * (r_SCL_VORTEX_Q_01_InRawMax - r_SCL_VORTEX_Q_01_InRawMin) / (r_SCL_VORTEX_Q_01_InEUMax - r_SCL_VORTEX_Q_01_InEUMin) + r_SCL_VORTEX_Q_01_InRawMin ;
+else
+  r_Local_2_I_Ch2Data := (real(ID2_3) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ;
+end_if ;
+
+
+
+(* Nivel Adicional *)
+(* Slot 2,           AI-12, ID2_4, r_nivel_aux_4_20mA *)
+(* fb_SCL_nivel_aux, fb_HLL_nivel_aux *)
+(* r_DP_Simeflum,    fb_ALARM_DP_01 *)
+if b_simular_ai then
+  r_nivel_aux_4_20mA := (r_nivel_aux_sim - r_SCL_nivel_aux_InEUMin) * (r_SCL_nivel_aux_InRawMax - r_SCL_nivel_aux_InRawMin) / (r_SCL_nivel_aux_InEUMax - r_SCL_nivel_aux_InEUMin) + r_SCL_nivel_aux_InRawMin ;
+else
+  r_nivel_aux_4_20mA := (real(ID2_4) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ;
+end_if ;
+
+
+
+(* Flujo Diluente *)
+(* Slot 2,         AI-13, ID2_5, r_flujo_dil_4_20mA *)
+(* fb_SCL_FIT_05,  fb_HLL_15_mp *)
+(* r_Q_DIL_MEDIDO, fb_ALARM_FT_05 *)
+if b_simular_ai then
+  r_flujo_dil_4_20mA := (r_Q_DIL_MEDIDO_sim  - r_SCL_FIT_05_InEUMin) * (r_SCL_FIT_05_InRawMax - r_SCL_FIT_05_InRawMin) / (r_SCL_FIT_05_InEUMax - r_SCL_FIT_05_InEUMin) + r_SCL_FIT_05_InRawMin ;
+else
+  if b_sel_tipo_instrum_dil then
+    r_flujo_dil_4_20mA := (real(ID2_6) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ; (* Canal para Instrumento Pasivo *) (* TRUE *)
+  else
+    r_flujo_dil_4_20mA := (real(ID2_5) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ; (* Canal para Instrumento Activo *) (* FALSE *)
+  end_if ;
+end_if ;
+
+
+
+(* (Disponible) *)
+(* Slot 2,       AI-14, ID2_6, (Disponible) *)
+(* (Disponible), (Disponible) *)
+(* (Disponible), (Disponible) *)
+
+
+
+(* Corte Agua *)
+(* Slot 2,    AI-15, ID2_7, r_Local_4_I_Ch7Data *)
+(* fb_SCL_WC, fb_HLL_02_mp *)
+(* r_WC,      fb_ALARM_WC *)
+r_Local_4_I_Ch7Data := (real(ID2_7) - 6553.0 ) * 16.0 / 26214.0 + 4.0 ;
+
+
+
+(* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *)
+
+(* Entradas Analogicas - Slot 1 *)
+
+(* Flujo Liquido MV - HART *)
+(* Slot 1, AI-00, ID1_0, r_Local_4_I_Ch0Data *)
+(* fb_SCL_FT_02, fb_HLL_06_mp *)
+(* r_PDT_02, fb_ALARM_FT_02 *)
+if b_simular_ai then
+  r_Local_4_I_Ch0Data := (r_PDT_02_sim - r_SCL_FT_02_InEUMin) * (r_SCL_FT_02_InRawMax - r_SCL_FT_02_InRawMin) / (r_SCL_FT_02_InEUMax - r_SCL_FT_02_InEUMin) + r_SCL_FT_02_InRawMin ;
+else
+  r_Local_4_I_Ch0Data := (ar_HART_SV[1] - r_SCL_FT_02_InEUMin) * (r_SCL_FT_02_InRawMax - r_SCL_FT_02_InRawMin) / (r_SCL_FT_02_InEUMax - r_SCL_FT_02_InEUMin) + r_SCL_FT_02_InRawMin ;
+end_if ;
+
+
+
+(* Presion Liquido MV - HART *)
+(* Slot 1, AI-00, ID1_0, r_Local_4_I_Ch1Data *)
+(* fb_SCL_DP_01, fb_HLL_12_mp *)
+(* r_P_Oil, fb_ALARM_PT_02 *)
+if b_simular_ai then
+  r_Local_4_I_Ch1Data := (r_P_Oil_sim - r_SCL_DP_01_InEUMin) * (r_SCL_DP_01_InRawMax - r_SCL_DP_01_InRawMin) / (r_SCL_DP_01_InEUMax - r_SCL_DP_01_InEUMin) + r_SCL_DP_01_InRawMin ;
+else
+  r_Local_4_I_Ch1Data := (ar_HART_TV[1] - r_SCL_DP_01_InEUMin) * (r_SCL_DP_01_InRawMax - r_SCL_DP_01_InRawMin) / (r_SCL_DP_01_InEUMax - r_SCL_DP_01_InEUMin) + r_SCL_DP_01_InRawMin ;
+end_if ;
+
+
+
+(* Temp Liquido MV - HART *)
+(* Slot 1, AI-00, ID1_0, r_Local_4_I_Ch2Data *)
+(* fb_SCL_TIT, fb_HLL_07_mp *)
+(* r_T_Oil_C, fb_ALARM_TIT_01 *)
+if b_simular_ai then
+  r_Local_4_I_Ch2Data := (r_T_Oil_C_sim - r_SCL_TIT_InEUMin) * (r_SCL_TIT_InRawMax - r_SCL_TIT_InRawMin) / (r_SCL_TIT_InEUMax - r_SCL_TIT_InEUMin) + r_SCL_TIT_InRawMin ;
+else
+  r_Local_4_I_Ch2Data := (ar_HART_FV[1] - r_SCL_TIT_InEUMin) * (r_SCL_TIT_InRawMax - r_SCL_TIT_InRawMin) / (r_SCL_TIT_InEUMax - r_SCL_TIT_InEUMin) + r_SCL_TIT_InRawMin ;
+end_if ;
+
+
+
+(* b_Sw_Wedge_Gas *)
+(* 0 = Transmisor Gas Vortex *)
+(* 1 = Transmisor Gas DP / MV *)
+
+
+
+(* b_Sw_Wedge_Gas_2 *)
+(* 0 = Transmisor Gas DP *)
+(* 1 = Transmisor Gas MV *)
+
+
+
+(* Flujo Gas MV - HART *)
+(* Slot 1, AI-01, ID1_1, r_Local_4_I_Ch3Data *)
+(* fb_SCL_VORTEX_Q_01, fb_HLL_16_mp *)
+(* r_Transmisor_Gas / r_Q_gas, fb_ALARM_FT_03 *)
+if b_simular_ai then
+  r_Local_4_I_Ch3Data := (r_Transmisor_Gas_sim - r_SCL_VORTEX_Q_01_InEUMin) * (r_SCL_VORTEX_Q_01_InRawMax - r_SCL_VORTEX_Q_01_InRawMin) / (r_SCL_VORTEX_Q_01_InEUMax - r_SCL_VORTEX_Q_01_InEUMin) + r_SCL_VORTEX_Q_01_InRawMin ;
+else
+  (* Transmisor Gas Vortex *)
+  if not b_Sw_Wedge_Gas then
+    r_Local_4_I_Ch3Data := 0.0 ; (* No Aplica *)
+  end_if ;
+  (* Transmisor Gas DP *)
+  if b_Sw_Wedge_Gas and not b_Sw_Wedge_Gas_2 then
+    r_Local_4_I_Ch3Data := r_Local_2_I_Ch2Data ; (* El Transmisor Gas DP se conecta en el canal del Transmisor Gas Vortex *)
+  end_if ;
+  (* Transmisor Gas MV *)
+  if b_Sw_Wedge_Gas and b_Sw_Wedge_Gas_2 then
+    r_Local_4_I_Ch3Data := (ar_HART_SV[2] - r_SCL_VORTEX_Q_01_InEUMin) * (r_SCL_VORTEX_Q_01_InRawMax - r_SCL_VORTEX_Q_01_InRawMin) / (r_SCL_VORTEX_Q_01_InEUMax - r_SCL_VORTEX_Q_01_InEUMin) + r_SCL_VORTEX_Q_01_InRawMin ;
+  end_if ;
+end_if ;
+
+
+
+(* Presion Gas MV - HART *)
+(* Slot 1, AI-01, ID1_1, r_Local_4_I_Ch4Data *)
+(* fb_SCL_PT, fb_HLL_18_mp *)
+(* r_P_Gas, fb_ALARM_PT_01 *)
+if b_simular_ai then
+  r_Local_4_I_Ch4Data := (r_P_Gas_sim - r_SCL_PT_InEUMin) * (r_SCL_PT_InRawMax - r_SCL_PT_InRawMin) / (r_SCL_PT_InEUMax - r_SCL_PT_InEUMin) + r_SCL_PT_InRawMin ;
+else
+  (* Transmisor Gas Vortex *)
+  if not b_Sw_Wedge_Gas then
+    r_Local_4_I_Ch4Data := (ar_HART_TV[1] - r_SCL_PT_InEUMin) * (r_SCL_PT_InRawMax - r_SCL_PT_InRawMin) / (r_SCL_PT_InEUMax - r_SCL_PT_InEUMin) + r_SCL_PT_InRawMin ;
+  end_if ;
+  (* Transmisor Gas DP *)
+  if b_Sw_Wedge_Gas and not b_Sw_Wedge_Gas_2 then
+    r_Local_4_I_Ch4Data := (ar_HART_TV[1] - r_SCL_PT_InEUMin) * (r_SCL_PT_InRawMax - r_SCL_PT_InRawMin) / (r_SCL_PT_InEUMax - r_SCL_PT_InEUMin) + r_SCL_PT_InRawMin ;
+  end_if ;
+  (* Transmisor Gas MV *)
+  if b_Sw_Wedge_Gas and b_Sw_Wedge_Gas_2 then
+    r_Local_4_I_Ch4Data := (ar_HART_TV[2] - r_SCL_PT_InEUMin) * (r_SCL_PT_InRawMax - r_SCL_PT_InRawMin) / (r_SCL_PT_InEUMax - r_SCL_PT_InEUMin) + r_SCL_PT_InRawMin ;
+  end_if ;
+end_if ;
+
+
+
+(* Temp Gas MV - HART *)
+(* Slot 1, AI-01, ID1_1, r_Local_4_I_Ch5Data *)
+(* fb_SCL_VORTEX_T_01, fb_HLL_17_mp *)
+(* r_T_Gas, fb_ALARM_TIT_02 *)
+if b_simular_ai then
+  r_Local_4_I_Ch5Data := (r_T_Gas_sim - r_SCL_VORTEX_T_01_InEUMin) * (r_SCL_VORTEX_T_01_InRawMax - r_SCL_VORTEX_T_01_InRawMin) / (r_SCL_VORTEX_T_01_InEUMax - r_SCL_VORTEX_T_01_InEUMin) + r_SCL_VORTEX_T_01_InRawMin ;
+else
+  (* Transmisor Gas Vortex *)
+  if not b_Sw_Wedge_Gas then
+    r_Local_4_I_Ch5Data := (ar_HART_FV[1] - r_SCL_VORTEX_T_01_InEUMin) * (r_SCL_VORTEX_T_01_InRawMax - r_SCL_VORTEX_T_01_InRawMin) / (r_SCL_VORTEX_T_01_InEUMax - r_SCL_VORTEX_T_01_InEUMin) + r_SCL_VORTEX_T_01_InRawMin ;
+  end_if ;
+  (* Transmisor Gas DP *)
+  if b_Sw_Wedge_Gas and not b_Sw_Wedge_Gas_2 then
+    r_Local_4_I_Ch5Data := (ar_HART_FV[1] - r_SCL_VORTEX_T_01_InEUMin) * (r_SCL_VORTEX_T_01_InRawMax - r_SCL_VORTEX_T_01_InRawMin) / (r_SCL_VORTEX_T_01_InEUMax - r_SCL_VORTEX_T_01_InEUMin) + r_SCL_VORTEX_T_01_InRawMin ;
+  end_if ;
+  (* Transmisor Gas MV *)
+  if b_Sw_Wedge_Gas and b_Sw_Wedge_Gas_2 then
+    r_Local_4_I_Ch5Data := (ar_HART_FV[2] - r_SCL_VORTEX_T_01_InEUMin) * (r_SCL_VORTEX_T_01_InRawMax - r_SCL_VORTEX_T_01_InRawMin) / (r_SCL_VORTEX_T_01_InEUMax - r_SCL_VORTEX_T_01_InEUMin) + r_SCL_VORTEX_T_01_InRawMin ;
+  end_if ;
+end_if ;
+
+
+
+(* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *)
+
+(* Entradas ModBus Viscosimetro *)
+(* 
+r_MBS_ORINOCO_I1_Data_4  := 0.0 ;
+r_MBS_ORINOCO_I1_Data_6  := 0.0 ;
+r_MBS_ORINOCO_I1_Data_8  := 0.0 ;
+*)
+
+
+
+(* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - *)
+
+(* Entradas ModBus Sonar *)
+(* 
+r_MBS_ORINOCO_I1_Data_20 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_21 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_22 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_23 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_24 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_25 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_26 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_27 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_28 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_29 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_30 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_31 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_32 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_33 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_34 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_35 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_36 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_37 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_38 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_39 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_40 := 0.0 ;
+r_MBS_ORINOCO_I1_Data_41 := 0.0 ;
+*)
+
+
+
+(* C. Fin del Programa *)
+i_P02_duracion_mSeg := ANA(t_P02_duracion) ;
+t_P02_duracion := t#0s ;
+end_if ;
+

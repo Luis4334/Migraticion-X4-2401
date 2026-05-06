@@ -1,0 +1,56 @@
+#combinatory
+(* Rutina: p03_Densidad_Main *)
+(* Tipo:   Programa *)
+
+
+
+(* A. Inicio del Ejecucion cada 1 Segundo *)
+if i_systim_r1_ss_ant <> i_systim_r1_ss then
+
+
+
+(* B. Inicio del Programa *)
+if b_P03_ejec_prog and not b_P03_ejec_prog_ant then
+(* t_P03_duracion := t#0s ; *)
+
+
+
+(* C. Contenido del Programa *)
+
+(* Rung 0 *)
+if b_BIT_PROTECTION then
+  d_vacio := f03a_Den() ; (* f03a_Densidad_Gas, Llamado a una Rutina declarada como Funcion *)
+end_if ;
+
+(* Rung 1 *)
+if b_BIT_PROTECTION then
+  d_vacio := f03b_Den() ; (* f03b_Densidad_Crudo, Llamado a una Rutina declarada como Funcion *)
+end_if ;
+
+(* Rung 2 *)
+if b_BIT_PROTECTION then
+  d_vacio := f03c_Den() ; (* f03c_Densidad_Agua, Llamado a una Rutina declarada como Funcion *)
+end_if ;
+
+(* Rung 3 *)
+if b_BIT_PROTECTION then
+  d_vacio := f03d_Den() ; (* f03d_Densidad_Mezcla, Llamado a una Rutina declarada como Funcion *)
+end_if ;
+
+(* Rung 4 *)
+if b_BIT_PROTECTION then
+  d_vacio := f03e_Den() ; (* f03e_Densidad_Diluente, Llamado a una Rutina declarada como Funcion *)
+end_if ;
+
+
+
+(* D. Fin del Programa *)
+i_P03_duracion_mSeg := ANA(t_P03_duracion) ;
+t_P03_duracion := t#0s ;
+end_if ;
+
+
+
+(* E. Fin de Ejecucion cada 1 Segundo *)
+end_if ;
+
